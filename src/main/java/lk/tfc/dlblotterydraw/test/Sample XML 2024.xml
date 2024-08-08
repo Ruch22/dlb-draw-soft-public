@@ -1,0 +1,153 @@
+<!-- 
+	## !!! IMPORTANT !!! ##
+	
+	50,000 100,000 and above prizes should include agent details.
+	Please refer  to the prizes given by the lotteries board.
+	Please discuss with lotteries board to confirm what prizes to include. 
+	
+	Makes
+	
+-->
+<lottery>
+	<code>234</code><!-- Lottery Code -->
+	<name>Lottery Name</name><!-- Lottery Name -->
+	<number>1234</number><!-- Draw Number -->
+	<date>2019-01-01 11:12:13</date> <!-- Draw Date & Time  -->
+	<color>purple</color><!--  Draw date ticket Colour   -->
+	
+
+	<super>33333333.11</super><!-- 1st Super Prize of today Draw  --> 
+	<power>2222222.11</power><!-- 2rd Super Prize of today Draw  --> 
+	<grand>111111.11</grand><!-- 3nd Super Prize of today Draw  --> 
+	
+	<balls>
+		<!-- Sort Numbers to Ticket Order  -->
+		<ball>11</ball><!-- Wining Number  -->
+		<ball>22</ball><!-- Wining Number  -->
+		<ball>33</ball><!-- Wining Number  -->
+		<ball>44</ball><!-- Wining Number  -->
+		<ball>A</ball><!-- Letter or Zodiac  --> 
+	</balls>
+
+	<total>12345678</total><!-- Total Cash Prizes Won  -->
+	<count>2544550</count><!-- Total Number of Winners  -->
+ 
+	<next>
+		<date>2023-09-24</date><!-- Next Draw Date  --> 
+		<color>red</color><!--  Next draw ticket Colour   -->
+		<super>6666666.22</super><!-- 1st Super Prize of next Draw  --> 
+		<power>100000.33</power><!-- 2rd Super Prize of next Draw  --> 
+		<grand>10000000.44</grand><!-- 3nd Super Prize of next Draw  --> 
+	</next>
+	<results><!-- List of Prizes and Winners to be Changed according to lotteries prizes. -->
+		<prize><code>1001</code><index>9</index><value>20</value><count>60500</count></prize>
+		<prize><code>3302</code><index>8</index><value>20</value><count>193566</count></prize>
+		<prize><code>0003</code><index>7</index><value>60</value><count>17558</count></prize>
+		<prize><code>2004</code><index>6</index><value>100</value><count>15534</count></prize>
+		<prize><code>0006</code><index>4</index><value>1000</value><count>372</count></prize>
+		<prize><code>4007</code><index>3</index><value>10000</value><count>22</count> </prize>
+		
+ <!-- 2nd Chance or Special 100000 Prize Tag Prize  -->
+		<prize>
+			<code>0009</code><!-- Prize Code -->
+			<index>3</index><!-- Index of the prize in the printed prize Structure in the official report -->
+			<value>100000</value><!-- Value of the prize -->
+			<count>2</count><!-- Number of winners for the prize -->
+			<game>1</game> <!-- 2nd Chance or Special Game ID Tag  -->
+			<agent><!-- List of agents for the prize -->
+				<code>212436</code><!-- Agent code (To be linked with the picture) -->
+				<nameen>Mr. Ajith Kumara</nameen><!-- Name of Agent in English -->
+				<namesi></namesi><!-- Name of Agent in Sinhala FMGangani -->
+				<nametm></nametm><!-- Name of Agent in Tamil Bamini -->
+				<locationen>Kollupitiya</locationen><!-- Name of Agent Sales Place in English -->
+				<locationsi></locationsi><!-- Name of Agent Sales Place in Sinhala FMGangani  -->
+				<locationtm></locationtm><!-- Name of Agent Sales Place in Tamil Bamini -->
+				<district></district><!-- Name of Agent District -->
+			</agent> 
+			<agent><!-- List of agents for the prize -->
+				<code>212435</code><!-- Agent code (To be linked with the picture) -->
+				<nameen>Mr. Saman Rathnayake</nameen><!-- Name of Agent in English -->
+				<namesi></namesi><!-- Name of Agent in Sinhala FMGangani -->
+				<nametm></nametm><!-- Name of Agent in Tamil Bamini -->
+				<locationen>Thalgaspitiya</locationen><!-- Name of Agent Sales Place in English -->
+				<locationsi></locationsi><!-- Name of Agent Sales Place in Sinhala FMGangani -->
+				<locationtm></locationtm><!-- Name of Agent Sales Place in Tamil Bamini -->
+				<district></district><!-- Name of Agent District English -->
+			</agent> 
+		</prize> 
+		
+		<prize>
+			<code>0008</code><!-- Prize Code -->
+			<index>2</index><!-- Index of the prize in the printed prize Structure in the official report -->
+			<value>100000</value><!-- Value of the prize -->
+			<count>2</count><!-- Number of winners for the prize -->
+			<agent><!-- List of agents for the prize -->
+				<code>212435</code><!-- Agent code (To be linked with the picture) -->
+				<nameen>Mr. Saman Rathnayake</nameen><!-- Name of Agent in English -->
+				<namesi></namesi><!-- Name of Agent in Sinhala FMGangani -->
+				<nametm></nametm><!-- Name of Agent in Tamil Bamini -->
+				<locationen>Kollupitiya</locationen><!-- Name of Agent Sales Place in English -->
+				<locationsi></locationsi><!-- Name of Agent Sales Place in Sinhala FMGangani  -->
+				<locationtm></locationtm><!-- Name of Agent Sales Place in Tamil Bamini -->
+				<district></district><!-- Name of Agent District -->
+			</agent> 
+			<agent><!-- List of agents for the prize -->
+				<code>212436</code><!-- Agent code (To be linked with the picture) -->
+				<nameen>Mr. Ajith Kumara</nameen><!-- Name of Agent in English -->
+				<namesi></namesi><!-- Name of Agent in Sinhala FMGangani -->
+				<nametm></nametm><!-- Name of Agent in Tamil Bamini -->
+				<locationen>Thalgaspitiya</locationen><!-- Name of Agent Sales Place in English -->
+				<locationsi></locationsi><!-- Name of Agent Sales Place in Sinhala FMGangani -->
+				<locationtm></locationtm><!-- Name of Agent Sales Place in Tamil Bamini -->
+				<district></district><!-- Name of Agent District English -->
+			</agent> 
+		</prize>
+		 
+
+		<prize>
+			<code>0012</code><!-- Prize Code -->
+			<index>12</index><!-- Index of the prize in the printed prize Structure in the official report -->
+			<value>33333333.11</value><!-- Value of the prize -->
+			<count>1</count><!-- Number of winners for the prize -->
+			<agent><!-- List of agents for the prize -->
+				<code>212409</code><!-- Agent code (To be linked with the picture) -->
+				<nameen>Mr. Nimal Wijethunga</nameen><!-- Name of Agent in English -->
+				<namesi></namesi><!-- Name of Agent in Sinhala FMGangani -->
+				<nametm></nametm><!-- Name of Agent in Tamil Bamini -->
+				<locationen>Galle</locationen><!-- Name of Agent Sales Place in English -->
+				<locationsi></locationsi><!-- Name of Agent Sales Place in Sinhala FMGangani -->
+				<locationtm></locationtm><!-- Name of Agent Sales Place in Tamil Bamini -->
+				<district></district><!-- Name of Agent District English -->
+			</agent> 
+		</prize>		
+	</results>
+	
+	<attributes> 
+		<attribute>
+			<key>SP_100,000_NO</key><!-- Price Key. Do not change once defined for a lottery -->
+			<valueen>12345</valueen><!-- Wining Special Number -->
+			<valuesi>12345</valuesi>
+			<valuetm>12345</valuetm>
+		</attribute>
+		<attribute>
+			<key>SP_100,000_COUNT</key><!-- Price Key. Do not change once defined for a lottery -->
+			<valueen>456</valueen><!-- Number of wins -->
+			<valuesi>456</valuesi>
+			<valuetm>456</valuetm>
+		</attribute>
+ 
+		<attribute>
+			<key>SP_400_NO</key><!-- Price Key. Do not change once defined for a lottery -->
+			<valueen>789</valueen><!-- Wining Special Number -->
+			<valuesi>789</valuesi>
+			<valuetm>789</valuetm>
+		</attribute>
+		<attribute>
+			<key>SP_400_COUNT</key><!-- Price Key. Do not change once defined for a lottery -->
+			<valueen>4321</valueen><!-- Number of wins -->
+			<valuesi>4321</valuesi>
+			<valuetm>4321</valuetm>
+		</attribute> 
+		
+	</attributes>
+</lottery>

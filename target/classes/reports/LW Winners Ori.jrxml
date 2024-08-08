@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.0.final using JasperReports Library version 6.21.0-4f56c4f36cd19e17675219a9ac4692d5f0f13b06  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="LW Winners" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="0" uuid="d2f3cfbc-e6b1-45e4-92a0-7de7dccb0cea">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="289"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="704"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="draw_no" class="java.lang.String"/>
+	<parameter name="ticket_code" class="java.lang.String"/>
+	<parameter name="f_type" class="java.lang.Integer"/>
+	<queryString>
+		<![CDATA[{call lottery_new.rpt_get_winners($P{ticket_code}, $P{draw_no})}]]>
+	</queryString>
+	<field name="known_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="known_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="known_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="games"/>
+	</field>
+	<field name="prize_tier" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="prize_tier"/>
+		<property name="com.jaspersoft.studio.field.label" value="prize_tier"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+	</field>
+	<field name="prize_description" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="prize_description"/>
+		<property name="com.jaspersoft.studio.field.label" value="prize_description"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+	</field>
+	<field name="prize_value" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="prize_value"/>
+		<property name="com.jaspersoft.studio.field.label" value="prize_value"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+	</field>
+	<field name="draw_time" class="java.time.LocalDateTime">
+		<property name="com.jaspersoft.studio.field.name" value="draw_time"/>
+		<property name="com.jaspersoft.studio.field.label" value="draw_time"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+	</field>
+	<field name="today_super" class="java.lang.Double">
+		<property name="com.jaspersoft.studio.field.name" value="today_super"/>
+		<property name="com.jaspersoft.studio.field.label" value="today_super"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+	</field>
+	<field name="draw_no" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="draw_no"/>
+		<property name="com.jaspersoft.studio.field.label" value="draw_no"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+	</field>
+	<field name="draw_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="draw_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="draw_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+	</field>
+	<field name="agent_code" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_code"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_code"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="ticket_no" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ticket_no"/>
+		<property name="com.jaspersoft.studio.field.label" value="ticket_no"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="agent_name_en" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_name_en"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_name_en"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="agent_name_sin_ttf" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_name_sin_ttf"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_name_sin_ttf"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="agent_name_tm" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_name_tm"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_name_tm"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="agent_adrs_en" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_adrs_en"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_adrs_en"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="agent_adrs_sin_ttf" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_adrs_sin_ttf"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_adrs_sin_ttf"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<field name="agent_adrs_tm" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="agent_adrs_tm"/>
+		<property name="com.jaspersoft.studio.field.label" value="agent_adrs_tm"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+	</field>
+	<variable name="prize_sJack" class="java.lang.String" calculation="Highest">
+		<variableExpression><![CDATA[$F{today_super}]]></variableExpression>
+	</variable>
+	<variable name="prize_jack" class="java.lang.String" calculation="Highest">
+		<variableExpression><![CDATA[IF(INTEGER_VALUE($F{prize_tier} ) == 2, String.format("%,.2f", $F{prize_value}), "0")]]></variableExpression>
+	</variable>
+	<variable name="prize_spc" class="java.lang.String" calculation="Highest">
+		<variableExpression><![CDATA[IF(INTEGER_VALUE($F{prize_tier} ) >= 10, String.format("%,.2f", $F{prize_value}), "0")]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="102" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="-8" width="560" height="15" uuid="0dd09fdb-5edb-489c-949f-abcb7c2c8fbf"/>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[DEVELOPMENT LOTTERIES BOARD - COLOMBO 02]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="326" y="45" width="112" height="20" uuid="e378030b-bb11-4a7d-a57e-6cc83b395424"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MMM-yyyy").format($F{draw_date})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="224" y="45" width="100" height="20" uuid="6ee15d82-f103-4d81-8f54-dae280e76e67"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{draw_no}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="106" y="45" width="100" height="20" uuid="edc39ecd-c726-4066-b5b2-c7863a233d2d"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DRAW NO & DATE]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="22" y="14" width="516" height="26" uuid="d004f058-965f-49b9-98a0-4001a186da9c"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{known_name}.toUpperCase() + " LOTTERY WINNERS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="82" width="516" height="16" uuid="3348909e-3388-4f54-a21b-22bb07ebef7f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["FIRST SUPER JACKPOT WINNER : Rs." +  String.format("%,.2f", $F{today_super})]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="22" y="0" width="118" height="30" uuid="ca8031bd-84c7-4cd1-a871-0f92beca1ee7">
+					<printWhenExpression><![CDATA[$F{agent_code} != null && INTEGER_VALUE($F{prize_tier}) == 1]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Iskoola Pota" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_code}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="0" width="170" height="30" uuid="373086e9-2f3d-4899-a79a-fb4e50ee13ae">
+					<printWhenExpression><![CDATA[$F{agent_code} != null && INTEGER_VALUE($F{prize_tier}) == 1]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="FMAbhaya" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_name_sin_ttf}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="0" width="228" height="30" uuid="d9489647-d80d-40c8-ab1f-3816283f9b37">
+					<printWhenExpression><![CDATA[$F{agent_code} != null && INTEGER_VALUE($F{prize_tier}) == 1]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="FMAbhaya" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="21" y="0" width="499" height="21" uuid="f5289592-9819-4253-a02a-c2ef4269a616">
+					<printWhenExpression><![CDATA[$F{agent_code} == null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["-- NO WINNER --"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50">
+			<printWhenExpression><![CDATA[INTEGER_VALUE($F{prize_tier} ) == 2]]></printWhenExpression>
+			<textField>
+				<reportElement isPrintRepeatedValues="false" x="22" y="4" width="346" height="16" isPrintInFirstWholeBand="true" uuid="3510d576-604d-4068-85c2-eb34afbf59cf"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["JACKPOT WINNER : Rs." + $V{prize_jack}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="24" width="228" height="26" uuid="095f1a25-aef6-439a-96bf-01417eae66c0">
+					<printWhenExpression><![CDATA[$F{agent_code} != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="FMAbhaya" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="24" width="170" height="26" uuid="0f9e18e1-9160-4866-9da8-7b52bea6d3c6">
+					<printWhenExpression><![CDATA[$F{agent_code} != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="FMAbhaya" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_name_sin_ttf}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="24" width="118" height="26" uuid="bf75dafc-3c30-43b2-82ab-59d2247824e1">
+					<printWhenExpression><![CDATA[$F{agent_code} != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Iskoola Pota" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_code}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="24" width="499" height="21" uuid="ebb4a862-e616-44d1-ae2c-6e809925d01d">
+					<printWhenExpression><![CDATA[$F{agent_code} == null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["-- NO WINNER --"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="43">
+			<property name="com.jaspersoft.studio.layout"/>
+			<property name="com.jaspersoft.studio.unit.height" value=""/>
+			<printWhenExpression><![CDATA[INTEGER_VALUE($F{prize_tier} ) >= 10]]></printWhenExpression>
+			<textField>
+				<reportElement isPrintRepeatedValues="false" x="22" y="1" width="346" height="16" isPrintInFirstWholeBand="true" uuid="5ccd6708-b2e1-41e1-a93c-10b7e096b818"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SECOND CHANCE WINNER(S) : Rs." +  $V{prize_spc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="17" width="170" height="26" uuid="f5ec9a8c-c5b1-4cf4-9bda-369a4612d719">
+					<printWhenExpression><![CDATA[$F{agent_code} != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="FMAbhaya" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_name_sin_ttf}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="17" width="228" height="26" uuid="b108e6d9-32af-432c-bdcc-c19f301b2b53">
+					<printWhenExpression><![CDATA[$F{agent_code} != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="FMAbhaya" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="22" y="17" width="118" height="26" uuid="4001816f-d4f7-4811-b52a-ba8afa546734">
+					<printWhenExpression><![CDATA[$F{agent_code} != null]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Iskoola Pota" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{agent_code}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="24" y="20" width="514" height="21" uuid="07678712-9d34-4e44-8f6f-4f8a113676c8">
+					<printWhenExpression><![CDATA[$F{agent_code} == null]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA["-- NO WINNER --"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="166" splitType="Stretch">
+			<staticText>
+				<reportElement x="18" y="13" width="100" height="30" uuid="74c18f34-93f7-474e-a8ad-6f1f87d4ebf3">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (DGM FINANCE)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="158" y="13" width="100" height="30" uuid="b0542190-76c6-46da-9463-1ec6636f8425">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (DGM MARKETING)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="298" y="13" width="100" height="30" uuid="b6711448-aed3-4406-b293-4053c1e898a4">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (AGM FINANCE)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="438" y="13" width="100" height="30" uuid="55703d06-2f11-4617-94c3-da7349ad9e88">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (AGM MARKETING)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="148" y="84" width="110" height="30" uuid="c2e1102d-04fc-47a4-8c5c-1abbe7152e50">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (CHAIRMAN)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="298" y="84" width="110" height="30" uuid="e484653e-e989-43b3-8ace-cefd85977433">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (GENERAL MANAGER)]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="133" width="550" height="1" uuid="abede379-57c2-4045-bf5c-13b903c70f92"/>
+			</line>
+			<staticText>
+				<reportElement x="370" y="52" width="100" height="30" uuid="22938035-e4bf-4652-9a93-dcc3d6cae272">
+					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (PANEL MEMBER 3)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="230" y="52" width="100" height="30" uuid="3bb8cc93-cb9d-4a48-be1b-d45a03a7b7fa">
+					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (PANEL MEMBER 2)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="90" y="52" width="100" height="30" uuid="5b52e41f-6179-4cd7-8489-5ac29f38abd1">
+					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (PANEL MEMBER 1)]]></text>
+			</staticText>
+			<textField pattern="yyyy MMMM dd">
+				<reportElement x="10" y="133" width="528" height="16" uuid="cbb43bbf-1994-4cd7-935d-fef0767abb93"/>
+				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

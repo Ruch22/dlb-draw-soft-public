@@ -1,0 +1,156 @@
+{
+  "GameSeries": "LW",
+  "DrawNo": 4209,
+  "GameDescription": "LAGNA WASANA Wednesday",
+  "DrawDate": "2024-07-03",
+  "DrawnTime": "2024-07-03T12:33:42.8791103Z",
+  "SalesFileName": "LWW030724.txt",
+  "SalesFileChecksum": "2ca5e3346f391197cc1fbf37c286d5de14be6767418bb363655ba22abbf6c4d9",
+  "TotalPayable": 11028640.0,
+  "WinningNos": [
+    {
+      "Type": "FirstDrawWinningNo",
+      "Code": "WinningNo1",
+      "Value": "01",
+      "Description": null
+    },
+    {
+      "Type": "FirstDrawWinningNo",
+      "Code": "WinningNo2",
+      "Value": "28",
+      "Description": null
+    },
+    {
+      "Type": "FirstDrawWinningNo",
+      "Code": "WinningNo3",
+      "Value": "37",
+      "Description": null
+    },
+    {
+      "Type": "FirstDrawWinningNo",
+      "Code": "WinningNo4",
+      "Value": "58",
+      "Description": null
+    },
+    {
+      "Type": "FirstDrawWinningNo",
+      "Code": "Lagna",
+      "Value": "CANCER",
+      "Description": null
+    },
+    {
+      "Type": "SpecialDrawWinningNo",
+      "Code": "S1",
+      "Value": "343477",
+      "Description": "Special 50000"
+    }
+  ],
+  "PrizeCodes": [
+    {
+      "Code": "01",
+      "PrizeType": "Cash",
+      "Description": "Jackpot",
+      "Value": 8682271.2
+    },
+    {
+      "Code": "02",
+      "PrizeType": "Cash",
+      "Description": "Rs. 1000000.00",
+      "Value": 1000000.0
+    },
+    {
+      "Code": "03",
+      "PrizeType": "Cash",
+      "Description": "Rs. 20000.00",
+      "Value": 20000.0
+    },
+    {
+      "Code": "04",
+      "PrizeType": "Cash",
+      "Description": "Rs. 2000.00",
+      "Value": 2000.0
+    },
+    {
+      "Code": "05",
+      "PrizeType": "Cash",
+      "Description": "Rs. 400.00",
+      "Value": 400.0
+    },
+    {
+      "Code": "06",
+      "PrizeType": "Cash",
+      "Description": "Rs. 200.00",
+      "Value": 200.0
+    },
+    {
+      "Code": "07",
+      "PrizeType": "Cash",
+      "Description": "Rs. 120.00",
+      "Value": 120.0
+    },
+    {
+      "Code": "08",
+      "PrizeType": "Cash",
+      "Description": "Rs. 40.00",
+      "Value": 40.0
+    },
+    {
+      "Code": "09",
+      "PrizeType": "Cash",
+      "Description": "Rs. 40.00",
+      "Value": 40.0
+    }
+  ],
+  "ThisDrawPrizes": [
+    {
+      "Description": "This Draw First Prize (Super Jackpot)",
+      "Value": 8682271.2,
+      "PrizeCode": "01"
+    }
+  ],
+  "NextDrawPrizes": [
+    {
+      "Description": "Next Draw First Prize (Super Jackpot)",
+      "Value": 8896533.2,
+      "PrizeCode": "01"
+    }
+  ],
+  "Files": [
+    {
+      "Type": "ResultSheet",
+      "Description": "ResultSheet",
+      "FileName": "LW_4209_RESULT_SHEET.PDF",
+      "Checksum": "0395e18850bd24e793b88f1cfff25c4e2d07d0fcf47c2b9f8b4e42f70c1a87e0"
+    },
+    {
+      "Type": "PrintedTicketWinnerFile",
+      "Description": "Winner file for Printed Tickets",
+      "FileName": "DLB_PRINTED_WINNER_LW_4209_03-07-2024.txt",
+      "Checksum": "f7cfdedca567a2e62fdf7255adfc6a9d82ab699abf0b8cdeaee48a215ffbfd62"
+    },
+    {
+      "Type": "ETicketWinnerFile",
+      "Description": "Winner File For E-Tickets",
+      "FileName": "DLB_WINNER_LW_4209_03-07-2024.txt",
+      "Checksum": "e292b60c21a2aeebe6823729c22cbf2c7c6ec17cff305a95acb3cc190903260d"
+    },
+    {
+      "Type": "CgiXmlFile",
+      "Description": "Data for TV Telecast",
+      "FileName": "LW_XML_2024-07-03_4209.xml",
+      "Checksum": "8538fc0156d58f477d94220fae9f23383e3f39571e4b641b377481197ef50898"
+    },
+    {
+      "Type": "PrizePayoutDistributionImageFile",
+      "Description": "Price Distribution image file For Web",
+      "FileName": "LW_PRIZE_2024-07-03_4209.png",
+      "Checksum": "7bef40162a4a274643d1b0e65b4cfe107f21863f3610ba2c040da948fbafa38b"
+    },
+    {
+      "Type": "SpecialDrawWinningImageFile",
+      "Description": "Special Draw image file For Web",
+      "FileName": "DLB_LW_SPECIAL_DRAW_2024-07-03_4209.png",
+      "Checksum": "61cb7ccfdcef1c3879fa121b855e6064c2730d9312b725dc1f3ea8d88a4a3ed7"
+    }
+  ]
+}
