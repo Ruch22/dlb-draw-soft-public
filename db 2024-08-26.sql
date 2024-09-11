@@ -1,5 +1,3 @@
-CREATE DATABASE  IF NOT EXISTS `lottery_new` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `lottery_new`;
 -- MySQL dump 10.13  Distrib 8.0.34, for Win64 (x86_64)
 --
 -- Host: localhost    Database: lottery_new
@@ -93,7 +91,7 @@ CREATE TABLE `draw_prizes` (
   `e_count` int DEFAULT NULL,
   `main_count` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2016 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3156 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -102,6 +100,7 @@ CREATE TABLE `draw_prizes` (
 
 LOCK TABLES `draw_prizes` WRITE;
 /*!40000 ALTER TABLE `draw_prizes` DISABLE KEYS */;
+INSERT INTO `draw_prizes` VALUES (2064,'LW','4238','2024-08-01','1',4687919.6,'4 NOS, ZODIAC SIGN',0,0,0,0),(2065,'LW','4238','2024-08-01','2',1000000,'4 NOS',1,1,0,0),(2066,'LW','4238','2024-08-01','3',20000,'3 NOS, ZODIAC SIGN',21,21,0,0),(2067,'LW','4238','2024-08-01','4',2000,'3 NOS',216,215,1,0),(2068,'LW','4238','2024-08-01','5',400,'2 NOS, ZODIAC SIGN',813,813,0,0),(2069,'LW','4238','2024-08-01','6',200,'2 NOS',9090,9077,13,0),(2070,'LW','4238','2024-08-01','7',120,'1 NO, ZODIAC SIGN',10310,10291,19,0),(2071,'LW','4238','2024-08-01','8',40,'1 NO',112997,112817,178,0),(2072,'LW','4238','2024-08-01','9',40,'ZODIAC SIGN',35283,35233,50,0),(2073,'KP','1702','2024-08-01','1',536301297.8,'4 NOS, ENGLISH LETTER, SUPER NO',0,0,0,0),(2074,'KP','1702','2024-08-01','2',10000000,'4 NOS, ENGLISH LETTER',0,0,0,0),(2075,'KP','1702','2024-08-01','3',10000000,'4 NOS, SUPER NO',0,0,0,0),(2076,'KP','1702','2024-08-01','4',2000000,'4 NOS',1,1,0,1),(2077,'KP','1702','2024-08-01','5',200000,'3 NOS, ENGLISH LETTER',4,4,0,4),(2078,'KP','1702','2024-08-01','6',4000,'3 NOS',107,107,0,114),(2079,'KP','1702','2024-08-01','7',2000,'2 NOS, ENGLISH LETTER',262,262,0,262),(2080,'KP','1702','2024-08-01','8',200,'2 NOS',6092,6086,6,6305),(2081,'KP','1702','2024-08-01','9',200,'1 NO, ENGLISH LETTER',3617,3607,10,3617),(2082,'KP','1702','2024-08-01','10',40,'1 NO',93054,92818,236,95637),(2083,'KP','1702','2024-08-01','11',40,'ENGLISH LETTER',15726,15698,28,15726),(2084,'KP','1702','2024-08-01','12',40,'SUPER NO',12657,9832,29,12657),(2124,'LW','4239','2024-08-02','1',4910899.2,'4 NOS, ZODIAC SIGN',0,0,0,0),(2125,'LW','4239','2024-08-02','2',1000000,'4 NOS',1,1,0,0),(2126,'LW','4239','2024-08-02','3',20000,'3 NOS, ZODIAC SIGN',15,15,0,0),(2127,'LW','4239','2024-08-02','4',2000,'3 NOS',211,211,0,0),(2128,'LW','4239','2024-08-02','5',400,'2 NOS, ZODIAC SIGN',825,825,0,0),(2129,'LW','4239','2024-08-02','6',200,'2 NOS',8989,8977,12,0),(2130,'LW','4239','2024-08-02','7',120,'1 NO, ZODIAC SIGN',10157,10148,9,0),(2131,'LW','4239','2024-08-02','8',40,'1 NO',111544,111427,116,0),(2132,'LW','4239','2024-08-02','9',40,'ZODIAC SIGN',34871,34837,34,0),(2133,'KP','1703','2024-08-02','1',536506545.8,'4 NOS, ENGLISH LETTER, SUPER NO',0,0,0,0),(2134,'KP','1703','2024-08-02','2',10000000,'4 NOS, ENGLISH LETTER',0,0,0,0),(2135,'KP','1703','2024-08-02','3',10000000,'4 NOS, SUPER NO',0,0,0,0),(2136,'KP','1703','2024-08-02','4',2000000,'4 NOS',0,0,0,0),(2137,'KP','1703','2024-08-02','5',200000,'3 NOS, ENGLISH LETTER',5,5,0,5),(2138,'KP','1703','2024-08-02','6',4000,'3 NOS',108,108,0,109),(2139,'KP','1703','2024-08-02','7',2000,'2 NOS, ENGLISH LETTER',236,235,1,244),(2140,'KP','1703','2024-08-02','8',200,'2 NOS',6064,6052,12,6171),(2141,'KP','1703','2024-08-02','9',200,'1 NO, ENGLISH LETTER',3584,3573,11,3779),(2142,'KP','1703','2024-08-02','10',40,'1 NO',90646,90451,195,92770),(2143,'KP','1703','2024-08-02','11',40,'ENGLISH LETTER',15609,15582,27,15609),(2144,'KP','1703','2024-08-02','12',40,'SUPER NO',12647,9381,16,12647),(2175,'LW','4240','2024-08-03','1',5131000.4,'4 NOS, ZODIAC SIGN',0,0,0,0),(2176,'LW','4240','2024-08-03','2',1000000,'4 NOS',1,1,0,0),(2177,'LW','4240','2024-08-03','3',20000,'3 NOS, ZODIAC SIGN',17,17,0,0),(2178,'LW','4240','2024-08-03','4',2000,'3 NOS',202,202,0,0),(2179,'LW','4240','2024-08-03','5',400,'2 NOS, ZODIAC SIGN',778,777,1,0),(2180,'LW','4240','2024-08-03','6',200,'2 NOS',8552,8536,16,0),(2181,'LW','4240','2024-08-03','7',120,'1 NO, ZODIAC SIGN',9682,9671,10,0),(2182,'LW','4240','2024-08-03','8',40,'1 NO',106580,106461,118,0),(2183,'LW','4240','2024-08-03','9',40,'ZODIAC SIGN',33265,33212,53,0),(2184,'KP','1704','2024-08-03','1',536707643,'4 NOS, ENGLISH LETTER, SUPER NO',0,0,0,0),(2185,'KP','1704','2024-08-03','2',10000000,'4 NOS, ENGLISH LETTER',0,0,0,0),(2186,'KP','1704','2024-08-03','3',10000000,'4 NOS, SUPER NO',0,0,0,0),(2187,'KP','1704','2024-08-03','4',2000000,'4 NOS',0,0,0,0),(2188,'KP','1704','2024-08-03','5',200000,'3 NOS, ENGLISH LETTER',4,4,0,5),(2189,'KP','1704','2024-08-03','6',4000,'3 NOS',94,94,0,97),(2190,'KP','1704','2024-08-03','7',2000,'2 NOS, ENGLISH LETTER',277,275,2,291),(2191,'KP','1704','2024-08-03','8',200,'2 NOS',5625,5614,11,5737),(2192,'KP','1704','2024-08-03','9',200,'1 NO, ENGLISH LETTER',3462,3454,8,3617),(2193,'KP','1704','2024-08-03','10',40,'1 NO',86979,86772,207,88821),(2194,'KP','1704','2024-08-03','11',40,'ENGLISH LETTER',14826,14780,46,14826),(2195,'KP','1704','2024-08-03','12',40,'SUPER NO',12038,9110,34,12038),(2229,'LW','4241','2024-08-04','1',5341053.6,'4 NOS, ZODIAC SIGN',1,1,0,0),(2230,'LW','4241','2024-08-04','2',1000000,'4 NOS',0,0,0,0),(2231,'LW','4241','2024-08-04','3',20000,'3 NOS, ZODIAC SIGN',14,14,0,0),(2232,'LW','4241','2024-08-04','4',2000,'3 NOS',163,163,0,0),(2233,'LW','4241','2024-08-04','5',400,'2 NOS, ZODIAC SIGN',667,666,1,0),(2234,'LW','4241','2024-08-04','6',200,'2 NOS',6954,6944,10,0),(2235,'LW','4241','2024-08-04','7',120,'1 NO, ZODIAC SIGN',7992,7975,17,0),(2236,'LW','4241','2024-08-04','8',40,'1 NO',87396,87249,146,0),(2237,'LW','4241','2024-08-04','9',40,'ZODIAC SIGN',27256,27202,53,0),(2238,'KP','1705','2024-08-04','1',536899785.8,'4 NOS, ENGLISH LETTER, SUPER NO',0,0,0,0),(2239,'KP','1705','2024-08-04','2',10000000,'4 NOS, ENGLISH LETTER',0,0,0,0),(2240,'KP','1705','2024-08-04','3',10000000,'4 NOS, SUPER NO',0,0,0,0),(2241,'KP','1705','2024-08-04','4',2000000,'4 NOS',0,0,0,0),(2242,'KP','1705','2024-08-04','5',200000,'3 NOS, ENGLISH LETTER',2,2,0,2),(2243,'KP','1705','2024-08-04','6',4000,'3 NOS',101,101,0,102),(2244,'KP','1705','2024-08-04','7',2000,'2 NOS, ENGLISH LETTER',161,161,0,161),(2245,'KP','1705','2024-08-04','8',200,'2 NOS',4625,4605,20,4760),(2246,'KP','1705','2024-08-04','9',200,'1 NO, ENGLISH LETTER',2787,2776,11,2787),(2247,'KP','1705','2024-08-04','10',40,'1 NO',70687,70474,213,72634),(2248,'KP','1705','2024-08-04','11',40,'ENGLISH LETTER',12180,12141,39,12180),(2249,'KP','1705','2024-08-04','12',40,'SUPER NO',9707,7607,20,9707),(2499,'KP','1706','2024-08-07','1',537056166.6,'4 NOS, ENGLISH LETTER, SUPER NO',0,0,0,0),(2500,'KP','1706','2024-08-07','2',10000000,'4 NOS, ENGLISH LETTER',0,0,0,0),(2501,'KP','1706','2024-08-07','3',10000000,'4 NOS, SUPER NO',0,0,0,0),(2502,'KP','1706','2024-08-07','4',2000000,'4 NOS',0,0,0,0),(2503,'KP','1706','2024-08-07','5',200000,'3 NOS, ENGLISH LETTER',4,4,0,4),(2504,'KP','1706','2024-08-07','6',4000,'3 NOS',82,81,1,84),(2505,'KP','1706','2024-08-07','7',2000,'2 NOS, ENGLISH LETTER',182,181,1,189),(2506,'KP','1706','2024-08-07','8',200,'2 NOS',4601,4586,15,4706),(2507,'KP','1706','2024-08-07','9',200,'1 NO, ENGLISH LETTER',2857,2845,12,3000),(2508,'KP','1706','2024-08-07','10',40,'1 NO',70617,70413,204,72284),(2509,'KP','1706','2024-08-07','11',40,'ENGLISH LETTER',11985,11943,42,11985),(2510,'KP','1706','2024-08-07','12',40,'SUPER NO',9793,7291,32,9793),(2511,'LW','4242','2024-08-07','1',3000000,'4 NOS, ZODIAC SIGN',0,0,0,0),(2512,'LW','4242','2024-08-07','2',1000000,'4 NOS',1,1,0,0),(2513,'LW','4242','2024-08-07','3',20000,'3 NOS, ZODIAC SIGN',12,12,0,0),(2514,'LW','4242','2024-08-07','4',2000,'3 NOS',162,162,0,0),(2515,'LW','4242','2024-08-07','5',400,'2 NOS, ZODIAC SIGN',653,651,2,0),(2516,'LW','4242','2024-08-07','6',200,'2 NOS',6982,6968,14,0),(2517,'LW','4242','2024-08-07','7',120,'1 NO, ZODIAC SIGN',7944,7931,13,0),(2518,'LW','4242','2024-08-07','8',40,'1 NO',87362,87223,139,0),(2519,'LW','4242','2024-08-07','9',40,'ZODIAC SIGN',27321,27265,56,0),(2715,'KP','1707','2024-08-08','1',537212547.4,'4 NOS, ENGLISH LETTER, SUPER NO',0,0,0,0),(2716,'KP','1707','2024-08-08','2',10000000,'4 NOS, ENGLISH LETTER',0,0,0,0),(2717,'KP','1707','2024-08-08','3',10000000,'4 NOS, SUPER NO',0,0,0,0),(2718,'KP','1707','2024-08-08','4',2000000,'4 NOS',0,0,0,0),(2719,'KP','1707','2024-08-08','5',200000,'3 NOS, ENGLISH LETTER',3,3,0,3),(2720,'KP','1707','2024-08-08','6',4000,'3 NOS',79,79,0,82),(2721,'KP','1707','2024-08-08','7',2000,'2 NOS, ENGLISH LETTER',162,161,1,171),(2722,'KP','1707','2024-08-08','8',200,'2 NOS',4626,4616,10,4712),(2723,'KP','1707','2024-08-08','9',200,'1 NO, ENGLISH LETTER',2794,2782,12,2936),(2724,'KP','1707','2024-08-08','10',40,'1 NO',70380,70148,232,71997),(2725,'KP','1707','2024-08-08','11',40,'ENGLISH LETTER',12070,12037,33,12070),(2726,'KP','1707','2024-08-08','12',40,'SUPER NO',9761,7234,41,9761);
 /*!40000 ALTER TABLE `draw_prizes` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -141,8 +140,13 @@ CREATE TABLE `draws` (
   `main_payout` double DEFAULT NULL,
   `special_payout` double DEFAULT NULL,
   `status` int DEFAULT NULL,
+  `act_no1` varchar(3) DEFAULT NULL,
+  `act_no2` varchar(3) DEFAULT NULL,
+  `act_no3` varchar(3) DEFAULT NULL,
+  `act_no4` varchar(3) DEFAULT NULL,
+  `draw_time` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=211 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=326 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -151,7 +155,7 @@ CREATE TABLE `draws` (
 
 LOCK TABLES `draws` WRITE;
 /*!40000 ALTER TABLE `draws` DISABLE KEYS */;
-INSERT INTO `draws` VALUES (62,'KP','1701',NULL,NULL,'actual',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,536301297.8,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),(142,'LW','4237',NULL,NULL,'actual',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,4687919.6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO `draws` VALUES (62,'KP','1701',NULL,NULL,'actual',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,536301297.8,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),(142,'LW','4237',NULL,NULL,'actual',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,4687919.6,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL),(216,'LW','4238','2024-08-01','Thursday','actual','14','19','24','26','','','B','210998',4,4687919.6,4910899.199999999,'421800001 - 421857600',55654,909,40,557449,168735,5710719.6,11363600,50.065566536131556,0.8969430387353822,1,NULL,NULL,NULL,NULL,NULL),(217,'KP','1702','2024-08-01','Thursday','actual','29','31','63','72','','','E','16',1,536301297.8,536506545.8,'481650001 - 481703100',51197,1150,40,513120,131520,558507817.8,10551280,51.407468038665414,0,1,NULL,NULL,NULL,NULL,NULL),(222,'LW','4239','2024-08-02','Friday','actual','23','01','34','32','','','H','201337',3,4910899.199999999,5131000.399999999,'509000001 - 509057391',54966,593,40,550253,166616,5933699.2,11075240,49.63734863780843,0.6815046896609378,1,NULL,NULL,NULL,NULL,NULL),(223,'KP','1703','2024-08-02','Friday','actual','34','25','07','53','','','K','36',1,536506545.8,536707643,'091650001 - 091702500',50175,993,40,502743,128899,558713065.8,8589680,42.714070608640995,0,1,NULL,NULL,NULL,NULL,NULL),(227,'LW','4240','2024-08-03','Saturday','actual','31','38','46','62','','','B','179445',4,5131000.399999999,5341053.6,'445700001 - 445755734',52450,633,40,525133,159081,6153800.4,10721240,50.08845378218471,0.9521397436458955,1,'46','38','31','62',NULL),(228,'KP','1704','2024-08-03','Saturday','actual','14','45','57','67','','','Y','29',1,536707643,536899785.8,'491050001 - 491100997',47911,1247,40,480357,123305,558914163,8101120,42.16197536415624,0,1,'57','45','14','67',NULL),(232,'LW','4241','2024-08-04','Sunday','actual','05','17','43','49','','','C','179522',3,5341053.6,3000000,'045400001 - 045446800',43006,719,40,430779,130446,6363853.6,13299773.6,76.3139196664647,0.8705159722270585,1,'05','49','17','43','2024-08-04 18:00:00'),(233,'KP','1705','2024-08-04','Sunday','actual','02','14','32','59','','','J','38',1,536899785.8,537056166.5999999,'061200001 - 061242591',38977,1182,40,390952,100250,559106305.8,6311360,40.358918741942745,0,1,'14','59','02','32','2024-08-04 18:30:00'),(260,'KP','1706','2024-08-07','Wednesday','actual','15','25','35','36','','','D','25',1,537056166.5999999,537212547.3999999,'061200001 - 061242591',38977,1182,40,390952,100121,559262686.6,6679400,42.71240459186805,0,1,'15','25','35','36','2024-08-07 15:56:33'),(261,'LW','4242','2024-08-07','Wednesday','actual','15','25','35','45','','','C','124655',3,3000000,3172311.6,'045400001 - 045446800',43006,719,40,430779,130440,4022800,8912200,50.850900345652875,0.8705159722270585,1,'15','25','35','45','2024-08-07 16:03:23'),(282,'KP','1707','2024-08-08','Thursday','actual','12','32','45','61','','','E','12',1,537212547.3999999,537368928.1999998,'061200001 - 061242591',38977,1182,40,390952,99875,559419067.4,6412440,41.00528965192658,0,1,'12','45','32','61','2024-08-08 13:27:16');
 /*!40000 ALTER TABLE `draws` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -180,6 +184,34 @@ LOCK TABLES `file_category` WRITE;
 /*!40000 ALTER TABLE `file_category` DISABLE KEYS */;
 INSERT INTO `file_category` VALUES (1,'LW','ResultSheet','ResultSheet','RESULT_SHEET'),(2,'LW','PrintedTicketWinnerFile','Winner file for Printed Tickets','DLB_PRINTED_WINNER'),(3,'LW','ETicketWinnerFile','Winner File For E-Tickets','DLB_WINNER'),(4,'LW','CgiXmlFile','Data for TV Telecast','XML'),(5,'LW','PrizePayoutDistributionImageFile','Price Distribution image file For Web','PRIZE'),(6,'LW','SpecialDrawWinningImageFile','Special Draw image file For Web','SPECIAL_DRAW'),(7,'KP','ResultSheet','ResultSheet','RESULT_SHEET'),(8,'KP','PrintedTicketWinnerFile','Winner file for Printed Tickets','DLB_PRINTED_WINNER'),(9,'KP','ETicketWinnerFile','Winner File For E-Tickets','DLB_WINNER'),(10,'KP','CgiXmlFile','Data for TV Telecast','XML'),(11,'KP','PrizePayoutDistributionImageFile','Price Distribution image file For Web','PRIZE');
 /*!40000 ALTER TABLE `file_category` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `file_paths`
+--
+
+DROP TABLE IF EXISTS `file_paths`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `file_paths` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `type` varchar(45) DEFAULT NULL,
+  `ip` varchar(45) DEFAULT NULL,
+  `path` varchar(255) DEFAULT NULL,
+  `username` varchar(45) DEFAULT NULL,
+  `password` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `file_paths`
+--
+
+LOCK TABLES `file_paths` WRITE;
+/*!40000 ALTER TABLE `file_paths` DISABLE KEYS */;
+INSERT INTO `file_paths` VALUES (1,'PACKAGE','192.168.101.146','\\\\192.168.101.146\\Users\\Public\\Documents\\Package Files','dlbadmin','dlb@123'),(2,'XML','192.168.101.146','\\\\192.168.101.146\\Users\\Public\\Documents\\XML Files','dlbadmin','dlb@123');
+/*!40000 ALTER TABLE `file_paths` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -221,6 +253,30 @@ INSERT INTO `games` VALUES (1,'Lagna Wasanawa','ලග්න වාසනාව'
 UNLOCK TABLES;
 
 --
+-- Table structure for table `live`
+--
+
+DROP TABLE IF EXISTS `live`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `live` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `date` date DEFAULT NULL,
+  `is_live` varchar(1) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `live`
+--
+
+LOCK TABLES `live` WRITE;
+/*!40000 ALTER TABLE `live` DISABLE KEYS */;
+/*!40000 ALTER TABLE `live` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `prizing_tiers`
 --
 
@@ -251,7 +307,7 @@ CREATE TABLE `prizing_tiers` (
 
 LOCK TABLES `prizing_tiers` WRITE;
 /*!40000 ALTER TABLE `prizing_tiers` DISABLE KEYS */;
-INSERT INTO `prizing_tiers` VALUES (1,'LW','1',NULL,'Cash','Jackpot','4 NOS, ZODIAC SIGN',4687919.6,4,0,1,0,1),(2,'LW','2',NULL,'Cash','Rs. 1000000.00','4 NOS',1000000,4,0,0,0,1),(3,'LW','3',NULL,'Cash','Rs. 20000.00','3 NOS, ZODIAC SIGN',20000,3,0,1,0,1),(4,'LW','4',NULL,'Cash','Rs. 2000.00','3 NOS',2000,3,0,0,0,1),(5,'LW','5',NULL,'Cash','Rs. 400.00','2 NOS, ZODIAC SIGN',400,2,0,1,0,1),(6,'LW','6',NULL,'Cash','Rs. 200.00','2 NOS',200,2,0,0,0,1),(7,'LW','7',NULL,'Cash','Rs. 120.00','1 NO, ZODIAC SIGN',120,1,0,1,0,1),(8,'LW','8',NULL,'Cash','Rs. 40.00','1 NO',40,1,0,0,0,1),(9,'LW','9',NULL,'Cash','Rs. 40.00','ZODIAC SIGN',40,0,0,1,0,1),(10,'LW','10',NULL,'Cash','Rs. 50000.00','SECOND CHANCE',50000,0,0,0,1,0),(11,'LW','11',NULL,'Cash','Rs. 50040.00','ZODIAC SIGN, SECOND CHANCE',50040,0,0,1,1,0),(12,'LW','12',NULL,'Cash','Rs. 50040.00','1 NO, SECOND CHANCE',50040,1,0,0,1,0),(13,'LW','13',NULL,'Cash','Rs. 50120.00','1 NO, ZODIAC SIGN, SECOND CHANCE',50120,1,0,1,1,0),(14,'LW','14',NULL,'Cash','Rs. 50200.00','2 NOS, SECOND CHANCE',50200,2,0,0,1,0),(15,'LW','15',NULL,'Cash','Rs. 50400.00','2 NOS, ZODIAC SIGN, SECOND CHANCE',50400,2,0,1,1,0),(16,'LW','16',NULL,'Cash','Rs. 52000.00','3 NOS, SECOND CHANCE',52000,3,0,0,1,0),(17,'LW','17',NULL,'Cash','Rs. 70000.00','3 NOS, ZODIAC SIGN, SECOND CHANCE',70000,3,0,1,1,0),(18,'LW','18',NULL,'Cash','Rs. 1050000.00','4 NOS, SECOND CHANCE',1050000,4,0,0,1,0),(19,'LW','19',NULL,'Cash','Jackpot + Second Chance','4 NOS, ZODIAC SIGN, SECOND CHANCE',3332012,4,0,1,1,0),(20,'KP','1',NULL,'Cash','Jackpot','4 NOS, ENGLISH LETTER, SUPER NO',536301297.8,4,1,0,1,1),(21,'KP','2',NULL,'Cash','Rs. 10000000.00','4 NOS, ENGLISH LETTER',10000000,4,1,0,0,1),(22,'KP','3',NULL,'Cash','Rs. 10000000.00','4 NOS, SUPER NO',10000000,4,0,0,1,1),(23,'KP','4',NULL,'Cash','Rs. 2000000.00','4 NOS',2000000,4,0,0,0,1),(24,'KP','5',NULL,'Cash','Rs. 200000.00','3 NOS, ENGLISH LETTER',200000,3,1,0,0,1),(25,'KP','6',NULL,'Cash','Rs. 4000.00','3 NOS',4000,3,0,0,0,1),(26,'KP','7',NULL,'Cash','Rs. 2000.00','2 NOS, ENGLISH LETTER',2000,2,1,0,0,1),(27,'KP','8',NULL,'Cash','Rs. 200.00','2 NOS',200,2,0,0,0,1),(28,'KP','9',NULL,'Cash','Rs. 200.00','1 NO, ENGLISH LETTER',200,1,1,0,0,1),(29,'KP','10',NULL,'Cash','Rs. 40.00','1 NO',40,1,0,0,0,1),(30,'KP','11',NULL,'Cash','Rs. 40.00','ENGLISH LETTER',40,0,1,0,0,1),(31,'KP','12',NULL,'Cash','Rs. 40.00','SUPER NO',40,0,0,0,1,1),(32,'KP','13',NULL,'Cash','Rs. 80.00','ENGLISH LETTER, SUPER NO',80,0,1,0,1,0),(33,'KP','14',NULL,'Cash','Rs. 80.00','1 NO, SUPER NO',80,1,0,0,1,0),(34,'KP','15',NULL,'Cash','Rs. 240.00','1 NO, ENGLISH LETTER, SUPER NO',240,1,1,0,1,0),(35,'KP','16',NULL,'Cash','Rs. 240.00','2 NOS, SUPER NO',240,2,0,0,1,0),(36,'KP','17',NULL,'Cash','Rs. 2040.00','2 NOS, ENGLISH LETTER, SUPER NO',2040,2,1,0,1,0),(37,'KP','18',NULL,'Cash','Rs. 4040.00','3 NOS, SUPER NO',4040,3,0,0,1,0),(38,'KP','19',NULL,'Cash','Rs. 200040.00','3 NOS, ENGLISH LETTER, SUPER NO',200040,3,1,0,1,0);
+INSERT INTO `prizing_tiers` VALUES (1,'LW','1',NULL,'Cash','Jackpot','4 NOS, ZODIAC SIGN',3344623.2,4,0,1,0,1),(2,'LW','2',NULL,'Cash','Rs. 1000000.00','4 NOS',1000000,4,0,0,0,1),(3,'LW','3',NULL,'Cash','Rs. 20000.00','3 NOS, ZODIAC SIGN',20000,3,0,1,0,1),(4,'LW','4',NULL,'Cash','Rs. 2000.00','3 NOS',2000,3,0,0,0,1),(5,'LW','5',NULL,'Cash','Rs. 400.00','2 NOS, ZODIAC SIGN',400,2,0,1,0,1),(6,'LW','6',NULL,'Cash','Rs. 200.00','2 NOS',200,2,0,0,0,1),(7,'LW','7',NULL,'Cash','Rs. 120.00','1 NO, ZODIAC SIGN',120,1,0,1,0,1),(8,'LW','8',NULL,'Cash','Rs. 40.00','1 NO',40,1,0,0,0,1),(9,'LW','9',NULL,'Cash','Rs. 40.00','ZODIAC SIGN',40,0,0,1,0,1),(10,'LW','10',NULL,'Cash','Rs. 50000.00','SECOND CHANCE',50000,0,0,0,1,0),(11,'LW','11',NULL,'Cash','Rs. 50040.00','ZODIAC SIGN, SECOND CHANCE',50040,0,0,1,1,0),(12,'LW','12',NULL,'Cash','Rs. 50040.00','1 NO, SECOND CHANCE',50040,1,0,0,1,0),(13,'LW','13',NULL,'Cash','Rs. 50120.00','1 NO, ZODIAC SIGN, SECOND CHANCE',50120,1,0,1,1,0),(14,'LW','14',NULL,'Cash','Rs. 50200.00','2 NOS, SECOND CHANCE',50200,2,0,0,1,0),(15,'LW','15',NULL,'Cash','Rs. 50400.00','2 NOS, ZODIAC SIGN, SECOND CHANCE',50400,2,0,1,1,0),(16,'LW','16',NULL,'Cash','Rs. 52000.00','3 NOS, SECOND CHANCE',52000,3,0,0,1,0),(17,'LW','17',NULL,'Cash','Rs. 70000.00','3 NOS, ZODIAC SIGN, SECOND CHANCE',70000,3,0,1,1,0),(18,'LW','18',NULL,'Cash','Rs. 1050000.00','4 NOS, SECOND CHANCE',1050000,4,0,0,1,0),(19,'LW','19',NULL,'Cash','Jackpot + Second Chance','4 NOS, ZODIAC SIGN, SECOND CHANCE',3332012,4,0,1,1,0),(20,'KP','1',NULL,'Cash','Jackpot','4 NOS, ENGLISH LETTER, SUPER NO',537525308.9999998,4,1,0,1,1),(21,'KP','2',NULL,'Cash','Rs. 10000000.00','4 NOS, ENGLISH LETTER',10000000,4,1,0,0,1),(22,'KP','3',NULL,'Cash','Rs. 10000000.00','4 NOS, SUPER NO',10000000,4,0,0,1,1),(23,'KP','4',NULL,'Cash','Rs. 2000000.00','4 NOS',2000000,4,0,0,0,1),(24,'KP','5',NULL,'Cash','Rs. 200000.00','3 NOS, ENGLISH LETTER',200000,3,1,0,0,1),(25,'KP','6',NULL,'Cash','Rs. 4000.00','3 NOS',4000,3,0,0,0,1),(26,'KP','7',NULL,'Cash','Rs. 2000.00','2 NOS, ENGLISH LETTER',2000,2,1,0,0,1),(27,'KP','8',NULL,'Cash','Rs. 200.00','2 NOS',200,2,0,0,0,1),(28,'KP','9',NULL,'Cash','Rs. 200.00','1 NO, ENGLISH LETTER',200,1,1,0,0,1),(29,'KP','10',NULL,'Cash','Rs. 40.00','1 NO',40,1,0,0,0,1),(30,'KP','11',NULL,'Cash','Rs. 40.00','ENGLISH LETTER',40,0,1,0,0,1),(31,'KP','12',NULL,'Cash','Rs. 40.00','SUPER NO',40,0,0,0,1,1),(32,'KP','13',NULL,'Cash','Rs. 80.00','ENGLISH LETTER, SUPER NO',80,0,1,0,1,0),(33,'KP','14',NULL,'Cash','Rs. 80.00','1 NO, SUPER NO',80,1,0,0,1,0),(34,'KP','15',NULL,'Cash','Rs. 240.00','1 NO, ENGLISH LETTER, SUPER NO',240,1,1,0,1,0),(35,'KP','16',NULL,'Cash','Rs. 240.00','2 NOS, SUPER NO',240,2,0,0,1,0),(36,'KP','17',NULL,'Cash','Rs. 2040.00','2 NOS, ENGLISH LETTER, SUPER NO',2040,2,1,0,1,0),(37,'KP','18',NULL,'Cash','Rs. 4040.00','3 NOS, SUPER NO',4040,3,0,0,1,0),(38,'KP','19',NULL,'Cash','Rs. 200040.00','3 NOS, ENGLISH LETTER, SUPER NO',200040,3,1,0,1,0);
 /*!40000 ALTER TABLE `prizing_tiers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -307,7 +363,7 @@ CREATE TABLE `winners` (
   `agent_adrs_tm` varchar(255) DEFAULT NULL,
   `ticket_type` varchar(3) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7293 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7800 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -316,7 +372,50 @@ CREATE TABLE `winners` (
 
 LOCK TABLES `winners` WRITE;
 /*!40000 ALTER TABLE `winners` DISABLE KEYS */;
+INSERT INTO `winners` VALUES (7317,'LW','2024-08-01','4238','421810296','4238-421810296-6-06','12',50040,'030637','K.V. RUPASINGHA','317/14, SARASAVIGAMA PARA\nMAHAKANDA, HINDAGALA\nHINDAGALA JUNCTION','කේ.වී. රූපසිංහ මහතා','නො. 317/14, සරසවිගම පාර, මහකන්ද, හිඳගල.\nහිඳගල හන්දිය.','fla\'ù\' rEmisxy uy;d','ys|., ykaÈh\'','jpU.Nf.tp.&grpq;`f','`pe;jfy re;jp','P'),(7318,'LW','2024-08-01','4238','421823421','4238-421823421-0-06','10',50000,'070847','W.WIJESIRI','KABALLAGAHAWATTA\nKADAPOLA, PASGODA\nKEBALLAGAHAWATTA, PASGODA, KADAWALA','ඩබ්. විජේසිරි මහතා','කැබැල්ලගහ වත්ත, කඩපල, පස්ගොඩ.\nකඩපලන, පස්ගොඩ.','ví\' úfÊisß uy;d','lvm,k\" miaf.dv\'','jpU.lg;.tpN[rpup','g];nfhl','P'),(7319,'LW','2024-08-01','4238','421836546','4238-421836546-2-06','12',50040,'232493','W.A.N.N.A JAYATHILAKA','NO 90/1 KALUKODHAYAWA\nMALWANE\nBandarawattha Junction, Biyagama','ඩබ්.ඒ.එන්. නිල්මිණී ජයතිලක මිය','නො. 90/1, කළුකොඳයාව, මල්වාන.\nබියගම මංසන්ධිය.','ví\'ta\'tka\' ks,añKS ch;s,l ñh','ìh.u','jpUkjp.vd;.V.[ajpyf','gpafk','P'),(7320,'LW','2024-08-01','4238','421849671','4238-421849671-5-06','10',50000,'017005','T.A.D. THILAKARATHNE','NO 158/3, KOTAGEDARA ROAD\nPALLIYAWATHTHA, MADAPATHA, PILIYANDALA\nPILIYANDALA','ටී.ඒ.ඩී. තිලකරත්න මහතා','අංක 158/3, කොටගෙදර පාර, පල්ලියවත්ත, මඩපාත, පිළියන්දල\nපිළියන්දල','à\'ta\'ã\' ;s,lr;ak uy;d','ms<shkao,','jpU?.up.V.B.jpyfuj;d','gpypae;jy','P'),(7321,'LW','2024-08-01','4238','421851376','4238-421851376-3-09','2',1000000,'017367','K.U .KANTHI SHIRANI','23/23 D- WALLS LANE, MODARA\nCOLOMBO15.\nMALWATTA ROAD, COLOMBO 11','කේ.යූ කාන්ති ශිරාණි මහත්මිය','නො.23/23 ඩී, වෝල්ස් වීදිය,, මෝදර, කොළඹ 15.\nමල්වත්ත පාර, කොළඹ 11.','fla\'hQ\' ldka;s YsrdKs ñh','u,aj;a; mdr\" fld<U 11\'','jpUkjp.Nf.a+.fhe;jp rpuhzp','ky;tj;ij tPjp nfhOk;G - 11','P'),(7322,'KP','2024-08-01','1702','481653438','1702-481653438-4-02','5',200000,'030520','W.H.G. PEIRIS','83/B,\nPAHALA TENNEKUMBURA,, KANDY.\nInfront of Old Laksala - KANDY.','ඩබ්.එච්.ජී.පීරිස් මිය','නො. 83/බී,, පහළ තැන්නේකුඹුර,, මහනුවර.\nමහනුවර.','ví\'tÉ\'Ô\'mSßia ñh','uykqjr\'','jpUkjp.lgps;A+.vr;.[P.gPup];','fz;b.','P'),(7323,'KP','2024-08-01','1702','481660192','1702-481660192-8-01','5',200000,'030688','R. A. AJITH RANASINGHA','21/12, METHSIRIPAYA,KURUNEGALA ROAD\nKATUGASTOTA\nMETHSIRIPAYA,KATUGASTOTA','ආර්.ඒ.අජිත් රණසිංහ මහතා','21/12,මෙත්සිරිපාය, කුරුණෑගල පාර, කටුගස්තොට\nමෙත්සිරිපාය,කටුගස්තොට','wd¾\'ta\'wð;a rKisxy uy;d','lgq.iaf;dg','jpU.Mu;.V.m[pj; uzrpq;`','fLf];Njhl;il','P'),(7324,'KP','2024-08-01','1702','481674386','1702-481674386-5-08','4',2000000,'242415','S . GNANACHANDIRAN','462/3 ,\nNAGATHAMPIRAN VEETHY,, ANANTHAPURAM,KILINOCHCHI.\nAmpalkulam General Market, Kilinochchi','එස්. ඥාණචන්දිරන් මහතා','ආනන්දපුරම්,  බටහිර කිලිනොච්චිය.\nඅම්බාල්කුලම් මාර්කට් ඉදිරිපිට.','tia\'×kpkaosrka uy;d','wïn,al=,ï\" ls,sfkdÉÑh','jpU.v];.Qhdr;re;jpud;','mk;ghs;Fsk;> fpspnehr;rp','P'),(7325,'KP','2024-08-01','1702','481680125','1702-481680125-0-05','5',200000,'151616','L.P. CHANDRAPALA','NO 63 KURUNEGALA ROAD\nPANNALA\nPannala','එල්.පී. චන්ද්‍රපාල මහතා','නො. 63, කුරුණෑගල පාර, පන්නල.\nපන්නල','t,a\'mS\' pkaø%md, uy;d','mkak,','jpU.vy;.gP.re;jpughy','gd;dy','P'),(7326,'KP','2024-08-01','1702','481691327','1702-481691327-4-03','5',200000,'232921','K K PRIYANTHI MANEL','NO. 214\nKEPPITIWALANA, BANDURAGODA\nBANDURAGODA','කේ.කේ. ප‍්‍රියන්ති මානෙල් මිය','නො.214,  කැප්පෙටිවලාන, බාඳුරාගොඩ.\nබාඳුරාගොඩ','fla\'fla\' ms%hka;s udfk,a ñh','nd÷rdf.dv','jpUkjp.Nf.Nf.gpupae;jp khndy;','ghe;Juhnfhl','P'),(7355,'LW','2024-08-02','4239','509018420','4239-509018420-4-07','12',50040,'171861','T.S.THENNAKOON','EDAGALA\nEPAWALLA\nAdagala','ටී.එස්. තෙන්නකෝන් මිය','ඇඳගල, එප්පාවල.\nඇඳගල','à\'tia\' f;kakfldaka ñh','we|.,\"tmamdj,\'','jpUkjp.B.v];.njd;dNfhd;','vg;ghtiy','P'),(7356,'LW','2024-08-02','4239','509031545','4239-509031545-7-07','10',50000,'152056','W. M. A. K. RUPASENA','NO 268, DIGANDENIGEDARA\nKADAHAPOLA, HOROMBAWA\nNEAR THE FILLING STATION, KADAHAPOLA, NARAMMALA','ඩබ්.එම්.ඒ.කේ.රූපසේන','263, දිගන්දෙනිගෙදර, කඩහපොල, නාරම්මල\nඉන්ධන පිරවුම්හල අසල කඩහපොල නාරම්මල','ví\'tï\'ta\'fla\' rEmfiak uy;d','lvyfmd,\" kdrïu,','jpU.lg;.vk;.V.Nf.&gNrd','ehuk;kiy','P'),(7357,'LW','2024-08-02','4239','509032175','4239-509032175-5-05','2',1000000,'020509','D A D M ROSHAN','PAHALAWELA\nPAREGAMA\nGALATHARA KADAMANDIYA (KALUTHARA)','ඩී.ඒ.ඩී.එම්. රෝෂාන් මහතා','පහළවෙල, පරෙයිගම.\nගලතර කඩමංඩිය (කළුතර )','ã\'ta\'ã\'tï\' frdaIdka uy;d','.,;r b;a;Emdk','jpU.b.V.b.vk;.nuh\\hd;','fSj;Jiw','P'),(7358,'LW','2024-08-02','4239','509044670','4239-509044670-0-07','10',50000,'020576','D.P.KUMARA','15/23E, ALBERT PEIRIS MAWATHA\nHORANA\nSOMANANDA MAWATHA,NEAR THE SAMPATH BANK,HORANA','ඩී.පී.කුමාර මහතා','15/23ඊ, ඇල්බර්ට් පිරීස් මාවත, හොරණ\nසෝමානන්ද මාවත,සම්පත් බැංකුව අසල,හොරණ','ã\'mS\'l=udr uy;d','fydrK','jpU.b.gP Fkhu','n`huz','P'),(7359,'KP','2024-08-02','1703','091660781','1703-091660781-2-03','5',200000,'050622','G.O.G.KIRIBANDA','115, RUWANPURA,\nHAPUGASTHALAWA\nNEAR THE HAPUGASTHALAWA BUS STAND','ජී.ඕ.ජී. කිරිබණ්ඩා මහතා','නො. 115, රුවන්පුර,, හපුගස්තලාව.\nහපුගස්තලාව බස් නැවතුම්පළ අසළ','Ô\'´\'Ô\' lsßnKavd uy;d','ymq.ia;,dj','jpU.[P.X.[P.fpupgz;lh','`Gf];jyhit','P'),(7360,'KP','2024-08-02','1703','091665182','1703-091665182-5-06','5',200000,'060842','M.D.U. DE SILVA','MARAGASDUWA\nYAKKALAMULLA.\nYakkalamulla','එම්.ඩී.යූ. ද සිල්වා මහතා','මාරගස්දුව, යක්කලමුල්ල.\nයක්කලමුල්ල.','tï\'ã\'hQ\' o is,ajd uy;d','hlal,uq,a,\'','jpU.vk;.b.A.j rpy;th','af;fyKy;y','P'),(7361,'KP','2024-08-02','1703','091666235','1703-091666235-7-08','5',200000,'050582','A.S.BALAGE','NO 48/2, MAHINDA MAWATHA,\nHAWAELIYA, NUWARAELIYA.\n\"Sunanda\" Music Centre, Bus Stand, N/Eliya','අතුළ සුනන්ද බාලගේ මහතා','නො. 48/2, මහින්ද මාවත, හාවාඑළිය, නුවරඑළිය.\nජයන්ත ටෙ‍්‍ර්ඩ් සෙන්ටර්.','w;=< iqkkao nd,f.a uy;d','kqjr t<sh','jpU.V.Rde;j ghyNf','Etnuypah','P'),(7362,'KP','2024-08-02','1703','091678370','1703-091678370-8-06','5',200000,'232976','GD SARATH KUMARA','36/B, MAILAWALANA\nKIRINDIWELA\nRADAWANA JUNCTION','ජි.ඩී.සරත් කුමාර මහතා','අංක 36/බි, මයිලවලාන, කිරිදිවැල\nරදාවාන','ð\'ã\'ir;a l=udr uy;d','rodjdk\"lsßÈje,','jpU.[p.b.ruj; Fkhu','ue;jhthd re;jp','P'),(7363,'KP','2024-08-02','1703','091701414','1703-091701414-3-05','5',200000,'141425','A.H. BANDULA','NO: 490, KANDY ROAD,\nABHAYAPURA,, TRINCOMALEE\nABHAYAPURA','ඒ.එච්.බන්දුල මහතා','නො. 490, නුවර පාර,  අභයපුර., ත්‍රිකුණාමලය\nඅභයපුර.','ta\'tÉ\'nkaÿ, uy;d','wNhmqr\'','jpU.V.vr; ge;Js','mgaGu','P'),(7380,'LW','2024-08-03','4240','445711116','4240-445711116-2-02','10',50000,'080874','W K H W R  KUMARA','SAMPATH NIWASA\nPANAMURA ROAD, MEDDENIYA.\nINFRONT OF MIDDENIYA Bus Stand','ඩබ්.කේ.එච්.ඩබ්. රත්නකුමාර මහතා','සම්පත් නිවස, පනාමුර පාර, මිද්දෙණිය.\nමිද්දෙණිය බස් නැවතුම්පල ඉදිරිපිට.','ví\'fla\'tÉ\'ví\'wd¾\'l=udr uy;d','ñoafoKsh nia kej;=ïm, bÈßmsg\'','jpU.lg;.Nf.vr;.lg;.Mu;. Fkhu','kpj;njdpa','P'),(7381,'LW','2024-08-03','4240','445724241','4240-445724241-5-02','10',50000,'202075','P P ALAWATTA','73/9  POTHUVIL ROAD\nMONARAGALA\nMONARAGALA NEW BUS STAND','පී.පී.කේ. අලවත්ත මහතා','73/9, පොතුවිල් පාර, මොණරාගල.\nසම්පත් හාඩ්වෙයාර් අසළ, මොණරාගල.','mS\'mS\'fla\' w,j;a; uy;d','fudKrd.,','jpU.gP.gP.mytj;j','nkhduhfiy','P'),(7382,'LW','2024-08-03','4240','445727014','4240-445727014-4-00','2',1000000,'161681','R M C Kumari','\"THILAKASIRI\"\nNATTANDIYA ROAD, MARAVILA\nPOTHUWATAWANA','ආර්.එම්.සී.  කුමාරි පීරිස් මහත්මිය','\'තිලකසිරි\' නාත්තන්ඩිය පාර, මාරවිල.\nමාරවිල.','wd¾\'tï\'iS\' l=udß mSßia uy;añh','udrú,','jpUkjp.Mu;.vk;.rP.Fkhup','khutpy','P'),(7383,'LW','2024-08-03','4240','445737366','4240-445737366-7-02','12',50040,'151875','A S PREMARATHNA','KULIYAPITIYA ROAD\nHETTIPOLA\nHETTIPOLA TOWN','ඒ.එස්. ප්‍රේමරත්න මහතා','කුලියාපිටිය පාර, හෙට්ටිපොල.\nහෙට්ටිපොල නගරය','ta\'tia\' fma%ur;ak uy;d','fyÜáfmd, k.rh','jpU.V.v];.gpNukuj;d','n`l;bnghy','P'),(7384,'LW','2024-08-03','4240','445750491','4240-445750491-1-02','13',50120,'017888','K.Y  HARSHANI PERERA','36/4/A\nWEERASENA SILVA MAWATHA, RATHMALANA\nNEAR THE VIJITHA HALL RATHMALANA','කේ. වයි. හර්ෂනී පෙරේරා මෙනවිය','නො. 36/4/ඒ,, වීරසේන සිල්වා මාවත,, රත්මලාන.\nරත්මලාන විජිත සිනමාහළ අසළ','fla\' jhs\' y¾IkS fmf¾rd ñh','r;au,dk','jpUkjp.Nf.it.`u;\\dp ngNuuh','uj;kyhd','P'),(7385,'KP','2024-08-03','1704','491053880','1704-491053880-2-02','5',200000,'030506','S. G. CHANDRASIRI','NO.138/5,  IHALAWATTA,\nUDUWAWALA,, KATUGASTOTA.\nKANDY','එස්.ජී. චන්ද්‍රසිරි මහතා','නො.138/5,, ඉහළ වත්ත, උඩුවාවල,, කටුගස්තොට.\nමහනුවර','tia\'Ô\' pkaøisß uy;d','uykqjr','jpU.v];.[p.re;jpurpwp','fz;b','P'),(7386,'KP','2024-08-03','1704','491063378','1704-491063378-9-06','5',200000,'171769','D.A.A  PREMARATNA(Mrs)','NO 37 PANSALA ROAD\nMEDAWACHCHIYA\nMadawachchiya','ඩී.ඒ.ඒ. ප්‍රේමරත්න මිය.','නො 37 පන්සල පාර,, මැදවච්චිය.\nමැදවච්චිය බස් නැවතුමිපල ඉදිරිපිට','ã\'ta\'ta\' fma%ur;ak ñh\'','ueojÉÑh','jpUkjp.b.v.v.gpNukuj;d','kjthr;rpa','P'),(7387,'KP','2024-08-03','1704','491072344','1704-491072344-2-06','19',200040,'060944','U.G.SAMPATH','RAKSHANA GAMMANAYA,\nPARANA THANAYAMGODA,, MAPALAGAMA GALLE.\nMAPALAGAMA,KOLAMBA KADE JUNCTION','යූ.ජී. සම්පත් මහතා','රක්ෂණ ගම්මානය, පරණ තානායම්ගොඩ, මාපලගම, ගාල්ල, මාපලගම\nකොළඹ කඩේ හන්දිය.මාපලගම','hQ\'Ô\' iïm;a uy;d','udm,.u\".d,a,\"','jpU.[P.; rk;gj;','khgyfk','P'),(7388,'KP','2024-08-03','1704','491089229','1704-491089229-1-05','5',200000,'017830','D T WELIWATHTHA','NO,176/A  VIJAYA MAWATHA\nPORE, ATHURUGIRIYA\nATHURUGIRIYA - near the Kaduwela Bus stand , Athurugiriya Main Road','ඩී.ටී. වැලිවත්ත මිය','නො. 176/ඒ, විජය මාවත,, පෝරේ, අතුරුගිරිය.\nඅතුරුගිරිය  - ප‍්‍රධාන පාරේ කඩුවෙල බස්නැවතුම්පල අසළ','ã\'à\' je,sj;a; ñh','w;=re.sßh','jpUkjp.b.b.ntyptj;j','mJUfpupa','P'),(7403,'LW','2024-08-04','4241','045411291','4241-045411291-6-08','10',50000,'171895','W.B.PATHMASIRI','331/1 RAJANGANAYA\nTRACK 15, PAHALA MARAGAHAWEWA,\nRAJANGANAYA JUNCTION,KALA OYA','ඩබ්.බී. පත්මසිරි මහතා','331/1රාජාංගනය, යාය - 15, පහල මාරගහවැව.\nරාජාංගනය හන්දිය, කලාඔය.','ví\'î\' m;auisß uy;d','rdcdx.kh ykaÈh\" l,dTh\'','jpU.lgps;A.gp.gj;krpup','uh[hq;fda re;jp> fyh Xah','P'),(7404,'LW','2024-08-04','4241','045424416','4241-045424416-9-08','11',50040,'161712','D.C. HEMANTHA','JAYATHILAKA HOTEL,\nPOTTUKKULAMA,, PALLAMA.\nPALLAMA.','ඩී.සී. හේමන්ත මහතා','ජයතිලක හෝටලය,, පොත්තුක්කුළම,, පල්ලම.\nපල්ලම.','ã\'iS\' fyauka; uy;d','m,a,u\'','jpU.b.rp N`ke;j','gy;yk','P'),(7405,'LW','2024-08-04','4241','045434057','4241-045434057-6-03','1',5341053.6,'232446','R. L. D. S. GUNARATHNA','226/B, KANDUBODA,\nDELGODA\nDELGODA','ආර්.එල්. ඩී. එස්. ගුණරත්න මහතා','අංක 226/බී, කඳුබොඩ, දෙල්ගොඩ.\nදෙල්ගොඩ','wd¾\'t,a\'ã\'tia\' .=Kr;ak uy;d','fo,af.dv','jpU.Mu;.vy;.b.v];.Fzuj;d','njy;nfhl','P'),(7406,'LW','2024-08-04','4241','045437541','4241-045437541-2-08','11',50040,'233158','D.M.JAYAWEERA','175, LEMBET SILVA ROAD, 6 TH MILE POST\nANDIAMBALAMA\n16 TH MILE POST,ANDIAMBALAMA','ඩී. එම්. ජයවීර මහතා','අංක 175, ලැම්බට් සිල්වා මාවත, 6 කණුව, ආඞිඅම්බලම\n 6 කණුව,ආඞිඅම්බලම','ã\' tï\' chùr uy;d',' 6 lKqj\"wdçwïn,u','jpU.b.vk;.n[atPu','Mz;bmk;gyk','P'),(7407,'KP','2024-08-04','1705','061228462','1705-061228462-1-07','5',200000,'151519','L DE S W SIRIWARDANA','259\nMALWANA, WARIYAPOLA\nWariyapola','එල්. ද එස්.ඩබ්. සිරිිවර්ධන මහතා','නො. 259, මල්වාන, වාරියපොල.\nවාරියපොල.','t,a\' o tia\'ví\' isßsj¾Ok uy;d','jdßhfmd,\'','jpU.vy;. j .v];.lg;.rpuptu;jd','thupanghy','P'),(7408,'KP','2024-08-04','1705','061229959','1705-061229959-3-07','5',200000,'232921','K K PRIYANTHI MANEL','NO. 214\nKEPPITIWALANA, BANDURAGODA\nBANDURAGODA','කේ.කේ. ප‍්‍රියන්ති මානෙල් මිය','නො.214,  කැප්පෙටිවලාන, බාඳුරාගොඩ.\nබාඳුරාගොඩ','fla\'fla\' ms%hka;s udfk,a ñh','nd÷rdf.dv','jpUkjp.Nf.Nf.gpupae;jp khndy;','ghe;Juhnfhl','P'),(7511,'KP','2024-08-07','1706','061200995','1706-061200995-3-08','5',200000,'212179','K DAMITH MOHANA','UDAWALAWA JUNCTION-\nCOLABAGE ARA.\nUDAWALAWA JUNCTION','කේ. දමිත් මෝහන මහතා','උඩවලව හන්දිය,, කොළඹගෙආර.\nඋඩවලව හන්දිය.','fla\' oñ;a fudayk uy;d','Wvj,j ykaÈh\'','jpU.Nf.jkpj; Nkhfd','cltyt re;jp','P'),(7512,'KP','2024-08-07','1706','061235759','1706-061235759-1-00','5',200000,'018238','R. G. P. GUNAWARDHANA','NO 209/42, SANDAGIRIWATTA\nWENIWELKOLA, POLGASOWITA\nNO 209/42, SANDAGIRIWATTA,WENIWELKOLA, POLGASOWITA','ආර්.  ජී. ප්‍රියන්ත ගුණවර්ධන මහතා','අංක 209/42, සදගිරිවත්ත,, වෙනිවැල්කොල, පොල්ගස්ඕවිට\nඅංක 209/42, සදගිරිවත්ත,වෙනිවැල්කොල, පොල්ගස්ඕවිට','wd¾\'Ô\' m%shka; uy;d','bkaOk msrjqqïy, wi,\"fmd,a.ia´úg','jpU.Mu;.[p.gP. Fztu;jd','nghy;f];Nrhtpl','P'),(7513,'KP','2024-08-07','1706','061238351','1706-061238351-4-02','5',200000,'018256','K. C. W. PIERIS','56/8/B, PUWAKWATTA LANE\nHENDALA, WATTALA\nCOLOMBO FORT','කේ. සී. වත්සලා පීරිස් මහත්මිය','අංක 56/8/බී,  පුවක්වත්ත පාර,හැදල, වත්තල\nකොළඹ - කොටුව','fla\' iS\' j;ai,d mSßia ñh','fld<U fldgqj','jpUkjp.Nf.rP.tj;ryh gPup];','nfhOk;G-Nfhl;il','P'),(7514,'KP','2024-08-07','1706','061238666','1706-061238666-2-01','5',200000,'018119','G.R.I.H.ILANGAPERUMA','443/7, PILIYANDALA ROAD\nGODIGAMUWA, MAHARAGAMA\n443/7, PILIYANDALA ROAD,  GODIGAMUWA, MAHARAGAMA','ජී.ආර්.අයි.එච්. ඉලංගපෙරුම මහතා','අංක 443/7, පිළියන්දල පාර,, ගොඩිගමුව, මහරගම\nඅංක 443/7, පිළියන්දල පාර,  ගොඩිගමුව,  මහරගම','Â\'wd¾\'whs\'tÉ\' b,x.fmreu uy;d','f.dä.uqj\" uyr.u','jpU. N[.Mu;.I.vr;.,yq;fngUk','nfhbfKt k`ufk','P'),(7515,'LW','2024-08-07','4242','045402596','4242-045402596-6-00','2',1000000,'030652','W.M.BALAMANIKE','146/B,\nHURIKADUWA,, MENIKHINNA\nYAKGAHAPITIYA','ඩබ්.එම්. බාලමැණිකේ මිය','නො. 146 /බී,, හුරීකඩුව,, මැණික්හින්න.\nයක්ගහපිටිය.','ví\'tï\' nd,ueKsfla ñh','hla.ymsáh\'','jpUkjp.lg;.vk;.ghynkzpNf','af;f`gpba','P'),(7516,'LW','2024-08-07','4242','045409103','4242-045409103-2-05','10',50000,'202147','MR. E. P. N. WIJESIRI','GALWALAYAYA ROAD\nTHANAMALWILA\nINFRONT OF THANAMALWILA BUS STAND','ඊ. පී. නිහාල් විජේසිරි මහතා','ගල්වලයාය පාර, තණමල්විල\nතණමල්විල බස්නැවතුම ඉදිරිපිට','B\' mS\' ksyd,a úfþisß uy;d',';Ku,aú, niakej;=u bÈßmsg','jpU.,.gp.vd;.tpn[rpup','jdky;tpy','P'),(7517,'LW','2024-08-07','4242','045422228','4242-045422228-5-05','10',50000,'161811','MR K N B NAIDU','NO 76/112,\nPITAGARA MAWATHA, DANKOTUWA\nNEAR THE PUBLIC MARKET-GONAWILA','කේ.එන්.බී.නායිඩු මහතා','5/ඒ, පිටාගාර පාර, දංකොටුව\nගෝනවිල පොදු වෙළඳසැල අසල','fla\'tka\'î\'kdhsvq uy;d','oxfldgqj','jpU.Nf.vd;.gp.ehapL','jq;nfhl;Lt','P'),(7518,'LW','2024-08-07','4242','045435353','4242-045435353-8-05','10',50000,'017746','M.N.K.B.SUJATHA HALUWANA','175/23 E, MAHAWATTHA RD,\nPALANWATTHA, PANNIPITIYA\nFRIDAY FAIR,WELANWATHTA','එම්.එන්.කේ.බී.සුජාතා හලුවන මිය','නො. 175/23/ඊ,, මහවත්ත පාර,, පැලැන්වත්ත, පන්නිපිටිය\nසිකුරාදා පොල.වැලන්වත්ත','tï\'tka\'fla\'î\'tia\' yÆjk ñh','je,ekaj;a;','jpUkjp.vk;.vd;.Nf.gp.v];.`Ytd','ntnyd;tj;j','P'),(7609,'KP','2024-08-08','1707','061210629','1707-061210629-8-08','5',200000,'191969','WIMALADASA RATHNAYAKE','WASANA MANDIRAYA,\nBUS STAND,, WELIMADA.\nWasana Mandiraya , Bus Stand - Welimada','විමලදාස රත්නායක මහතා','වාසනා මන්දිරය,, බස් නැවතුම් පොළ,, වැලිමඩ.\nවාසනා මන්දිරය බස් නැවතුම්පළ, වැලිමඩ.','úu,odi r;akdhl uy;d','je,suv\'','jpU.lgps;A.uj;ehaf;f','ntypkl','P'),(7610,'KP','2024-08-08','1707','061219772','1707-061219772-3-05','5',200000,'212228','H S PREMACHANDRA','326/A WAUNANDA\nELLEPOLA, BALANGODA\nBALANGODA','එච්. සුනිල් ප්‍රේමචන්ද්‍ර මහතා','නො. 326/A, වවුනන්ද,ඇල්ලේපොල, බලංගොඩ.\nබලංගොඩ.','tÉ\' iqks,a fma%upkaø% uy;d','n,xf.dv\'','jpU.vr;.v];.gpNukr;re;jpu','gyq;nfhl','P'),(7611,'KP','2024-08-08','1707','061240621','1707-061240621-4-09','5',200000,'018226','N S DAIN','14/2/A\nSALAWATHTHA ROAD, WELLAMPITIYA\nKOTIKAWATHTHA  JUNCTION','එන්. එස්. ඩේන් මහත්මිය','අංක14/2ඒ,, සාලවත්ත පාර,, වැල්ලම්පිටිය\nකොටිකාවත්ත මංසන්දිය','tka\' tia\' fâka ñh','fldáldj;a; uxikaÈh','jpUkjp.vd;.v];.Nld;','nfhbfhtj;j','P');
 /*!40000 ALTER TABLE `winners` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `winners_temp`
+--
+
+DROP TABLE IF EXISTS `winners_temp`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `winners_temp` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `int_game_code` varchar(10) DEFAULT NULL,
+  `draw_date` date DEFAULT NULL,
+  `draw_no` varchar(10) DEFAULT NULL,
+  `book_no` varchar(45) DEFAULT NULL,
+  `ticket_no` varchar(45) DEFAULT NULL,
+  `prize_tier` varchar(10) DEFAULT NULL,
+  `prize_value` double DEFAULT NULL,
+  `agent_code` varchar(10) DEFAULT NULL,
+  `agent_name_en` varchar(255) DEFAULT NULL,
+  `agent_adrs_en` varchar(255) DEFAULT NULL,
+  `agent_name_sin` varchar(255) DEFAULT NULL,
+  `agent_adrs_sin` varchar(255) DEFAULT NULL,
+  `agent_name_sin_ttf` varchar(255) DEFAULT NULL,
+  `agent_adrs_sin_ttf` varchar(255) DEFAULT NULL,
+  `agent_name_tm` varchar(255) DEFAULT NULL,
+  `agent_adrs_tm` varchar(255) DEFAULT NULL,
+  `ticket_type` varchar(3) DEFAULT NULL,
+  `special_no` varchar(6) DEFAULT NULL,
+  `draw_time` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7544 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `winners_temp`
+--
+
+LOCK TABLES `winners_temp` WRITE;
+/*!40000 ALTER TABLE `winners_temp` DISABLE KEYS */;
+INSERT INTO `winners_temp` VALUES (7368,'LW','2024-08-03','4240','445710829','4240-445710829-6-06','10',50000,'080911','K. W. K. U. JAYALAL','NO 107 JANAUDANA GAMMANAYA,\nMIDDENIYA\nINFRONT OF MADURASA HOTEL-  MIDDENIYA','කේ. ඩබ්. ෙක්. උදාර ජයලාල් මහතා','නො. 107, ජන උද්‍යානගම,  මිද්දෙනිය.\nමධුරස අාපන ශෘලාව ඉදිරිපිට-මිද්ෙදනිය','fla\'ví\' fla\'Wodr ch,d,a uy;d','ñoafoKsh','jpU.Nf.lgs;A+.Nf.A+.[ayhy;','kpj;njdpa','P',NULL,NULL),(7369,'LW','2024-08-03','4240','445723954','4240-445723954-9-06','10',50000,'141472','M.G.K.R.PRASAD','511, CHAMPA MAWATHA\nANDAMKULAM, TRINCOMALEE\nTRINCOMALEE ORSHILL','එම්.ජි. කුෂාන් රජිත ප්‍රසාද් මහතා','අංක 511, චම්පා මාවත, ආන්දම්කුලම්, ත්‍රිකුණාමලය\nඕර්ස් හිල් ත්‍රිකුණාමලය','tï\'ð\'l=Idka rð; m%idoa uy;d','´¾ia ys,a ;%sl=Kdu,h','jpU.vk;.[p.Nf.Mu;.gpurhj;','Xu];`py; jpUNfhzkiy','P',NULL,NULL),(7370,'LW','2024-08-03','4240','445737079','4240-445737079-2-06','10',50000,'151616','L.P. CHANDRAPALA','NO 63 KURUNEGALA ROAD\nPANNALA\nPannala','එල්.පී. චන්ද්‍රපාල මහතා','නො. 63, කුරුණෑගල පාර, පන්නල.\nපන්නල','t,a\'mS\' pkaø%md, uy;d','mkak,','jpU.vy;.gP.re;jpughy','gd;dy','P',NULL,NULL),(7371,'LW','2024-08-03','4240','445750204','4240-445750204-7-06','10',50000,'018035','P.D.M. PUSHPAKUMARA','NO.71, RANAVIRUGAMA\nAKARAWITA, KOSGAMA\nNEAR THE HOSPITAL ROAD, SALAWA, KOSGAMA','පී.ඩී.එම්. පුෂ්පකුමාර මහතා','නො. 71, රණවිරුගම,, අකරවිට, අවිස්සාවේල්ල.\nශාලාව රෝහල පාර අසළ. කොස්ගම,','mS\'ã\'tï\' mqIaml=udr uy;d','id,dj frday, mdr fldia.u\"','jpU.gp.B.vk; G\\;g Fkhu','rhyht> nfh];fk','P',NULL,NULL),(7376,'LW','2024-08-04','4241','045411291','4241-045411291-6-08','10',50000,'171895','W.B.PATHMASIRI','331/1 RAJANGANAYA\nTRACK 15, PAHALA MARAGAHAWEWA,\nRAJANGANAYA JUNCTION,KALA OYA','ඩබ්.බී. පත්මසිරි මහතා','331/1රාජාංගනය, යාය - 15, පහල මාරගහවැව.\nරාජාංගනය හන්දිය, කලාඔය.','ví\'î\' m;auisß uy;d','rdcdx.kh ykaÈh\" l,dTh\'','jpU.lgps;A.gp.gj;krpup','uh[hq;fda re;jp> fyh Xah','P','179522',NULL),(7377,'LW','2024-08-04','4241','045424416','4241-045424416-9-08','10',50000,'161712','D.C. HEMANTHA','JAYATHILAKA HOTEL,\nPOTTUKKULAMA,, PALLAMA.\nPALLAMA.','ඩී.සී. හේමන්ත මහතා','ජයතිලක හෝටලය,, පොත්තුක්කුළම,, පල්ලම.\nපල්ලම.','ã\'iS\' fyauka; uy;d','m,a,u\'','jpU.b.rp N`ke;j','gy;yk','P','179522',NULL),(7378,'LW','2024-08-04','4241','045437541','4241-045437541-2-08','10',50000,'233158','D.M.JAYAWEERA','175, LEMBET SILVA ROAD, 6 TH MILE POST\nANDIAMBALAMA\n16 TH MILE POST,ANDIAMBALAMA','ඩී. එම්. ජයවීර මහතා','අංක 175, ලැම්බට් සිල්වා මාවත, 6 කණුව, ආඞිඅම්බලම\n 6 කණුව,ආඞිඅම්බලම','ã\' tï\' chùr uy;d',' 6 lKqj\"wdçwïn,u','jpU.b.vk;.n[atPu','Mz;bmk;gyk','P','179522',NULL),(7388,'LW','2024-08-06','4242','045406600','4242-045406600-9-03','10',50000,'030643','D.R.WIJESINGHA','H 8/ A, UDUMULLA\nMOLLIGODA, MAWANELLA\nGALAHA JUNCTION','ඩී.ආර්. විජේසිංහ මහතා','එච්8/ඒ, උඩුමුල්ල, මොල්ලිගොඩ,, මාවනැල්ල\nගලහ හන්දිය.','ã\'wd¾\' úfþisxy uy;d','.,y ykaÈh\'','jpU.b.Mu;.tpN[rpq;`','fy`h re;jp','P','138036','2024-08-06 15:21:07'),(7389,'LW','2024-08-06','4242','045419725','4242-045419725-1-03','10',50000,'191964','T. J. P. PERERA','WARAKARODA WATTA,\nWELIMADA ROAD,, BANDARAWELA.\nDHARMAWIJAYA MAWATHA, NEAR SATHOSA','ටී.ජේ.පී.  පෙරේරා මහතා','වරකරෝදවත්ත,, වැලිමඩ පාර,, බණ්ඩාරවෙල.\nධර්මවිජය මාවත, සතොස අසල බණ්ඩාරවෙල','à\'fþ\'mS\' fmf¾rd uy;d','nKavdrfj,','jpU.B.N[.gP.ngNuuh','gz;lhutis','P','138036','2024-08-06 15:21:07'),(7390,'LW','2024-08-06','4242','045445975','4242-045445975-7-03','10',50000,'020327','A.M. NIHAL BANDARA','WADUGAMA PANSALA PARA\nDODAMGODA\nCentral Junction , Nagoda','ඒ.එම්. නිහාල් බණ්ඩාර මහතා','වඩුගම පන්සල පාර, දොඩම්ගොඩ.\nසේන්ටුල් හන්දිය, නාගොඩ.','ta\'tï\' ksyd,a nKavdr uy;d','fikag%,a ykaÈh\" kdf.dv\'','jpU.V.vk;.ep`hy; gz;lhu','ehnfhil','P','138036','2024-08-06 15:21:07'),(7394,'LW','2024-08-07','4242','045404028','4242-045404028-1-03','10',50000,'099007','K. THILAKAWATHY','91/08, KARAINAGAR ROAD,\nKODDADY,, JAFFNA.\nHospital Road, Jaffna','කේ. තිලකාවතී මහත්මිය','නො. 91/8, කරෙයිනගර් පාර,, කොට්ටඩි,, යාපනය.\nවයිරවර් කෝවිල අසළ, යාපනය','fla\' ;s,ldj;S uy;aañh','jhsrj¾ fldaú, wi,\" hdmkh','jpUkjp.Nf.jpyfhtjp','itutu; Nfhtpy;yb> aho;g;ghzk;','P','209402','2024-08-07 14:42:24'),(7395,'LW','2024-08-07','4242','045417153','4242-045417153-4-03','10',50000,'060841','M.V. SOMASIRI','ISURU, BUDAPANAGAMA\nUNANVITIYA, GALLE\nNagoda Junction Galle','එම්. වී. සෝමසිරි මහතා','ඉසුරු \'\' බුදපනාගම, උනන්විටිය, ගාල්ල.\nනාගොඩ හන්දිය, ගාල්ල','tï\'ù\' fidauisß uy;d','kdf.dv ykaÈh\" .d,a,','jpU.vk;.tp.Nrhkrpup','ehnfhl> fhyp','P','209402','2024-08-07 14:42:24'),(7396,'LW','2024-08-07','4242','045430278','4242-045430278-7-03','10',50000,'151718','V H JINASENA','WELIHERAGEDARA\nKUMBUKGATE\nNear the Ceylon Filling Station, Kumbukgate','වී.එච්. ජිනසේන මහතා','වැලිහැර ගෙදර, කුඹුක්ගැටේ.\nමංජුල ස්ටෝර්ස්, බෙලිගල්ල පාර, කුමුක්ගැටේ.','ù\'tÉ\' ðkfiak uy;d','l=Uqla.efÜ\"l=reKE.,','jpU.tP.vr;.[pdNrd','FKf;nfNl','P','209402','2024-08-07 14:42:24'),(7397,'LW','2024-08-07','4242','045443403','4242-045443403-1-03','10',50000,'222515','A.W.M.H.M.JAYARATHNA','F/2, KAHANAVITA\nDEHIOVITA\nF/2, KAHANAVITA, DEHIOVITA','ඒ.ඩබ්.එම්.හර්ෂ මොහාන් ජයරත්න මහතා','එෆ් /2, කහනාවිට, දෙහිඕවිට\nකහනාවිට, දෙහිඕවිට','y¾I fudydka chr;ak uy;d','lykdúg\" foys´úg','jpU.lgps;A.vk;.vr;.vk;.[auj;d','nj`pXtpl','P','209402','2024-08-07 14:42:24');
+/*!40000 ALTER TABLE `winners_temp` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -392,7 +491,11 @@ DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `get_data_for_xml`(in in_ticket_code text, in in_draw_no text)
 BEGIN
 select distinct * from (
-	select g.known_name, g.known_name_sinhala, g.org_index_code, dc.day_color, dc.next_day, nd.day_color as next_day_color, z.english, d.*, w.* from lottery_new.games g
+	select g.known_name, g.known_name_sinhala, g.org_index_code, dc.day_color, dc.next_day, nd.day_color as next_day_color, z.english,
+    d.int_game_code, d.draw_no, d.draw_date, d.draw_day, d.draw_type, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4,
+    d.super_no, d.special_no, d.special_winner_count, d.today_super, d.next_super, d.sold_book_range, d.sold_books, d.sold_e_tickets,
+    d.sold_price, d.total_sold_tickets, d.total_winners, d.total_prize, d.total_price, d.main_payout, d.special_payout, d.status,
+    w.* from lottery_new.games g
 	join lottery_new.draws d on g.int_short_code = d.int_game_code
 	join lottery_new.day_codes dc on d.draw_day = dc.day and d.int_game_code = dc.int_game_code
 	join lottery_new.zodiacs z on d.super_no = z.int_zodiac_code and d.int_game_code = z.int_game_code
@@ -542,8 +645,8 @@ if in_ticket_code = 'LW'
 then
 -- LAGNA WASANA
 select distinct * from (
-	select dp.prize_code, dp.prize_value, dp.winner_count, dp.prize_description, dp.prize_value * dp.winner_count as amount, ifnull(dp2.no4_zod_count, 0) as no4_zod_count, ifnull(dp3.no4_count, 0) as no4_count, 
-		g.known_name, ifnull(w.special_winner_count, 0) as special_winner_count, g.special_prize, d.draw_no, d.draw_date, d.draw_day, d.no1, d.no2, d.no3, d.no4, d.no5,
+	select d.draw_time, dp.prize_code, dp.prize_value, dp.winner_count, dp.prize_description, dp.prize_value * dp.winner_count as amount, ifnull(dp2.no4_zod_count, 0) as no4_zod_count, ifnull(dp3.no4_count, 0) as no4_count, 
+		g.known_name, ifnull(w.special_winner_count, 0) as special_winner_count, g.special_prize, d.draw_no, d.draw_date, d.draw_day, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4, d.no5,
 		d.no6, d.super_no, d.special_no, d.today_super, d.next_super, d.total_sold_tickets, d.main_payout, d.special_payout, d.main_payout + d.special_payout as total_payout,
 		d.status from draw_prizes dp
 	join lottery_new.draws d on dp.int_game_code = d.int_game_code and dp.draw_no = d.draw_no
@@ -553,7 +656,7 @@ select distinct * from (
     left outer join  ( select int_game_code, draw_no, winner_count as no4_count from lottery_new.draw_prizes where prize_code = '2') dp3 
 			on d.int_game_code = dp3.int_game_code and d.draw_no = dp3.draw_no
 	left outer join ( select int_game_code, draw_no, count(*) as special_winner_count from lottery_new.winners where cast(prize_tier as unsigned) >= 10
-			group by int_game_code, draw_no) w on d.int_game_code = w.int_game_code
+			group by int_game_code, draw_no) w on d.int_game_code = w.int_game_code and d.draw_no = w.draw_no
 	WHERE dp.int_game_code = in_ticket_code AND dp.draw_no = in_draw
 )m 
 order by cast(m.prize_code as unsigned) asc;
@@ -563,8 +666,8 @@ then
 -- KAPRUKA
 select distinct * from (
 	-- select dp.prize_code, dp.prize_value, dp.main_count as winner_count, (dp.prize_value * dp.winner_count) + ((dp.main_count - dp.winner_count) * g.retail_price) as amount, dp.prize_description, ifnull(dp2.no4_let_sup_count, 0) as no4_let_sup_count, ifnull(dp3.no4_let_count, 0) as no4_let_count, 
-	select dp.prize_code, dp.prize_value, dp.winner_count, dp.prize_value * dp.winner_count as amount, dp.prize_description, ifnull(dp2.no4_let_sup_count, 0) as no4_let_sup_count, ifnull(dp3.no4_let_count, 0) as no4_let_count, 
-		g.known_name, d.draw_no, d.draw_date, d.draw_day, d.no1, d.no2, d.no3, d.no4, d.no5,
+	select d.draw_time, dp.prize_code, dp.prize_value, dp.winner_count, dp.prize_value * dp.winner_count as amount, dp.prize_description, ifnull(dp2.no4_let_sup_count, 0) as no4_let_sup_count, ifnull(dp3.no4_let_count, 0) as no4_let_count, 
+		g.known_name, d.draw_no, d.draw_date, d.draw_day, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4, d.no5,
 		d.no6, d.super_no as letter, d.special_no as bonus_no, d.today_super, d.next_super, d.total_sold_tickets, d.main_payout as total_payout,
 		d.status from draw_prizes dp
 	join lottery_new.draws d on dp.int_game_code = d.int_game_code and dp.draw_no = d.draw_no
@@ -602,8 +705,8 @@ if in_ticket_code = 'LW'
 then
 -- LAGNA WASANA
 select distinct * from (
-	select dp.prize_code, dp.prize_value, dp.e_count as winner_count, dp.prize_description, dp.prize_value * dp.e_count as amount, ifnull(dp2.no4_zod_count, 0) as no4_zod_count, ifnull(dp3.no4_count, 0) as no4_count, 
-		g.known_name, ifnull(w.special_winner_count, 0) as special_winner_count, g.special_prize, d.draw_no, d.draw_date, d.draw_day, d.no1, d.no2, d.no3, d.no4, d.no5,
+	select d.draw_time, dp.prize_code, dp.prize_value, dp.e_count as winner_count, dp.prize_description, dp.prize_value * dp.e_count as amount, ifnull(dp2.no4_zod_count, 0) as no4_zod_count, ifnull(dp3.no4_count, 0) as no4_count, 
+		g.known_name, ifnull(w.special_winner_count, 0) as special_winner_count, g.special_prize, d.draw_no, d.draw_date, d.draw_day, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4, d.no5,
 		d.no6, d.super_no, d.special_no, d.today_super, d.next_super, d.total_sold_tickets, d.main_payout, d.special_payout, d.main_payout + d.special_payout as total_payout,
 		d.status from draw_prizes dp
 	join lottery_new.draws d on dp.int_game_code = d.int_game_code and dp.draw_no = d.draw_no
@@ -622,8 +725,8 @@ elseif in_ticket_code = 'KP'
 then
 -- KAPRUKA
 select distinct * from (
-	select dp.prize_code, dp.prize_value, dp.e_count as winner_count, dp.prize_description, dp.prize_value * dp.e_count as amount, ifnull(dp2.no4_let_sup_count, 0) as no4_let_sup_count, ifnull(dp3.no4_let_count, 0) as no4_let_count, 
-		g.known_name, d.draw_no, d.draw_date, d.draw_day, d.no1, d.no2, d.no3, d.no4, d.no5,
+	select d.draw_time, dp.prize_code, dp.prize_value, dp.e_count as winner_count, dp.prize_description, dp.prize_value * dp.e_count as amount, ifnull(dp2.no4_let_sup_count, 0) as no4_let_sup_count, ifnull(dp3.no4_let_count, 0) as no4_let_count, 
+		g.known_name, d.draw_no, d.draw_date, d.draw_day, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4, d.no5,
 		d.no6, d.super_no as bonus_no, d.special_no as letter, d.today_super, d.next_super, d.total_sold_tickets, d.main_payout as total_payout,
 		d.status from draw_prizes dp
 	join lottery_new.draws d on dp.int_game_code = d.int_game_code and dp.draw_no = d.draw_no
@@ -661,13 +764,14 @@ then
 -- LAGNA
 select distinct * from (
 	SELECT g.known_name,
+		d.draw_time, 
 		d.draw_no,
 		d.draw_date,
 		d.draw_day,
-		d.no1,
-		d.no2,
-		d.no3,
-		d.no4,
+		d.act_no1 as no1,
+		d.act_no2 as no2,
+		d.act_no3 as no3,
+		d.act_no4 as no4,
 		d.no5,
 		d.no6,
 		d.special_no,
@@ -695,13 +799,14 @@ then
 -- KAPRUKA
 select distinct * from (
 	SELECT g.known_name,
+		d.draw_time, 
 		d.draw_no,
 		d.draw_date,
 		d.draw_day,
-		d.no1,
-		d.no2,
-		d.no3,
-		d.no4,
+		d.act_no1 as no1,
+		d.act_no2 as no2,
+		d.act_no3 as no3,
+		d.act_no4 as no4,
 		d.no5,
 		d.no6,
 		d.special_no as bonus_no,
@@ -743,7 +848,7 @@ if in_ticket_no = 'LW'
 then
 -- LAGNA WASANA
     Select distinct * from (
-		SELECT int_game_code, draw_no, prize_description, prize_code, prize_value, winner_count, winner_count * prize_value as amount FROM lottery_new.draw_prizes dp
+		SELECT int_game_code, draw_no, prize_description, prize_code, floor(prize_value) as prize_value, winner_count, winner_count * floor(prize_value) as amount FROM lottery_new.draw_prizes dp
         where dp.draw_no = in_draw_no and dp.int_game_code = in_ticket_no
 		union
 		Select int_game_code, draw_no, concat(g.special_prize,'/= SPECIAL PRIZE') as des, '9999' as prize_code, g.special_prize as special, d.special_winner_count, g.special_prize * d.special_winner_count as amount from lottery_new.draws d
@@ -756,7 +861,7 @@ elseif in_ticket_no = 'KP'
 then
 -- KAPRUKA
     Select distinct * from (
-		SELECT int_game_code, draw_no, prize_description, prize_code, prize_value, winner_count, winner_count * prize_value as amount FROM lottery_new.draw_prizes dp
+		SELECT int_game_code, draw_no, prize_description, prize_code, floor(prize_value) as prize_value, winner_count, winner_count * floor(prize_value) as amount FROM lottery_new.draw_prizes dp
         where dp.draw_no = in_draw_no and dp.int_game_code = in_ticket_no
 	)m
 	order by cast(m.prize_code as UNSIGNED) asc;
@@ -782,8 +887,8 @@ DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `rpt_get_p_lot_summary`(in in_ticket_code text, in in_draw text)
 BEGIN
 select distinct * from (
-	select dp.prize_code, dp.prize_value, dp.winner_count, dp.prize_description, dp.prize_value * dp.print_count as amount, ifnull(dp2.no4_zod_count, 0) as no4_zod_count, ifnull(dp3.no4_count, 0) as no4_count, 
-		g.known_name, ifnull(w.special_winner_count, 0) as special_winner_count, g.special_prize, d.draw_no, d.draw_date, d.draw_day, d.no1, d.no2, d.no3, d.no4, d.no5,
+	select d.draw_time, dp.prize_code, dp.prize_value, dp.winner_count, dp.prize_description, dp.prize_value * dp.print_count as amount, ifnull(dp2.no4_zod_count, 0) as no4_zod_count, ifnull(dp3.no4_count, 0) as no4_count, 
+		g.known_name, ifnull(w.special_winner_count, 0) as special_winner_count, g.special_prize, d.draw_no, d.draw_date, d.draw_day, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4, d.no5,
 		d.no6, d.super_no, d.special_no, d.today_super, d.next_super, d.total_sold_tickets, d.main_payout, d.special_payout, d.main_payout + d.special_payout as total_payout,
 		d.status from draw_prizes dp
 	join lottery_new.draws d on dp.int_game_code = d.int_game_code and dp.draw_no = d.draw_no
@@ -818,7 +923,7 @@ BEGIN
     then
     -- LAGNA WASANA
     select distinct * from (
-		select g.known_name, g.known_name_sinhala, dc.day as draw_day, dc.day_sinhala as draw_day_sinhala, dc.next_day, dc.next_day_sinhala, d.no1, d.no2, d.no3,
+		select d.draw_time, g.known_name, g.known_name_sinhala, dc.day as draw_day, dc.day_sinhala as draw_day_sinhala, dc.next_day, dc.next_day_sinhala, d.no1, d.no2, d.no3,
 			d.no4, d.no5, d.no6, d.special_no, d.special_winner_count, d.today_super, d.next_super, d.total_winners, d.total_price, d.total_prize,
 			d.status, z.english, z.sinhala, z.symbol, p.*, DATE_ADD(p.draw_date, INTERVAL 1 DAY) AS next_draw_date
 		from lottery_new.draws d
@@ -854,7 +959,7 @@ BEGIN
     then
         -- KAPRUKA
     select distinct * from (
-        select g.known_name, g.known_name_sinhala, dc.day as draw_day, dc.day_sinhala as draw_day_sinhala, dc.next_day, dc.next_day_sinhala, d.no1, d.no2, d.no3,
+        select d.draw_time, g.known_name, g.known_name_sinhala, dc.day as draw_day, dc.day_sinhala as draw_day_sinhala, dc.next_day, dc.next_day_sinhala, d.no1, d.no2, d.no3,
 			d.no4, d.no5, d.no6, d.special_no as bonus_no, d.super_no as letter, d.today_super, d.next_super, d.total_winners, d.total_price, d.total_prize,
 			d.status, p.*, DATE_ADD(p.draw_date, INTERVAL 1 DAY) AS next_draw_date
 		from lottery_new.draws d
@@ -907,41 +1012,118 @@ BEGIN
 if in_ticket_code = 'LW'
 then
 -- LAGNA WASANA
+/*
     select distinct * from (
-	select g.known_name, 
-    case 
-		when p.org_prize_code >= 10 then 10
-	else p.org_prize_code end as prize_tier, 
-    
-    case 
-		when p.org_prize_code >= 10 then 'Rs. 50000.00'
-	else p.prize_description end as prize_description,  
-    
-    case 
-		when p.org_prize_code >= 10 then 50000
-	else p.prize_value end as prize_value,
-    
-    d.today_super, d.draw_no, d.draw_date, w.agent_code, w.ticket_no, w.agent_name_en, w.agent_name_sin_ttf, w.agent_name_tm, w.agent_adrs_en, w.agent_adrs_sin_ttf, w.agent_adrs_tm
+	select g.known_name, p.org_prize_code as prize_tier, p.prize_description, p.prize_value,    
+    d.draw_time, d.today_super, d.draw_no, d.draw_date, w.agent_code, w.ticket_no, w.agent_name_en, w.agent_name_sin_ttf, w.agent_name_tm, w.agent_adrs_en, w.agent_adrs_sin_ttf, w.agent_adrs_tm
 	from lottery_new.games g
 	left outer join lottery_new.prizing_tiers p on g.int_short_code = p.int_game_code
 	left outer join lottery_new.draws d on g.int_short_code = d.int_game_code
-	left outer join lottery_new.winners w on d.int_game_code = w.int_game_code and d.draw_no = w.draw_no and p.org_prize_code = w.prize_tier and d.draw_date = w.draw_date
-	where g.int_short_code = in_ticket_code and d.draw_no = in_draw and (p.org_prize_code in ('1', '2') or p.org_prize_code >= 10) and w.agent_code is not null
+	left outer join
+    (
+		-- super jackpot & jackpot
+		select int_game_code, draw_no, draw_date, 
+			case when prize_tier = 18 then 2 
+				when prize_tier = 19 then 1
+                else prize_tier end as prize_tier, agent_code, ticket_no, agent_name_en, agent_name_sin_ttf, agent_name_tm, agent_adrs_en, agent_adrs_sin_ttf, agent_adrs_tm
+		from lottery_new.winners where int_game_code = in_ticket_code and draw_no = in_draw and prize_tier in (1, 2, 18, 19)
+		union
+        -- second chances
+		select int_game_code, draw_no, draw_date, 10 as prize_tier, agent_code, ticket_no, agent_name_en, agent_name_sin_ttf, agent_name_tm, agent_adrs_en, agent_adrs_sin_ttf, agent_adrs_tm
+		from lottery_new.winners where int_game_code = in_ticket_code and draw_no = in_draw and prize_tier >= 10
+    ) w 
+    on d.int_game_code = w.int_game_code and d.draw_no = w.draw_no and p.org_prize_code = w.prize_tier and d.draw_date = w.draw_date
+	where g.int_short_code = in_ticket_code and d.draw_no = in_draw and (p.org_prize_code >= 10 or p.org_prize_code in ('1', '2')) and w.agent_code is not null
 )m;
+*/
+select distinct * from (
+	select g.known_name, p.org_prize_code as prize_tier, p.prize_description, p.prize_value,    
+    d.draw_time, d.today_super, d.draw_no, d.draw_date, 
+    case when w.agent_code is null then 'NO WINNER'
+		else w.agent_code end as agent_code, w.ticket_no, w.agent_name_en, 	
+    case when w.agent_code is null then '--------Èkd ke;--------'
+		else w.agent_name_sin_ttf end as agent_name_sin_ttf, w.agent_name_tm, w.agent_adrs_en, 	
+    case when w.agent_code is null then '--------Èkd ke;--------'
+		else w.agent_adrs_sin_ttf end as agent_adrs_sin_ttf, w.agent_adrs_tm
+	from lottery_new.prizing_tiers p
+	left outer join lottery_new.draws d on p.int_game_code = d.int_game_code
+	left outer join lottery_new.games g on g.int_short_code = d.int_game_code
+	left outer join
+    (
+		-- super jackpot & jackpot
+		select int_game_code, draw_no, draw_date, 
+			case when prize_tier = 18 then 2 
+				when prize_tier = 19 then 1
+                else prize_tier end as prize_tier, agent_code, ticket_no, agent_name_en, agent_name_sin_ttf, agent_name_tm, agent_adrs_en, agent_adrs_sin_ttf, agent_adrs_tm
+		from lottery_new.winners where int_game_code = in_ticket_code and draw_no = in_draw and prize_tier in (1, 2, 18, 19)
+		union
+        -- second chances
+		select int_game_code, draw_no, draw_date, 10 as prize_tier, agent_code, ticket_no, agent_name_en, agent_name_sin_ttf, agent_name_tm, agent_adrs_en, agent_adrs_sin_ttf, agent_adrs_tm
+		from lottery_new.winners where int_game_code = in_ticket_code and draw_no = in_draw and prize_tier >= 10
+    ) as w 
+    on p.org_prize_code = w.prize_tier and d.int_game_code = w.int_game_code and d.draw_no = w.draw_no and d.draw_date = w.draw_date
+	where g.int_short_code = in_ticket_code and d.draw_no = in_draw
+)m
+order by cast(prize_tier as unsigned), agent_code asc;
 
 elseif in_ticket_code = 'KP'
 then
 -- KAPRUKA
+/*
     select distinct * from (
-	select g.known_name, p.org_prize_code as prize_tier, p.prize_description, p.prize_value, d.today_super, d.draw_no, d.draw_date, w.agent_code, w.ticket_no, w.agent_name_en, w.agent_name_sin_ttf, w.agent_name_tm, w.agent_adrs_en, w.agent_adrs_sin_ttf, w.agent_adrs_tm
+	select d.draw_time, g.known_name, p.org_prize_code as prize_tier, p.prize_description, p.prize_value, d.today_super, d.draw_no, d.draw_date, w.agent_code, w.ticket_no, w.agent_name_en, w.agent_name_sin_ttf, w.agent_name_tm, w.agent_adrs_en, w.agent_adrs_sin_ttf, w.agent_adrs_tm
 	from lottery_new.games g
 	left outer join lottery_new.prizing_tiers p on g.int_short_code = p.int_game_code
 	left outer join lottery_new.draws d on g.int_short_code = d.int_game_code
 	left outer join lottery_new.winners w on d.int_game_code = w.int_game_code and d.draw_no = w.draw_no and p.org_prize_code = w.prize_tier and d.draw_date = w.draw_date
-	where g.int_short_code = in_ticket_code and d.draw_no = in_draw and p.org_prize_code in ('1', '2', '3', '4', '5')
+	where g.int_short_code = in_ticket_code and d.draw_no = in_draw and (p.org_prize_code in ('1', '2', '3', '4', '5') or p.org_prize_code >= 13)
 )m;
+*/
+
+select distinct * from (
+	select d.draw_time, g.known_name, p.org_prize_code as prize_tier, p.prize_value, p.prize_description, d.today_super, d.draw_no, d.draw_date, 
+    case when w.agent_code is null then 'NO WINNER'
+		else w.agent_code end as agent_code, w.ticket_no, w.agent_name_en, 	
+    case when w.agent_code is null then '--------Èkd ke;--------'
+		else w.agent_name_sin_ttf end as agent_name_sin_ttf, w.agent_name_tm, w.agent_adrs_en, 	
+    case when w.agent_code is null then '--------Èkd ke;--------'
+		else w.agent_adrs_sin_ttf end as agent_adrs_sin_ttf, w.agent_adrs_tm
+	from lottery_new.games g
+	left outer join lottery_new.prizing_tiers p on g.int_short_code = p.int_game_code
+	left outer join lottery_new.draws d on g.int_short_code = d.int_game_code
+	left outer join
+    (select int_game_code, draw_no, draw_date, case when prize_tier = 19 then 5 else prize_tier end as prize_tier, agent_code, ticket_no, agent_name_en, agent_name_sin_ttf, agent_name_tm, agent_adrs_en, agent_adrs_sin_ttf, agent_adrs_tm
+		from lottery_new.winners where prize_tier in ('1', '2', '3', '4', '5') or prize_tier = 19) w 
+	on d.int_game_code = w.int_game_code and d.draw_no = w.draw_no and p.org_prize_code = w.prize_tier and d.draw_date = w.draw_date
+	where g.int_short_code = in_ticket_code and d.draw_no = in_draw and p.org_prize_code in  ('1', '2', '3', '4', '5')
+)m
+order by cast(prize_tier as unsigned), agent_code;
+
 end if;
     
+END ;;
+DELIMITER ;
+/*!50003 SET sql_mode              = @saved_sql_mode */ ;
+/*!50003 SET character_set_client  = @saved_cs_client */ ;
+/*!50003 SET character_set_results = @saved_cs_results */ ;
+/*!50003 SET collation_connection  = @saved_col_connection */ ;
+/*!50003 DROP PROCEDURE IF EXISTS `rpt_get_winners_temp` */;
+/*!50003 SET @saved_cs_client      = @@character_set_client */ ;
+/*!50003 SET @saved_cs_results     = @@character_set_results */ ;
+/*!50003 SET @saved_col_connection = @@collation_connection */ ;
+/*!50003 SET character_set_client  = utf8mb4 */ ;
+/*!50003 SET character_set_results = utf8mb4 */ ;
+/*!50003 SET collation_connection  = utf8mb4_0900_ai_ci */ ;
+/*!50003 SET @saved_sql_mode       = @@sql_mode */ ;
+/*!50003 SET sql_mode              = 'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION' */ ;
+DELIMITER ;;
+CREATE DEFINER=`root`@`localhost` PROCEDURE `rpt_get_winners_temp`(in in_ticket_code text, in in_draw_date text, in in_draw text, in in_spc_count int)
+BEGIN
+	SELECT g.known_name, g.special_prize, special_no, g.special_prize * in_spc_count as amount, w.*, 10 as prize_code, in_spc_count as winner_count, in_spc_count as special_winner_count, d.district
+	FROM winners_temp w
+	left outer join games g on g.int_short_code = w.int_game_code
+	left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code
+	WHERE w.int_game_code = in_ticket_code and w.draw_date = in_draw_date and w.draw_no = in_draw;
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -960,7 +1142,11 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `xml_get_data`(in in_ticket_code text, in in_draw_no text)
 BEGIN
-	select g.known_name, g.known_name_sinhala, g.org_index_code, dc.day_color, dc.next_day, nd.day_color as next_day_color, z.english, d.*, w.* from lottery_new.games g
+	select g.known_name, g.known_name_sinhala, g.org_index_code, dc.day_color, dc.next_day, nd.day_color as next_day_color, z.english,
+    d.int_game_code, d.draw_no, d.draw_date, d.draw_day, d.draw_type, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4,
+    d.super_no, d.special_no, d.special_winner_count, d.today_super, d.next_super, d.sold_book_range, d.sold_books, d.sold_e_tickets,
+    d.sold_price, d.total_sold_tickets, d.total_winners, d.total_prize, d.total_price, d.main_payout, d.special_payout, d.status,
+    w.* from lottery_new.games g
 	left outer join lottery_new.draws d on g.int_short_code = d.int_game_code
 	left outer join lottery_new.day_codes dc on d.draw_day = dc.day and d.int_game_code = dc.int_game_code
 	left outer join lottery_new.zodiacs z on d.super_no = z.int_zodiac_code and d.int_game_code = z.int_game_code
@@ -985,7 +1171,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `xml_get_winners`(in in_ticket_code text, in in_draw_no text)
 BEGIN
-    select g.known_name, g.known_name_sinhala, g.org_index_code, dc.day_color, DATE_ADD(d.draw_date, INTERVAL 1 DAY) AS next_draw_date, dc.next_day, nd.day_color as next_day_color, z.english, d.*, w.* from lottery_new.games g
+    select g.known_name, g.known_name_sinhala, g.org_index_code, dc.day_color, DATE_ADD(d.draw_date, INTERVAL 1 DAY) AS next_draw_date, dc.next_day, nd.day_color as next_day_color, z.english, 
+    d.int_game_code, d.draw_no, d.draw_date, d.draw_day, d.draw_type, d.act_no1 as no1, d.act_no2 as no2, d.act_no3 as no3, d.act_no4 as no4,
+    d.super_no, d.special_no, d.special_winner_count, d.today_super, d.next_super, d.sold_book_range, d.sold_books, d.sold_e_tickets,
+    d.sold_price, d.total_sold_tickets, d.total_winners, d.total_prize, d.total_price, d.main_payout, d.special_payout, d.status, w.* from lottery_new.games g
 	left outer join lottery_new.draws d on g.int_short_code = d.int_game_code
 	left outer join lottery_new.day_codes dc on d.draw_day = dc.day and d.int_game_code = dc.int_game_code
 	left outer join lottery_new.zodiacs z on d.super_no = z.int_zodiac_code and d.int_game_code = z.int_game_code
@@ -1008,4 +1197,4 @@ DELIMITER ;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2024-08-01 14:14:20
+-- Dump completed on 2024-08-26  7:57:16

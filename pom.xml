@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>lk.tfc</groupId>
     <artifactId>DLBLotteryDraw</artifactId>
-    <version>v6.0</version>
+    <version>v11.0</version>
     <packaging>jar</packaging>
     <build>
         <plugins>
@@ -93,7 +93,7 @@
         <dependency>
             <groupId>custom-fonts</groupId>
             <artifactId>custom-fonts</artifactId>
-            <version>1.0</version>
+            <version>2.0</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>

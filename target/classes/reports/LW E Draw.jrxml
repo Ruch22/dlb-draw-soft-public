@@ -524,7 +524,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Rs." + String.format("%,.2f", $F{special_prize})  + "/- SPECIAL PRIZES FOR SECOND CHANCE"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Rs." + String.format("%,.0f", $F{special_prize})  + " SPECIAL PRIZES FOR SECOND CHANCE"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="290" y="92" width="70" height="20" uuid="80598267-93e5-4019-82ee-b0ab53016b42"/>

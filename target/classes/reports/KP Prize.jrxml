@@ -176,7 +176,7 @@
 				<textElement textAlignment="Right">
 					<font size="15"/>
 				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.2f", $F{prize_value})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[String.format("%,.0f", $F{prize_value})]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="630" y="3" width="170" height="19" uuid="149a81d2-ce85-44ac-8e0d-964fadae78ef">
@@ -185,7 +185,7 @@
 				<textElement textAlignment="Right">
 					<font size="15"/>
 				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.2f", $F{amount})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[String.format("%,.0f", $F{amount})]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
@@ -209,7 +209,7 @@
 				<textElement textAlignment="Right">
 					<font size="17" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.2f", $V{amount1})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[String.format("%,.0f", $V{amount1})]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="30" y="10" width="170" height="30" uuid="c088f127-3765-4aa7-be69-28f0a06de6f4"/>

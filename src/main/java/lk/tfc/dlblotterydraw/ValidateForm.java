@@ -30,9 +30,11 @@ public class ValidateForm extends javax.swing.JFrame {
         txtSupNo = new javax.swing.JTextField();
         btnValidate = new javax.swing.JButton();
         txtNo1 = new javax.swing.JTextField();
+        lblSec = new javax.swing.JLabel();
+        txtSec = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v6.0");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v11.0");
         setMaximumSize(new java.awt.Dimension(524, 475));
         setResizable(false);
 
@@ -66,6 +68,7 @@ public class ValidateForm extends javax.swing.JFrame {
         txtNo2.setFont(new java.awt.Font("Segoe UI", 1, 60)); // NOI18N
         txtNo2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNo2.setText("00");
+        txtNo2.setMinimumSize(new java.awt.Dimension(84, 87));
 
         jLabel4.setBackground(new java.awt.Color(255, 255, 255));
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -75,6 +78,7 @@ public class ValidateForm extends javax.swing.JFrame {
         txtNo3.setFont(new java.awt.Font("Segoe UI", 1, 60)); // NOI18N
         txtNo3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNo3.setText("00");
+        txtNo3.setMinimumSize(new java.awt.Dimension(84, 87));
 
         jLabel5.setBackground(new java.awt.Color(255, 255, 255));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -84,6 +88,7 @@ public class ValidateForm extends javax.swing.JFrame {
         txtNo4.setFont(new java.awt.Font("Segoe UI", 1, 60)); // NOI18N
         txtNo4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNo4.setText("00");
+        txtNo4.setMinimumSize(new java.awt.Dimension(84, 87));
 
         txtZod.setEditable(false);
         txtZod.setFont(new java.awt.Font("Zodiac", 0, 78)); // NOI18N
@@ -126,6 +131,16 @@ public class ValidateForm extends javax.swing.JFrame {
         txtNo1.setFont(new java.awt.Font("Segoe UI", 1, 60)); // NOI18N
         txtNo1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtNo1.setText("00");
+        txtNo1.setMinimumSize(new java.awt.Dimension(84, 87));
+
+        lblSec.setBackground(new java.awt.Color(255, 255, 255));
+        lblSec.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblSec.setText("SECOND CHANCE");
+
+        txtSec.setEditable(false);
+        txtSec.setFont(new java.awt.Font("Segoe UI", 1, 60)); // NOI18N
+        txtSec.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtSec.setText("00");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -134,11 +149,12 @@ public class ValidateForm extends javax.swing.JFrame {
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addGap(47, 47, 47)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblZod, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txtZod)
-                    .addComponent(btnValidate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(txtSec)
+                    .addComponent(lblZod, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtZod, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnValidate, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtEngLet, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblEngLet, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE))
@@ -146,22 +162,23 @@ public class ValidateForm extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtSupNo, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblSupNo, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtNo1))
+                            .addComponent(txtNo1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(33, 33, 33)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtNo2)
+                            .addComponent(txtNo2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(31, 31, 31)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtNo3)
+                            .addComponent(txtNo3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(31, 31, 31)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtNo4)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(txtNo4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(lblSec, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(46, 46, 46))
         );
         layout.setVerticalGroup(
@@ -185,11 +202,15 @@ public class ValidateForm extends javax.swing.JFrame {
                         .addComponent(jLabel5)
                         .addGap(4, 4, 4)
                         .addComponent(txtNo4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
+                .addGap(18, 18, Short.MAX_VALUE)
                 .addComponent(lblZod)
                 .addGap(4, 4, 4)
                 .addComponent(txtZod, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(18, 18, Short.MAX_VALUE)
+                .addComponent(lblSec)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtSec, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblEngLet)
                     .addComponent(lblSupNo))
@@ -197,9 +218,9 @@ public class ValidateForm extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtEngLet, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtSupNo, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
                 .addComponent(btnValidate, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
 
         pack();
@@ -210,7 +231,7 @@ public class ValidateForm extends javax.swing.JFrame {
         this.setVisible(false);
     }//GEN-LAST:event_btnValidateActionPerformed
 
-    public void setValues(String ticketCode, String no1, String no2, String no3, String no4, String zod, String let, String sup){
+    public void setValues(String ticketCode, String no1, String no2, String no3, String no4, String zod, String let, String sup, String scNo){
         txtNo1.setText(no1);
         txtNo2.setText(no2);
         txtNo3.setText(no3);
@@ -218,6 +239,7 @@ public class ValidateForm extends javax.swing.JFrame {
         txtZod.setText(zod);
         txtEngLet.setText(let);
         txtSupNo.setText(sup);
+        txtSec.setText(scNo);
         
         if (ticketCode.equals("LW")){
             lblEngLet.setVisible(false);
@@ -228,6 +250,8 @@ public class ValidateForm extends javax.swing.JFrame {
         else if (ticketCode.equals("KP")){
             lblZod.setVisible(false);
             txtZod.setVisible(false);
+            lblSec.setVisible(false);
+            txtSec.setVisible(false);
         }
     }
 
@@ -240,6 +264,7 @@ public class ValidateForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblEngLet;
+    private javax.swing.JLabel lblSec;
     private javax.swing.JLabel lblSupNo;
     private javax.swing.JLabel lblZod;
     private javax.swing.JTextField txtEngLet;
@@ -247,6 +272,7 @@ public class ValidateForm extends javax.swing.JFrame {
     private javax.swing.JTextField txtNo2;
     private javax.swing.JTextField txtNo3;
     private javax.swing.JTextField txtNo4;
+    private javax.swing.JTextField txtSec;
     private javax.swing.JTextField txtSupNo;
     private javax.swing.JTextField txtZod;
     // End of variables declaration//GEN-END:variables

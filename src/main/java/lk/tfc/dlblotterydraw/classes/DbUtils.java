@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
+import java.util.Date;
 
 public class DbUtils {
     
@@ -642,7 +643,8 @@ public class DbUtils {
             String query = "SELECT * FROM winners w " +
                             "left outer join games g on w.prize_value = g.special_prize " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 10";
+                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 10 " + 
+                            "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);
@@ -852,8 +854,14 @@ public class DbUtils {
             PreparedStatement ps3 = con.prepareStatement(query3);
             ps3.setString(1, lotCode);
             ps3.setString(2, drawNo);
+            
+            //deleting temp winners
+            String query4 = "delete from lottery_new.winners_temp where int_game_code = ? and draw_no = ? and id > 0;";
+            PreparedStatement ps4 = con.prepareStatement(query4);
+            ps4.setString(1, lotCode);
+            ps4.setString(2, drawNo);
 
-            result = ps1.executeUpdate() + ps2.executeUpdate() + ps3.executeUpdate();
+            result = ps1.executeUpdate() + ps2.executeUpdate() + ps3.executeUpdate() + ps4.executeUpdate();
             System.out.println("Draw details deleted");
 
         } catch (SQLException e) {
@@ -941,6 +949,73 @@ public class DbUtils {
 
             result = ps1.executeUpdate() + ps2.executeUpdate() + ps3.executeUpdate()+ ps4.executeUpdate();
             System.out.println("Draw details deleted");
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
+    public int deleteLiveMode(){
+        
+        int result = 0;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            
+            String curd = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+            //delete live mode
+            String query5 = "delete from lottery_new.live where date = ? and id > 0;";
+            PreparedStatement ps5 = con.prepareStatement(query5);
+            ps5.setString(1, curd);
+            ps5.executeUpdate();
+            System.out.println("Live Mode deleted.");
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        } catch (Exception c) {
+            System.out.println(c);
+        }
+        
+        return result;
+    }
+    
+    public int insertLiveMode(){
+        int result = 0;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            
+            String query = "insert into live (id, date, is_live) values (id, curdate(), 'Y')";
+            PreparedStatement ps = con.prepareStatement(query);
+
+            result = ps.executeUpdate();
+            System.out.println("Live Mode inserted.");
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
+    public ResultSet getLiveMode(){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            
+            String query = "select * from live where date = curdate() order by id desc limit 1";
+            PreparedStatement ps = con.prepareStatement(query);
+
+            result = ps.executeQuery();
 
         } catch (SQLException e) {
             System.out.println(e);

@@ -28,6 +28,27 @@ public class ReportUtils {
         return result;
     }
     
+    public ResultSet getSlbcReportDetails(String ticketCode, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            CallableStatement cs = con.prepareCall("{CALL rpt_get_slbc_report(?,?)}");
+            cs.setString(1, ticketCode);
+            cs.setString(2, drawNo);
+
+            result = cs.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
     public ResultSet getResultSheetDetails(String ticketCode, String drawNo){
         ResultSet result = null;
         Connection con = null;
