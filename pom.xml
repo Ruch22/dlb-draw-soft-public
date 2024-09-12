@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>lk.tfc</groupId>
     <artifactId>DLBLotteryDraw</artifactId>
-    <version>v11.0</version>
+    <version>v12.0</version>
     <packaging>jar</packaging>
     <build>
         <plugins>

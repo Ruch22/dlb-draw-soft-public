@@ -211,7 +211,7 @@ public class DrawScreen extends javax.swing.JFrame {
         button1.setText("button1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v11.0");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v12.0");
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(1300, 730));
         setResizable(false);
@@ -3153,7 +3153,7 @@ public class DrawScreen extends javax.swing.JFrame {
             txtTotwin.setText(String.format("%,d", cntTotWin));
             txtTotPrize.setText(String.format("%,.2f", totPrize));
             txtTotPrice.setText(String.format("%,.2f", totPrice));
-            txtPayout.setText(String.format("%,.2f", pctMainPayout) + "%");
+            txtPayout.setText(String.format("%,.2f", (pctMainPayout + pctSpcPayout)) + "%");
             
             System.out.println(LocalDateTime.now().toString());
 
