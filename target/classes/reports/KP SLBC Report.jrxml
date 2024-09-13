@@ -623,14 +623,14 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{no4}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="275" y="373" width="118" height="24" uuid="d2e89b0a-c11d-443b-afaa-d251f737d1a1"/>
+				<reportElement x="303" y="373" width="62" height="24" uuid="d2e89b0a-c11d-443b-afaa-d251f737d1a1"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="LathaRegular" size="13" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[(int)($F{today_super}/100000)]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="448" y="374" width="115" height="20" uuid="8b408648-b3d9-4b35-a6c4-c2baf369bd99">
+				<reportElement x="412" y="374" width="150" height="20" uuid="8b408648-b3d9-4b35-a6c4-c2baf369bd99">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>

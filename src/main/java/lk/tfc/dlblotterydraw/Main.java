@@ -33,7 +33,7 @@ public class Main {
             public void run() {
                 DrawScreen drawScreen = new DrawScreen();
                 drawScreen.setLocationRelativeTo(null);
-                drawScreen.setVisible(true);   
+                drawScreen.setVisible(true); 
             }
         });
     }
