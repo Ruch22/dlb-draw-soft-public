@@ -670,7 +670,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textElement textAlignment="Left" verticalAlignment="Top">
 					<font fontName="LathaRegular" size="12" isBold="false"/>
 				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.0f",$F{1}).equals("1") ? "வெல்லப்பட்டுள்ளது." : "வெல்லப்படவில்லை."]]></textFieldExpression>
+				<textFieldExpression><![CDATA[String.format("%,.0f",$F{1}).equals("1") ? "வெல்லப்பட்டது." : "வெல்லப்படவில்லை."]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="345" y="487" width="94" height="23" uuid="4bc508a7-c317-4cd5-9b52-e82a7c7718c8">

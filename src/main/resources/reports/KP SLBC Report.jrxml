@@ -650,7 +650,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[String.format("%,.2f",$F{total_price})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="352" y="510" width="102" height="24" uuid="cc82feb9-260f-49af-b3be-4bd238ab3e0f">
+				<reportElement x="374" y="510" width="60" height="24" uuid="cc82feb9-260f-49af-b3be-4bd238ab3e0f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -675,7 +675,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="LathaRegular" size="12" isBold="false"/>
+					<font fontName="LathaRegular" size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{next_day_color_tamil}]]></textFieldExpression>
 			</textField>

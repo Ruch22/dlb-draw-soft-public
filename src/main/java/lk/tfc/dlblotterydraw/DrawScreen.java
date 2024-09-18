@@ -212,7 +212,7 @@ public class DrawScreen extends javax.swing.JFrame {
         button1.setText("button1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v12.0");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v13.0");
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(1300, 730));
         setResizable(false);
@@ -2271,8 +2271,8 @@ public class DrawScreen extends javax.swing.JFrame {
         }
     }
     
-    public void viewTestReportsFromDir(String rptName){
-        try{
+    public void viewTestReportsFromDir(String rptName) {
+        try {
             String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
             String directoryPath = "C:\\DLB\\Testing\\" + ticketCode;
 
@@ -2287,16 +2287,17 @@ public class DrawScreen extends javax.swing.JFrame {
 
             DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss");
             DateTimeFormatter dtf2 = DateTimeFormatter.ofPattern("dd_MM_yyyy");
-            LocalDate today = LocalDate.now();
+            String today = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
 
             File latestFolder = Arrays.stream(folders)
                     .filter(folder -> {
                         String[] p = folder.getName().split(" ");
                         String datePart = p[1];
 
-                        LocalDate folderDate = LocalDate.parse(datePart, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+                        //LocalDate folderDate = LocalDate.parse(datePart, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+                        String folderDate = datePart.replace("-", "/");
 
-                        return folderDate.isEqual(today);
+                        return folderDate.equals(today);
                     })
                     .max(Comparator.comparing(folder -> {
                         String[] p = folder.getName().split(" ");
@@ -2305,24 +2306,23 @@ public class DrawScreen extends javax.swing.JFrame {
                         return LocalDateTime.parse(dateTimePart, dtf);
                     }))
                     .orElse(null);
-            
+
             if (latestFolder != null) {
                 String testDirName = latestFolder.getName();
-                String drawNo = testDirName.split(" ")[0];                
-                
+                String drawNo = testDirName.split(" ")[0];
+
                 String rptDir = "C:\\DLB\\Testing\\" + ticketCode + "\\" + testDirName + "\\" + ticketCode + "_" + drawNo + "_" + dtf2.format(LocalDate.now()) + "_BAK";
                 rptName = rptDir + "\\" + ticketCode + "_" + drawNo + "_" + rptName + ".PDF";
-                
+
                 if (Desktop.isDesktopSupported()) {
                     File pdf = new File(rptName);
                     Desktop.getDesktop().open(pdf);
                 }
-                
+
             } else {
                 JOptionPane.showMessageDialog(rootPane, "No testings found for today. Please try again.", "No tests for today", JOptionPane.WARNING_MESSAGE);
             }
-        }
-        catch(Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
