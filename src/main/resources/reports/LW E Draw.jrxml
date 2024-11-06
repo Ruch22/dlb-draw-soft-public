@@ -13,7 +13,6 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<parameter name="draw_no" class="java.lang.String"/>
 	<parameter name="ticket_code" class="java.lang.String"/>
 	<parameter name="f_type" class="java.lang.Integer"/>
@@ -384,9 +383,9 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="20" splitType="Stretch">
+		<band height="17" splitType="Stretch">
 			<textField>
-				<reportElement x="21" y="3" width="140" height="17" uuid="e8cfbf3c-2e49-490b-a85d-14505f04e157">
+				<reportElement x="21" y="0" width="140" height="17" uuid="e8cfbf3c-2e49-490b-a85d-14505f04e157">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>
@@ -395,7 +394,7 @@
 				<textFieldExpression><![CDATA[$F{prize_description}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="169" y="3" width="110" height="17" uuid="0dbd5554-79f6-4cde-bb99-7f7b07d15fb1">
+				<reportElement x="169" y="0" width="110" height="17" uuid="0dbd5554-79f6-4cde-bb99-7f7b07d15fb1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -404,7 +403,7 @@
 				<textFieldExpression><![CDATA[String.format("%,d", $F{winner_count})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="291" y="3" width="110" height="17" uuid="0c9b2463-fecc-41fd-99e8-cb97f4ea3490">
+				<reportElement x="291" y="0" width="110" height="17" uuid="0c9b2463-fecc-41fd-99e8-cb97f4ea3490">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -413,7 +412,7 @@
 				<textFieldExpression><![CDATA[String.format("%,.2f", $F{prize_value})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="417" y="3" width="110" height="17" uuid="645f95ad-f122-40ac-abe3-f63b12498a65">
+				<reportElement x="417" y="0" width="110" height="17" uuid="645f95ad-f122-40ac-abe3-f63b12498a65">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -424,7 +423,7 @@
 		</band>
 	</detail>
 	<columnFooter>
-		<band height="287" splitType="Stretch">
+		<band height="255" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<rectangle>
 				<reportElement x="10" y="193" width="528" height="20" uuid="928c9539-394d-4c17-b1c8-70883d947cfb"/>
@@ -705,14 +704,14 @@
 				<textFieldExpression><![CDATA[String.format("%,.2f", $V{amount1})]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="180" y="216" width="200" height="20" uuid="37f767e8-5265-47f3-8aef-1d61a8dab052"/>
+				<reportElement x="180" y="211" width="200" height="20" uuid="37f767e8-5265-47f3-8aef-1d61a8dab052"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="11" isBold="true"/>
 				</textElement>
 				<text><![CDATA[NEXT JACKPOT]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="161" y="236" width="238" height="24" uuid="06a08a24-fe3e-4cc1-beb1-b075e52aada5"/>
+				<reportElement x="161" y="231" width="238" height="24" uuid="06a08a24-fe3e-4cc1-beb1-b075e52aada5"/>
 				<box>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -727,27 +726,9 @@
 		</band>
 	</columnFooter>
 	<pageFooter>
-		<band height="158" splitType="Stretch">
+		<band height="215" splitType="Stretch">
 			<staticText>
-				<reportElement x="18" y="13" width="100" height="30" uuid="74c18f34-93f7-474e-a8ad-6f1f87d4ebf3">
-					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[.................................. (DGM FINANCE)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="158" y="13" width="100" height="30" uuid="b0542190-76c6-46da-9463-1ec6636f8425">
-					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
-				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[.................................. (DGM MARKETING)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="298" y="13" width="100" height="30" uuid="b6711448-aed3-4406-b293-4053c1e898a4">
+				<reportElement x="18" y="110" width="100" height="30" uuid="15b6c3f3-3f83-4632-b1b5-8b2723c96dc1">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -756,7 +737,7 @@
 				<text><![CDATA[.................................. (AGM FINANCE)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="438" y="13" width="100" height="30" uuid="55703d06-2f11-4617-94c3-da7349ad9e88">
+				<reportElement x="158" y="110" width="100" height="30" uuid="5f7dc6fb-b65f-4f43-8206-3cad77939269">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -765,16 +746,25 @@
 				<text><![CDATA[.................................. (AGM MARKETING)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="148" y="84" width="110" height="30" uuid="c2e1102d-04fc-47a4-8c5c-1abbe7152e50">
+				<reportElement x="298" y="110" width="100" height="30" uuid="ddce4b76-33c6-409e-90cd-4bb143c3d57f">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[.................................. (CHAIRMAN)]]></text>
+				<text><![CDATA[.................................. (DGM FINANCE)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="298" y="84" width="110" height="30" uuid="e484653e-e989-43b3-8ace-cefd85977433">
+				<reportElement x="438" y="110" width="100" height="30" uuid="7d8dce81-6784-45dc-a3eb-3db7f094063e">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (DGM MARKETING)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="148" y="171" width="110" height="30" uuid="e3b9f7f8-b868-4674-956a-0e6d2f48a45c">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -782,11 +772,20 @@
 				</textElement>
 				<text><![CDATA[.................................. (GENERAL MANAGER)]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="298" y="171" width="110" height="30" uuid="d153a430-4bc5-4e65-85e3-0288b87d424a">
+					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (CHAIRMAN)]]></text>
+			</staticText>
 			<line>
-				<reportElement x="0" y="133" width="550" height="1" uuid="abede379-57c2-4045-bf5c-13b903c70f92"/>
+				<reportElement x="0" y="196" width="550" height="1" uuid="7d25e0db-7c25-4a16-8d2e-10ab0743640a"/>
 			</line>
 			<staticText>
-				<reportElement x="370" y="52" width="100" height="30" uuid="22938035-e4bf-4652-9a93-dcc3d6cae272">
+				<reportElement x="370" y="128" width="100" height="30" uuid="d01e463d-aada-4141-b3d2-f1e13413134a">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -795,7 +794,7 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 3)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="230" y="52" width="100" height="30" uuid="3bb8cc93-cb9d-4a48-be1b-d45a03a7b7fa">
+				<reportElement x="230" y="128" width="100" height="30" uuid="0e2b9f1e-3a33-40c0-b6df-f807d64dca8b">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -804,7 +803,7 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 2)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="90" y="52" width="100" height="30" uuid="5b52e41f-6179-4cd7-8489-5ac29f38abd1">
+				<reportElement x="90" y="128" width="100" height="30" uuid="26b86b46-482c-42a4-a679-67678af5c9b2">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -813,10 +812,31 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 1)]]></text>
 			</staticText>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="10" y="134" width="528" height="16" uuid="ae63bd3e-373d-408c-aa6a-0ef7ff6a9116"/>
+				<reportElement x="10" y="196" width="528" height="16" uuid="2c38af34-ddf4-4588-8917-e3f17d461a44"/>
 				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="120" y="50" width="157" height="30" uuid="41548e0d-d1c6-435a-867e-8faa76745cee"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (COMPUTER OPERATOR)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="310" y="50" width="100" height="30" uuid="c38446d8-9f3d-44e7-b866-df4daf0b9598"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[.................................. (CHECKED BY)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="2" width="526" height="20" uuid="4ca86325-f011-4758-86f9-a6f824dcfb9f"/>
+				<textElement textAlignment="Left">
+					<font size="10" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[*** Note : This is a Computer Generated Report.]]></text>
+			</staticText>
 		</band>
 	</pageFooter>
 </jasperReport>

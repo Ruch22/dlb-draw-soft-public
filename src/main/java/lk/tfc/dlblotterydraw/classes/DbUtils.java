@@ -670,7 +670,8 @@ public class DbUtils {
                             "left outer join games g on p.int_game_code = g.int_short_code " +
                             "left outer join winners w on p.org_prize_code = w.prize_tier " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where g.int_short_code = ? and w.draw_no = ? and p.org_prize_code = '2'";            
+                            "where g.int_short_code = ? and w.draw_no = ? and p.org_prize_code = '2' " + 
+                            "order by w.agent_code asc";            
             
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
@@ -696,7 +697,8 @@ public class DbUtils {
             String query = "SELECT * FROM winners w " +
                             "left outer join games g on w.prize_value = g.special_prize " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier = '1'";
+                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier = '1' " +
+                            "order by w.agent_code asc";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);
@@ -743,7 +745,8 @@ public class DbUtils {
             String query = "SELECT * FROM winners w " +
                             "left outer join games g on w.prize_value = g.special_prize " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier = ?";
+                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier = ? " +
+                            "order by w.agent_code asc";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);
@@ -769,7 +772,8 @@ public class DbUtils {
             String query = "SELECT * FROM winners w " +
                             "left outer join games g on w.prize_value = g.special_prize " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier in ('5', '19')";
+                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier in ('5', '19') " +
+                            "order by w.agent_code asc";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);

@@ -94,6 +94,7 @@ lk\tfc\dlblotterydraw\DrawScreen$8.class
 jnafilechooser\win32\Comdlg32.class
 lk\tfc\dlblotterydraw\DrawScreen$21.class
 lk\tfc\dlblotterydraw\DrawScreen$51.class
+lk\tfc\dlblotterydraw\DrawScreen$61.class
 lk\tfc\dlblotterydraw\DrawScreen$16.class
 jnafilechooser\win32\Shell32$BrowseInfo.class
 lk\tfc\dlblotterydraw\DrawScreen$2.class
@@ -103,6 +104,7 @@ lk\tfc\dlblotterydraw\ValidateForm.class
 lk\tfc\dlblotterydraw\DrawScreen$28.class
 lk\tfc\dlblotterydraw\SecondChance$5.class
 lk\tfc\dlblotterydraw\DrawScreen$57.class
+lk\tfc\dlblotterydraw\DrawScreen$62.class
 lk\tfc\dlblotterydraw\DrawScreen$22.class
 jnafilechooser\api\JnaFileChooser$Action.class
 jnafilechooser\win32\Ole32.class

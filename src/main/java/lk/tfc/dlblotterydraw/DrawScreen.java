@@ -40,6 +40,7 @@ import java.util.TreeSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JPasswordField;
 import javax.swing.JSpinner.DefaultEditor;
@@ -212,7 +213,7 @@ public class DrawScreen extends javax.swing.JFrame {
         button1.setText("button1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v13.0");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v14.0");
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(1300, 730));
         setResizable(false);
@@ -631,9 +632,6 @@ public class DrawScreen extends javax.swing.JFrame {
             }
         });
         txtlotNo1.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                txtlotNo1KeyPressed(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtlotNo1KeyTyped(evt);
             }
@@ -653,6 +651,11 @@ public class DrawScreen extends javax.swing.JFrame {
         txtSuperNO.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtSuperNOActionPerformed(evt);
+            }
+        });
+        txtSuperNO.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtSuperNOKeyTyped(evt);
             }
         });
 
@@ -680,6 +683,11 @@ public class DrawScreen extends javax.swing.JFrame {
         cmbLetter.setFont(new java.awt.Font("Segoe UI", 1, 32)); // NOI18N
         cmbLetter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z" }));
         cmbLetter.setPreferredSize(new java.awt.Dimension(76, 48));
+        cmbLetter.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbLetterItemStateChanged(evt);
+            }
+        });
 
         txtlotNo2.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
         txtlotNo2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
@@ -698,9 +706,6 @@ public class DrawScreen extends javax.swing.JFrame {
             }
         });
         txtlotNo2.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                txtlotNo2KeyPressed(evt);
-            }
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtlotNo2KeyTyped(evt);
             }
@@ -4282,7 +4287,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     percentage = 2;
                 }
                 else{
-                    percentage = 1;
+                    percentage = rsGame.getDouble("percentage");
                 }
                 addPrize = (cntSales * ticketValue * (percentage / 100));
                 double nextSuper = todaySuper + addPrize;
@@ -5475,10 +5480,6 @@ private boolean isLive = false;
         // TODO add your handling code here:
     }//GEN-LAST:event_txtlotNo4ActionPerformed
 
-    private void txtlotNo1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo1KeyPressed
-        
-    }//GEN-LAST:event_txtlotNo1KeyPressed
-
     private void txtlotNo1FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtlotNo1FocusGained
         txtlotNo1.setBackground(Color.YELLOW);
     }//GEN-LAST:event_txtlotNo1FocusGained
@@ -5488,10 +5489,80 @@ private boolean isLive = false;
     }//GEN-LAST:event_txtlotNo1FocusLost
 
     private void txtlotNo1KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo1KeyTyped
-        if (txtlotNo1.getText().length() == 1) {
-            txtlotNo2.requestFocus();
-        }
+        validateTypingInput(txtlotNo1, txtlotNo2, false);
     }//GEN-LAST:event_txtlotNo1KeyTyped
+    
+    private boolean isNumeric(String str) {
+        try {
+            Double.parseDouble(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+    
+    private void validateTypingInput(JTextField txtCheck, JTextField txtFocus, boolean isCombo){
+        SwingUtilities.invokeLater(() -> { 
+            txtCheck.setText(txtCheck.getText().replace(" ", "").trim());
+            
+            try {
+                int val = Integer.parseInt(txtCheck.getText());
+                
+                if (val <= rsGame.getInt("ball_count")) {
+                    Set<String> uniqueLotNumbers = new HashSet<>();
+                    boolean hasDuplicates = false;
+
+                    if (isNumeric(txtlotNo1.getText()) && !uniqueLotNumbers.add(txtlotNo1.getText())) {
+                        hasDuplicates = true;
+                    }
+                    if (isNumeric(txtlotNo2.getText()) && !uniqueLotNumbers.add(txtlotNo2.getText())) {
+                        hasDuplicates = true;
+                    }
+                    if (isNumeric(txtlotNo3.getText()) && !uniqueLotNumbers.add(txtlotNo3.getText())) {
+                        hasDuplicates = true;
+                    }
+                    if (isNumeric(txtlotNo4.getText()) && !uniqueLotNumbers.add(txtlotNo4.getText())) {
+                        hasDuplicates = true;
+                    }
+                    
+                    if(hasDuplicates){
+                        JOptionPane.showMessageDialog(rootPane, "Duplicate Numbers Found!", "Duplicates", JOptionPane.ERROR_MESSAGE);
+                        txtCheck.setText("");
+                    }
+                    else {
+                        if (txtCheck.getText().length() > 2) {
+                            txtCheck.setText(txtCheck.getText().substring(0, 2));
+                        }
+
+                        if (!isCombo && txtCheck.getText().length() == 2) {
+                            txtFocus.requestFocus();
+                        }
+
+                        if (isCombo && cmbLotName.getSelectedItem().toString().split("-")[0].equals("KP")) {
+                            if (txtCheck.getText().length() == 2) {
+                                cmbLetter.requestFocus();
+                            }
+                        } else if (isCombo && cmbLotName.getSelectedItem().toString().split("-")[0].equals("LW")) {
+                            if (txtCheck.getText().length() == 2) {
+                                cmbSign.requestFocus();
+                            }
+                        }
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(rootPane, "Number cannot be greater than " + rsGame.getInt("ball_count") + "!", "Invalid Number", JOptionPane.ERROR_MESSAGE);
+                    txtCheck.setText("");
+                }
+            }
+            catch(NumberFormatException e){
+                JOptionPane.showMessageDialog(rootPane, "Invalid characters found [" + txtCheck.getText() + "]. Please re-check", "Invalid Characters", JOptionPane.ERROR_MESSAGE);
+                txtCheck.setText("");
+            }
+            catch(SQLException e){
+                JOptionPane.showMessageDialog(rootPane, "Couldn't get the max ball count", "SQL Exception", JOptionPane.ERROR_MESSAGE);
+                txtCheck.setText("");
+            }
+        });
+    }
     
     private int validateNoInput(JTextField txtBox){
         int rs = 0;
@@ -5539,17 +5610,11 @@ private boolean isLive = false;
     }
     
     private void txtlotNo2KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo2KeyTyped
-                                       
-        if (txtlotNo2.getText().length() == 1) {
-            txtlotNo3.requestFocus();
-        } 
+        validateTypingInput(txtlotNo2, txtlotNo3, false);
     }//GEN-LAST:event_txtlotNo2KeyTyped
 
     private void txtlotNo3KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo3KeyTyped
-                                       
-        if (txtlotNo3.getText().length() == 1) {
-            txtlotNo4.requestFocus();
-        }
+        validateTypingInput(txtlotNo3, txtlotNo4, false);
     }//GEN-LAST:event_txtlotNo3KeyTyped
 
     private void txtlotNo2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtlotNo2FocusGained
@@ -5585,17 +5650,8 @@ private boolean isLive = false;
         txtlotNo2.setBackground(Color.WHITE);
     }//GEN-LAST:event_txtlotNo2FocusLost
 
-    private void txtlotNo2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo2KeyPressed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtlotNo2KeyPressed
-
     private void txtlotNo4KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo4KeyTyped
-                  
-        if (cmbLotName.getSelectedItem().toString().split("-")[0].equals("KP")){
-            if (txtlotNo4.getText().length() == 1) {
-                cmbLetter.requestFocus();
-            }
-        }
+        validateTypingInput(txtlotNo4, null, true);
     }//GEN-LAST:event_txtlotNo4KeyTyped
 
     private void btnCalSecChanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalSecChanceActionPerformed
@@ -5662,6 +5718,36 @@ private boolean isLive = false;
             e.printStackTrace();
         }
     }//GEN-LAST:event_btnClearLiveActionPerformed
+
+    private void cmbLetterItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbLetterItemStateChanged
+        if (cmbLetter.getSelectedIndex() > 0){
+            txtSuperNO.requestFocus();
+        }
+    }//GEN-LAST:event_cmbLetterItemStateChanged
+
+    private void txtSuperNOKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSuperNOKeyTyped
+        SwingUtilities.invokeLater(() -> { 
+            txtSuperNO.setText(txtSuperNO.getText().replace(" ", "").trim());
+            
+            try {
+                int val = Integer.parseInt(txtSuperNO.getText());
+                
+                if (val <= 40) {
+                    if (txtSuperNO.getText().length() > 2) {
+                        txtSuperNO.setText(txtSuperNO.getText().substring(0, 2));
+                    }
+                }
+                else{
+                    JOptionPane.showMessageDialog(rootPane, "Number cannot be greater than " + 40 + "!", "Invalid Number", JOptionPane.ERROR_MESSAGE);
+                    txtSuperNO.setText("");
+                }
+            }
+            catch(NumberFormatException e){
+                JOptionPane.showMessageDialog(rootPane, "Invalid characters found [" + txtSuperNO.getText() + "]. Please re-check", "Invalid Characters", JOptionPane.ERROR_MESSAGE);
+                txtSuperNO.setText("");
+            }
+        });
+    }//GEN-LAST:event_txtSuperNOKeyTyped
    
     private void loadPrizingTiersTable(String lotCode){
         try{
