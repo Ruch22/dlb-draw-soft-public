@@ -16,6 +16,7 @@
 	<parameter name="draw_no" class="java.lang.String"/>
 	<parameter name="ticket_code" class="java.lang.String"/>
 	<parameter name="f_type" class="java.lang.Integer"/>
+	<parameter name="d_type" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[{call rpt_get_main_draw_summary_by_ticket_draw($P{ticket_code}, $P{draw_no})}]]>
 	</queryString>
@@ -109,6 +110,7 @@
 		<property name="com.jaspersoft.studio.field.label" value="status"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
 	</field>
+	<field name="operator" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -468,31 +470,15 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 1)]]></text>
 			</staticText>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="10" y="353" width="528" height="16" uuid="572bbea4-58c7-4cd3-af6b-9a0ea35a87b3"/>
+				<reportElement x="10" y="353" width="260" height="16" uuid="572bbea4-58c7-4cd3-af6b-9a0ea35a87b3"/>
 				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="120" y="100" width="157" height="30" uuid="1c7b7a34-63f0-42a2-9139-e3113a4d9a8c"/>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[.................................. (COMPUTER OPERATOR)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="310" y="100" width="100" height="30" uuid="5b973879-705f-4457-8561-bbc4158bfaeb"/>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true"/>
-				</textElement>
-				<text><![CDATA[.................................. (CHECKED BY)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="12" y="10" width="526" height="20" uuid="380d41ee-788c-4622-9028-757e04dba014"/>
-				<textElement textAlignment="Left">
-					<font size="10" isBold="true" isItalic="true"/>
-				</textElement>
-				<text><![CDATA[*** Note : This is a Computer Generated Report.]]></text>
-			</staticText>
+			<textField pattern="yyyy MMMM dd">
+				<reportElement x="290" y="353" width="253" height="16" uuid="ae0e637c-a118-494c-a35c-3c5a397ef672"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Computer Operator: " + $F{operator}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageFooter>
 	<summary>

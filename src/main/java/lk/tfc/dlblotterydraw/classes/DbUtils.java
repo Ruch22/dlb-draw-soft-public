@@ -241,7 +241,7 @@ public class DbUtils {
     
     public int insertTempSpecialPrizeWinners(String ticketCode, String drawNo, String drawDate, String bookNo, String ticketNo, String prizeTier, String prizeValue, 
                                         String agentCode, String nameEn, String adrsEn, String nameSin, String adrsSin, String nameTam, String adrsTam, 
-                                        String ticketType, String nameSinTtf, String adrsSinTtf, int rcCnt, String scNo, String drawTime){
+                                        String ticketType, String nameSinTtf, String adrsSinTtf, int rcCnt, String scNo, String drawTime, String operator){
         int result = 0;
         Connection con = null;
         try {
@@ -258,8 +258,8 @@ public class DbUtils {
 
             String inQuery = "INSERT INTO winners_temp (int_game_code, draw_no, book_no, ticket_no, prize_tier, prize_value, agent_code, "
                     + " agent_name_en, agent_adrs_en, agent_name_sin, agent_adrs_sin, agent_name_tm, agent_adrs_tm, draw_date, "
-                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf, special_no, draw_time) VALUES "
-                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf, special_no, draw_time, operator) VALUES "
+                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement inStmt = con.prepareStatement(inQuery);
             inStmt.setString(1, ticketCode);
             inStmt.setString(2, drawNo);
@@ -280,7 +280,31 @@ public class DbUtils {
             inStmt.setString(17, adrsSinTtf);
             inStmt.setString(18, scNo);
             inStmt.setString(19, drawTime);
+            inStmt.setString(20, operator);
 
+
+            result = inStmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        } 
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
+    public int insertLiveOperator(String drawDate, String operator){
+        int result = 0;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+
+            String query = "UPDATE live SET `live_operator` = ? WHERE `date` = ?;";
+            PreparedStatement inStmt = con.prepareStatement(query);
+            inStmt.setString(1, operator);
+            inStmt.setString(2, drawDate);
 
             result = inStmt.executeUpdate();
 
@@ -448,7 +472,7 @@ public class DbUtils {
                                 String no4, String no5, String no6, String superNo, String scNo, String todaySuper, String nextSuper,
                                 String soldBookRange, int soldBookCount, int soldEticketCount, int ticketsPerBook, double soldPrice, int totWinners,
                                 double totPrize, double totPrice, double mainPayout, double specialPayout, int spcWinCount, 
-                                String dbNum1, String dbNum2, String dbNum3, String dbNum4, String drawTime){
+                                String dbNum1, String dbNum2, String dbNum3, String dbNum4, String drawTime, String operator){
         int result = 0;
         Connection con = null;
         try {
@@ -466,8 +490,8 @@ public class DbUtils {
                 String inQuery = "INSERT INTO draws (int_game_code, draw_no, draw_date, draw_day, draw_type, no1, no2, no3, no4, no5, no6, super_no, "
                                     + " today_super, next_super, sold_book_range, sold_books, sold_e_tickets, total_sold_tickets, status, special_no,"
                                     + " sold_price, total_winners, total_prize, total_price, main_payout, special_payout, special_winner_count, "
-                                    + " act_no1, act_no2, act_no3, act_no4, draw_time) VALUES "
-                                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                                    + " act_no1, act_no2, act_no3, act_no4, draw_time, operator) VALUES "
+                                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
                 PreparedStatement inStmt = con.prepareStatement(inQuery);
                 inStmt.setString(1, ticketCode);
                 inStmt.setString(2, drawNo);
@@ -501,6 +525,7 @@ public class DbUtils {
                 inStmt.setString(30, no3);
                 inStmt.setString(31, no4);
                 inStmt.setString(32, drawTime);
+                inStmt.setString(33, operator);
                 
                 result = inStmt.executeUpdate();
             } 
