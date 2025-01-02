@@ -215,11 +215,13 @@ public class DrawScreen extends javax.swing.JFrame {
         btnXml = new javax.swing.JButton();
         btnRedraw = new javax.swing.JButton();
         btnClearLive = new javax.swing.JButton();
+        btnPanelPResult = new button.Button();
+        btnAdminPResult = new button.Button();
 
         button1.setText("button1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.1");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.3");
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(1300, 730));
         setResizable(false);
@@ -1104,12 +1106,12 @@ public class DrawScreen extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
                 .addGap(5, 5, 5)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnUserConfirm, javax.swing.GroupLayout.DEFAULT_SIZE, 31, Short.MAX_VALUE)
+                    .addComponent(btnUserConfirm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(txtOperator)
                         .addComponent(lblSign2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 202, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -1167,6 +1169,24 @@ public class DrawScreen extends javax.swing.JFrame {
             }
         });
 
+        btnPanelPResult.setBackground(new java.awt.Color(204, 255, 204));
+        btnPanelPResult.setText("Panel P-Results");
+        btnPanelPResult.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPanelPResult.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPanelPResultActionPerformed(evt);
+            }
+        });
+
+        btnAdminPResult.setBackground(new java.awt.Color(102, 204, 255));
+        btnAdminPResult.setText("Admin P-results");
+        btnAdminPResult.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnAdminPResult.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAdminPResultActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
@@ -1174,51 +1194,58 @@ public class DrawScreen extends javax.swing.JFrame {
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnPanelSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPanelWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnMediaReport, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPanelSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnMdSp, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPanelPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPanelEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnPanelSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnAdminPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAdminEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(btnAdminSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(btnAdminWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(button25, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAdminSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAdminSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(button27, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnPanelWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnMediaReport, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnMdSp, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnAdminPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(button25, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(button27, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(btnPanelPResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnAdminPResult, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(btnPanelSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnAdminSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
-                                .addGap(0, 9, Short.MAX_VALUE)
+                            .addGroup(jPanel5Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
                                 .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, 398, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(14, 14, 14)
+                                .addComponent(lblSign1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnXml, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnRedraw, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(cmbRunMode, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnClearLive, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE)))
                         .addContainerGap())
                     .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGap(8, 8, 8)
-                        .addComponent(lblSign1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbRunMode, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnClearLive, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnXml, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRedraw, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPanel5Layout.setVerticalGroup(
@@ -1233,56 +1260,52 @@ public class DrawScreen extends javax.swing.JFrame {
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addComponent(lblSign1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnClearLive, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(56, 56, 56))
+                        .addGap(12, 12, 12)
+                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(btnPanelPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnPanelEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(6, 6, 6)
-                                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel5Layout.createSequentialGroup()
-                                        .addComponent(btnPanelSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(btnPanelWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel5Layout.createSequentialGroup()
-                                        .addGap(88, 88, 88)
-                                        .addComponent(btnMediaReport, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnPanelSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnPanelSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnMdSp, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel5Layout.createSequentialGroup()
-                                .addComponent(btnAdminPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnAdminEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(6, 6, 6)
-                                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel5Layout.createSequentialGroup()
-                                        .addGap(45, 45, 45)
-                                        .addComponent(btnAdminWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel5Layout.createSequentialGroup()
-                                        .addGap(88, 88, 88)
-                                        .addComponent(button25, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addComponent(btnAdminSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(6, 6, 6)
-                                .addComponent(btnAdminSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnAdminSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(button27, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnXml, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(btnRedraw, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addContainerGap())))
+                        .addGap(2, 2, 2)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnAdminPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelPrintResult, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(2, 2, 2)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnAdminEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelEResult, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(3, 3, 3)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnAdminPResult, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPanelPResult, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnPanelSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminSummary, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnPanelWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminWinners, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnMediaReport, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(button25, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnPanelSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminSpecial, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnPanelSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnAdminSpAgent, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnMdSp, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(button27, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnXml, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnRedraw, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(16, 16, 16))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -1302,12 +1325,12 @@ public class DrawScreen extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 361, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 361, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, 327, Short.MAX_VALUE)
-                .addGap(18, 18, 18))
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(30, Short.MAX_VALUE))
         );
 
         pack();
@@ -2928,6 +2951,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 String fnSc = "DLB_" + ticket_code + "_SPECIAL_DRAW_" + outDrawDate.replace("/", "-") + "_" + draw + ".png";
                 String fnDrawSummary = ticket_code + "_" + draw + "_DRAW_SUMMARY_";
                 String fnEmain = ticket_code + "_" + draw + "_E_MAIN_";
+                String fnPmain = ticket_code + "_" + draw + "_PRINT_MAIN_";
                 String fnMain = ticket_code + "_" + draw + "_MAIN_DRAW_";
                 String fnWinner = ticket_code + "_" + draw + "_SINHALA_";
                 String fnSpcDraw = ticket_code + "_" + draw + "_SPECIAL_SUMMARY_";
@@ -2940,12 +2964,14 @@ public class DrawScreen extends javax.swing.JFrame {
 
                 ResultSet rsMainDraw1 = rptUtils.getMainDrawDetails(ticket_code, draw);
                 ResultSet rsEDraw1 = rptUtils.getElotSummary(ticket_code, draw);
+                ResultSet rsPDraw1 = rptUtils.getPlotSummary(ticket_code, draw);
                 ResultSet rsAllDraw1 = rptUtils.getAllLotSummary(ticket_code, draw);
                 ResultSet rsWinner1 = rptUtils.getWinners(ticket_code, draw);
                 ResultSet rsSpcDraw1 = rptUtils.getAllLotSummary(ticket_code, draw);
 
                 ResultSet rsMainDraw2 = rptUtils.getMainDrawDetails(ticket_code, draw);
                 ResultSet rsEDraw2 = rptUtils.getElotSummary(ticket_code, draw);
+                ResultSet rsPDraw2 = rptUtils.getPlotSummary(ticket_code, draw);
                 ResultSet rsAllDraw2 = rptUtils.getAllLotSummary(ticket_code, draw);
                 ResultSet rsWinner2 = rptUtils.getWinners(ticket_code, draw);
                 ResultSet rsSpcDraw2 = rptUtils.getAllLotSummary(ticket_code, draw);
@@ -3001,30 +3027,35 @@ public class DrawScreen extends javax.swing.JFrame {
                     String nDrawSum = "";
                     String nAll = "";
                     String nE = "";
+                    String nP = "";
                     String nWin = "";
                     String nSpc = "";
 
                     if (i == 0) {
                         nDrawSum = fnDrawSummary + "ADMIN.PDF";
                         nE = fnEmain + "ADMIN.PDF";
+                        nP = fnPmain + "ADMIN.PDF";
                         nAll = fnMain + "ADMIN.PDF";
                         nWin = fnWinner + "ADMIN.PDF";
                         nSpc = fnSpcDraw + "ADMIN.PDF";
 
                         reports.compileReport(ticket_code + " Draw Summary", rptDir, nDrawSum, rsMainDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " E Draw", rptDir, nE, rsEDraw1, param, false, true, false);
+                        reports.compileReport(ticket_code + " P Draw", rptDir, nP, rsPDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner1, param, false, true, false);
                         reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw1, param, false, true, false);
                     } else if (i == 1) {
                         nDrawSum = fnDrawSummary + "PANEL.PDF";
                         nE = fnEmain + "PANEL.PDF";
+                        nP = fnPmain + "PANEL.PDF";
                         nAll = fnMain + "PANEL.PDF";
                         nWin = fnWinner + "PANEL.PDF";
                         nSpc = fnSpcDraw + "PANEL.PDF";
 
                         reports.compileReport(ticket_code + " Draw Summary", rptDir, nDrawSum, rsMainDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " E Draw", rptDir, nE, rsEDraw2, param, false, true, false);
+                        reports.compileReport(ticket_code + " P Draw", rptDir, nP, rsPDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner2, param, false, true, false);
                         reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw2, param, false, true, false);
@@ -4165,6 +4196,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 String fnPrize = ticket_code + "_PRIZE_" + outDrawDate.replace("/", "-") + "_" + draw + ".png";
                 String fnDrawSummary = ticket_code + "_" + draw + "_DRAW_SUMMARY_";
                 String fnEmain = ticket_code + "_" + draw + "_E_MAIN_";
+                String fnPmain = ticket_code + "_" + draw + "_PRINT_MAIN_";
                 String fnMain = ticket_code + "_" + draw + "_MAIN_DRAW_";
                 String fnWinner = ticket_code + "_" + draw + "_SINHALA_";
 
@@ -4175,11 +4207,13 @@ public class DrawScreen extends javax.swing.JFrame {
 
                 ResultSet rsMainDraw1 = rptUtils.getMainDrawDetails(ticket_code, draw);
                 ResultSet rsEDraw1 = rptUtils.getElotSummary(ticket_code, draw);
+                ResultSet rsPDraw1 = rptUtils.getPlotSummary(ticket_code, draw);
                 ResultSet rsAllDraw1 = rptUtils.getAllLotSummary(ticket_code, draw);
                 ResultSet rsWinner1 = rptUtils.getWinners(ticket_code, draw);
 
                 ResultSet rsMainDraw2 = rptUtils.getMainDrawDetails(ticket_code, draw);
                 ResultSet rsEDraw2 = rptUtils.getElotSummary(ticket_code, draw);
+                ResultSet rsPDraw2 = rptUtils.getPlotSummary(ticket_code, draw);
                 ResultSet rsAllDraw2 = rptUtils.getAllLotSummary(ticket_code, draw);
                 ResultSet rsWinner2 = rptUtils.getWinners(ticket_code, draw);
 
@@ -4230,26 +4264,31 @@ public class DrawScreen extends javax.swing.JFrame {
                     String nDrawSum = "";
                     String nAll = "";
                     String nE = "";
+                    String nP = "";
                     String nWin = "";
 
                     if (i == 0) {
                         nDrawSum = fnDrawSummary + "ADMIN.PDF";
                         nE = fnEmain + "ADMIN.PDF";
+                        nP = fnPmain + "ADMIN.PDF";
                         nAll = fnMain + "ADMIN.PDF";
                         nWin = fnWinner + "ADMIN.PDF";
 
                         reports.compileReport(ticket_code + " Draw Summary", rptDir, nDrawSum, rsMainDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " E Draw", rptDir, nE, rsEDraw1, param, false, true, false);
+                        reports.compileReport(ticket_code + " P Draw", rptDir, nP, rsPDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner1, param, false, true, false);
                     } else if (i == 1) {
                         nDrawSum = fnDrawSummary + "PANEL.PDF";
                         nE = fnEmain + "PANEL.PDF";
+                        nP = fnPmain + "PANEL.PDF";
                         nAll = fnMain + "PANEL.PDF";
                         nWin = fnWinner + "PANEL.PDF";
 
                         reports.compileReport(ticket_code + " Draw Summary", rptDir, nDrawSum, rsMainDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " E Draw", rptDir, nE, rsEDraw2, param, false, true, false);
+                        reports.compileReport(ticket_code + " P Draw", rptDir, nP, rsPDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner2, param, false, true, false);
                     }
@@ -5768,6 +5807,56 @@ public class DrawScreen extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtOperatorActionPerformed
 
+    private void btnPanelPResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelPResultActionPerformed
+        try {
+            if (isLive) {
+                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                String draw = "";
+                while (rsLast != null && rsLast.next()) {
+                    draw = rsLast.getString("draw_no");
+                }
+                Reports reports = new Reports();
+                ResultSet rsPDraw = rptUtils.getPlotSummary(ticketCode, draw);
+                HashMap<String, Object> param = new HashMap<>();
+                param.put("f_type", 1);
+                param.put("d_type", isLive ? "L" : "T");
+                param.put("ticket_code", ticketCode);
+                param.put("draw_no", draw);
+                reports.compileReport(ticketCode + " P Draw", "", "", rsPDraw, param, true, false, false);
+            } else {
+                viewTestReportsFromDir("PRINT_MAIN_PANEL");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnPanelPResultActionPerformed
+
+    private void btnAdminPResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminPResultActionPerformed
+        try {
+            if (isLive) {
+                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                String draw = "";
+                while (rsLast != null && rsLast.next()) {
+                    draw = rsLast.getString("draw_no");
+                }
+                Reports reports = new Reports();
+                ResultSet rsPDraw = rptUtils.getPlotSummary(ticketCode, draw);
+                HashMap<String, Object> param = new HashMap<>();
+                param.put("f_type", 0);
+                param.put("d_type", isLive ? "L" : "T");
+                reports.compileReport(ticketCode + " P Draw", "", "", rsPDraw, param, true, false, false);
+            } else {
+                viewTestReportsFromDir("PRINT_MAIN_ADMIN");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnAdminPResultActionPerformed
+
     private void loadPrizingTiersTable(String lotCode) {
         try {
             DefaultTableModel model = (DefaultTableModel) tblWinners.getModel();
@@ -6346,6 +6435,7 @@ public class DrawScreen extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private button.Button btnAdminEResult;
+    private button.Button btnAdminPResult;
     private button.Button btnAdminPrintResult;
     private button.Button btnAdminSpAgent;
     private button.Button btnAdminSpecial;
@@ -6357,6 +6447,7 @@ public class DrawScreen extends javax.swing.JFrame {
     private button.Button btnMdSp;
     private button.Button btnMediaReport;
     private button.Button btnPanelEResult;
+    private button.Button btnPanelPResult;
     private button.Button btnPanelPrintResult;
     private button.Button btnPanelSpAgent;
     private button.Button btnPanelSpecial;

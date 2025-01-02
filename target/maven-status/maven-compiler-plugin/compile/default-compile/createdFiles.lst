@@ -42,6 +42,7 @@ lk\tfc\dlblotterydraw\DrawScreen$48.class
 customePane\ShadowRenderer.class
 lk\tfc\dlblotterydraw\SecondChance$2.class
 lk\tfc\dlblotterydraw\DrawScreen$25.class
+lk\tfc\dlblotterydraw\DrawScreen$65.class
 lk\tfc\dlblotterydraw\classes\DbConfig.class
 lk\tfc\dlblotterydraw\DrawScreen$10.class
 lk\tfc\dlblotterydraw\DrawScreen$20.class
@@ -63,6 +64,7 @@ swing\shadow\util\RippleEffect.class
 lk\tfc\dlblotterydraw\DrawScreen$3.class
 lk\tfc\dlblotterydraw\DrawScreen$46.class
 lk\tfc\dlblotterydraw\DrawScreen$56.class
+lk\tfc\dlblotterydraw\DrawScreen$66.class
 lk\tfc\dlblotterydraw\classes\CreateXml_LW_Second_Chance.class
 jnafilechooser\api\WindowsFolderBrowser.class
 lk\tfc\dlblotterydraw\classes\FolderToZip.class
