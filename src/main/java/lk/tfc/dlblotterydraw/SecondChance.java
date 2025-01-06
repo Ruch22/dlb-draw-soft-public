@@ -5,6 +5,9 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Random;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
 public class SecondChance extends javax.swing.JPanel {
@@ -12,20 +15,30 @@ public class SecondChance extends javax.swing.JPanel {
     private Timer timer;
     private Random random;
     private int currentStep;
+    private int currentStep2;
+    private boolean isSec2;
+    private boolean isSec2Wait;
+    private boolean isComplete;
     private int totalSteps;
     private DrawScreen parentFrame;
     private String lotName; 
     private int scRangeStart;
     private int scRangeEnd;
+    private int sc2RangeStart;
+    private int sc2RangeEnd;
     private boolean isAnimating = false;
+    private String ScNo1 = "";
+    private String ScNo2 = "";
 
-    public SecondChance(DrawScreen parentFrame, String drawNo, String lotName, int scStart, int scEnd) {
+    public SecondChance(DrawScreen parentFrame, String drawNo, String lotName, int scStart, int scEnd, int scStart2, int scEnd2) {
         initComponents();
         setTodayDate();
         this.parentFrame = parentFrame;
         this.lotName = lotName;
         this.scRangeStart = scStart;
         this.scRangeEnd = scEnd;
+        this.sc2RangeStart = scStart2;
+        this.sc2RangeEnd = scEnd2;
         random = new Random();
         txtDraw.setText(drawNo);        
     }
@@ -40,6 +53,7 @@ public class SecondChance extends javax.swing.JPanel {
     private void initComponents() {
 
         jTextField5 = new javax.swing.JTextField();
+        button1 = new button.Button();
         txtWno2 = new javax.swing.JTextField();
         txtWno1 = new javax.swing.JTextField();
         txtDate = new javax.swing.JTextField();
@@ -48,7 +62,9 @@ public class SecondChance extends javax.swing.JPanel {
         txtWno4 = new javax.swing.JTextField();
         txtWno5 = new javax.swing.JTextField();
         txtWno6 = new javax.swing.JTextField();
-        button1 = new button.Button();
+        txtWno21 = new javax.swing.JTextField();
+        txtWno22 = new javax.swing.JTextField();
+        txtWno23 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
 
         jTextField5.setText("jTextField5");
@@ -58,6 +74,19 @@ public class SecondChance extends javax.swing.JPanel {
         setPreferredSize(new java.awt.Dimension(839, 554));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        button1.setBackground(new java.awt.Color(153, 0, 0));
+        button1.setForeground(new java.awt.Color(255, 255, 51));
+        button1.setText("START");
+        button1.setFont(button1.getFont().deriveFont(button1.getFont().getStyle() | java.awt.Font.BOLD, button1.getFont().getSize()+16));
+        button1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                button1ActionPerformed(evt);
+            }
+        });
+        add(button1, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 455, 190, 70));
+
+        txtWno2.setEditable(false);
+        txtWno2.setBackground(new java.awt.Color(255, 255, 255));
         txtWno2.setFont(txtWno2.getFont().deriveFont(txtWno2.getFont().getStyle() | java.awt.Font.BOLD, txtWno2.getFont().getSize()+44));
         txtWno2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtWno2.setBorder(null);
@@ -71,8 +100,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtWno2PropertyChange(evt);
             }
         });
-        add(txtWno2, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 345, 50, 60));
+        add(txtWno2, new org.netbeans.lib.awtextra.AbsoluteConstraints(175, 380, 50, 50));
 
+        txtWno1.setEditable(false);
+        txtWno1.setBackground(new java.awt.Color(255, 255, 255));
         txtWno1.setFont(txtWno1.getFont().deriveFont(txtWno1.getFont().getStyle() | java.awt.Font.BOLD, txtWno1.getFont().getSize()+44));
         txtWno1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtWno1.setBorder(null);
@@ -81,8 +112,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtWno1PropertyChange(evt);
             }
         });
-        add(txtWno1, new org.netbeans.lib.awtextra.AbsoluteConstraints(204, 345, 50, 60));
+        add(txtWno1, new org.netbeans.lib.awtextra.AbsoluteConstraints(117, 380, 50, 50));
 
+        txtDate.setEditable(false);
+        txtDate.setBackground(new java.awt.Color(255, 255, 255));
         txtDate.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         txtDate.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDate.setBorder(null);
@@ -91,8 +124,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtDatePropertyChange(evt);
             }
         });
-        add(txtDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 118, 130, -1));
+        add(txtDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 140, 120, 30));
 
+        txtDraw.setEditable(false);
+        txtDraw.setBackground(new java.awt.Color(255, 255, 255));
         txtDraw.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         txtDraw.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtDraw.setBorder(null);
@@ -101,8 +136,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtDrawPropertyChange(evt);
             }
         });
-        add(txtDraw, new org.netbeans.lib.awtextra.AbsoluteConstraints(615, 208, 120, 28));
+        add(txtDraw, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 230, 100, 30));
 
+        txtWno3.setEditable(false);
+        txtWno3.setBackground(new java.awt.Color(255, 255, 255));
         txtWno3.setFont(txtWno3.getFont().deriveFont(txtWno3.getFont().getStyle() | java.awt.Font.BOLD, txtWno3.getFont().getSize()+44));
         txtWno3.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtWno3.setBorder(null);
@@ -111,8 +148,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtWno3PropertyChange(evt);
             }
         });
-        add(txtWno3, new org.netbeans.lib.awtextra.AbsoluteConstraints(358, 345, 50, 60));
+        add(txtWno3, new org.netbeans.lib.awtextra.AbsoluteConstraints(232, 380, 50, 50));
 
+        txtWno4.setEditable(false);
+        txtWno4.setBackground(new java.awt.Color(255, 255, 255));
         txtWno4.setFont(txtWno4.getFont().deriveFont(txtWno4.getFont().getStyle() | java.awt.Font.BOLD, txtWno4.getFont().getSize()+44));
         txtWno4.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtWno4.setBorder(null);
@@ -121,8 +160,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtWno4PropertyChange(evt);
             }
         });
-        add(txtWno4, new org.netbeans.lib.awtextra.AbsoluteConstraints(435, 345, 50, 60));
+        add(txtWno4, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 380, 50, 50));
 
+        txtWno5.setEditable(false);
+        txtWno5.setBackground(new java.awt.Color(255, 255, 255));
         txtWno5.setFont(txtWno5.getFont().deriveFont(txtWno5.getFont().getStyle() | java.awt.Font.BOLD, txtWno5.getFont().getSize()+44));
         txtWno5.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtWno5.setBorder(null);
@@ -131,8 +172,10 @@ public class SecondChance extends javax.swing.JPanel {
                 txtWno5PropertyChange(evt);
             }
         });
-        add(txtWno5, new org.netbeans.lib.awtextra.AbsoluteConstraints(512, 345, 50, 60));
+        add(txtWno5, new org.netbeans.lib.awtextra.AbsoluteConstraints(347, 380, 50, 50));
 
+        txtWno6.setEditable(false);
+        txtWno6.setBackground(new java.awt.Color(255, 255, 255));
         txtWno6.setFont(txtWno6.getFont().deriveFont(txtWno6.getFont().getStyle() | java.awt.Font.BOLD, txtWno6.getFont().getSize()+44));
         txtWno6.setHorizontalAlignment(javax.swing.JTextField.CENTER);
         txtWno6.setBorder(null);
@@ -141,19 +184,50 @@ public class SecondChance extends javax.swing.JPanel {
                 txtWno6PropertyChange(evt);
             }
         });
-        add(txtWno6, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 345, 50, 60));
+        add(txtWno6, new org.netbeans.lib.awtextra.AbsoluteConstraints(404, 380, 50, 50));
 
-        button1.setBackground(new java.awt.Color(153, 0, 0));
-        button1.setForeground(new java.awt.Color(255, 255, 51));
-        button1.setText("START");
-        button1.setFont(button1.getFont().deriveFont(button1.getFont().getStyle() | java.awt.Font.BOLD, button1.getFont().getSize()+16));
-        button1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                button1ActionPerformed(evt);
+        txtWno21.setEditable(false);
+        txtWno21.setBackground(new java.awt.Color(255, 255, 255));
+        txtWno21.setFont(txtWno21.getFont().deriveFont(txtWno21.getFont().getStyle() | java.awt.Font.BOLD, txtWno21.getFont().getSize()+44));
+        txtWno21.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtWno21.setBorder(null);
+        txtWno21.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                txtWno21PropertyChange(evt);
             }
         });
-        add(button1, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 430, 190, 70));
+        add(txtWno21, new org.netbeans.lib.awtextra.AbsoluteConstraints(545, 380, 50, 50));
 
+        txtWno22.setEditable(false);
+        txtWno22.setBackground(new java.awt.Color(255, 255, 255));
+        txtWno22.setFont(txtWno22.getFont().deriveFont(txtWno22.getFont().getStyle() | java.awt.Font.BOLD, txtWno22.getFont().getSize()+44));
+        txtWno22.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtWno22.setBorder(null);
+        txtWno22.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtWno22ActionPerformed(evt);
+            }
+        });
+        txtWno22.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                txtWno22PropertyChange(evt);
+            }
+        });
+        add(txtWno22, new org.netbeans.lib.awtextra.AbsoluteConstraints(602, 380, 50, 50));
+
+        txtWno23.setEditable(false);
+        txtWno23.setBackground(new java.awt.Color(255, 255, 255));
+        txtWno23.setFont(txtWno23.getFont().deriveFont(txtWno23.getFont().getStyle() | java.awt.Font.BOLD, txtWno23.getFont().getSize()+44));
+        txtWno23.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtWno23.setBorder(null);
+        txtWno23.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                txtWno23PropertyChange(evt);
+            }
+        });
+        add(txtWno23, new org.netbeans.lib.awtextra.AbsoluteConstraints(658, 380, 50, 50));
+
+        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
         jLabel2.setIcon(new javax.swing.ImageIcon("C:\\DLB\\images\\LW Second Chance UI.jpg")); // NOI18N
         jLabel2.setText("jLabel2");
         add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 840, 550));
@@ -197,6 +271,22 @@ public class SecondChance extends javax.swing.JPanel {
          txtWno6.setEditable(false);
     }//GEN-LAST:event_txtWno6PropertyChange
 
+    private void txtWno21PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtWno21PropertyChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWno21PropertyChange
+
+    private void txtWno22ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtWno22ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWno22ActionPerformed
+
+    private void txtWno22PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtWno22PropertyChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWno22PropertyChange
+
+    private void txtWno23PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtWno23PropertyChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtWno23PropertyChange
+
     private void button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button1ActionPerformed
         startScrollingAnimation();
     }//GEN-LAST:event_button1ActionPerformed
@@ -215,7 +305,8 @@ public class SecondChance extends javax.swing.JPanel {
  
  
  private void startScrollingAnimation() {
-     button1.setEnabled(false);
+    button1.setEnabled(false);
+    
     if (isAnimating) {
         return; 
     }
@@ -223,50 +314,108 @@ public class SecondChance extends javax.swing.JPanel {
 
     totalSteps = 50;
     currentStep = 0;
+    currentStep2 = 0;
+    isSec2 = false;
+    isSec2Wait = false;
+    isComplete = false;
     System.out.println("Scrolling animation started");
 
     timer = new Timer(100, new ActionListener() {
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (currentStep < totalSteps) {
-                String generatedNumber = generate6DigitNumber();
-                txtWno1.setText(String.valueOf(generatedNumber.charAt(0)));
-                txtWno2.setText(String.valueOf(generatedNumber.charAt(1)));
-                txtWno3.setText(String.valueOf(generatedNumber.charAt(2)));
-                txtWno4.setText(String.valueOf(generatedNumber.charAt(3)));
-                txtWno5.setText(String.valueOf(generatedNumber.charAt(4)));
-                txtWno6.setText(String.valueOf(generatedNumber.charAt(5)));
-                currentStep++;
-            } else {
-                timer.stop();
-                selectRandomNumber();
-                isAnimating = false; // Reset 
+            try {      
+                if (!isComplete){
+                    if (!isSec2 && currentStep < totalSteps) {
+                        String genNo1 = generate6DigitNumber(scRangeStart, scRangeEnd);
+                        ScNo1 = genNo1;
+                        txtWno1.setText(String.valueOf(genNo1.charAt(0)));
+                        txtWno2.setText(String.valueOf(genNo1.charAt(1)));
+                        txtWno3.setText(String.valueOf(genNo1.charAt(2)));
+                        txtWno4.setText(String.valueOf(genNo1.charAt(3)));
+                        txtWno5.setText(String.valueOf(genNo1.charAt(4)));
+                        txtWno6.setText(String.valueOf(genNo1.charAt(5)));
+
+                        currentStep++;
+
+                        if (currentStep == totalSteps) {
+                            isSec2 = true;
+                        }
+                    }
+                    else if (isSec2 && currentStep2 < totalSteps) {
+                        if(!isSec2Wait){
+                            System.out.println("2nd No");
+                            //Thread.sleep(1000);
+                            isSec2Wait = true;
+                        }
+                        else {
+                            String genNo2 = generate3DigitNumber(sc2RangeStart, sc2RangeEnd);
+                            ScNo2 = genNo2;
+                            txtWno21.setText(String.valueOf(genNo2.charAt(0)));
+                            txtWno22.setText(String.valueOf(genNo2.charAt(1)));
+                            txtWno23.setText(String.valueOf(genNo2.charAt(2)));
+
+                            currentStep2++;
+
+                            if (currentStep2 == totalSteps) {
+                                isComplete = true;
+                            }
+                        }
+                    }
+                } 
+                else {
+                    timer.stop();
+                    //selectRandomNumber();
+                    //selectRandomNumber2();
+                    isAnimating = false; // Reset
+                    parentFrame.setTxtSChance(ScNo1, ScNo2);
+                }
+                
+            } catch (Exception ex) {
+                Logger.getLogger(SecondChance.class.getName()).log(Level.SEVERE, null, ex);
+                JOptionPane.showMessageDialog(null, "Could not get the winning numbers for Second Chance.\n\n" + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
     });
     timer.start();
 }
-
-
+ 
+ 
   private void selectRandomNumber() {
     System.out.println("Random number selected");
-    String generatedNumber = generate6DigitNumber();
-    txtWno1.setText(String.valueOf(generatedNumber.charAt(0)));
-    txtWno2.setText(String.valueOf(generatedNumber.charAt(1)));
-    txtWno3.setText(String.valueOf(generatedNumber.charAt(2)));
-    txtWno4.setText(String.valueOf(generatedNumber.charAt(3)));
-    txtWno5.setText(String.valueOf(generatedNumber.charAt(4)));
-    txtWno6.setText(String.valueOf(generatedNumber.charAt(5)));
-    parentFrame.setTxtSChance(generatedNumber); // Set the generated number 
+    ScNo1 = generate6DigitNumber(scRangeStart, scRangeEnd);
+    txtWno1.setText(String.valueOf(ScNo1.charAt(0)));
+    txtWno2.setText(String.valueOf(ScNo1.charAt(1)));
+    txtWno3.setText(String.valueOf(ScNo1.charAt(2)));
+    txtWno4.setText(String.valueOf(ScNo1.charAt(3)));
+    txtWno5.setText(String.valueOf(ScNo1.charAt(4)));
+    txtWno6.setText(String.valueOf(ScNo1.charAt(5)));
+    
     isAnimating = false; // Reset 
+    
+    parentFrame.setTxtSChance(ScNo1, ScNo2);
+}
+  
+  private void selectRandomNumber2() {
+    System.out.println("Random number selected");
+    ScNo2 = generate3DigitNumber(sc2RangeStart, sc2RangeEnd);
+    txtWno21.setText(String.valueOf(ScNo2.charAt(0)));
+    txtWno22.setText(String.valueOf(ScNo2.charAt(1)));
+    txtWno23.setText(String.valueOf(ScNo2.charAt(2)));
+    
+    isAnimating = false; // Reset 
+    
+    parentFrame.setTxtSChance(ScNo1, ScNo2);
 }
 
-
-
-    private String generate6DigitNumber() {
-    int number = scRangeStart + random.nextInt(scRangeEnd - scRangeStart + 1);
-    return String.format("%06d", number); // Ensure it's 6 digits
-}
+    private String generate6DigitNumber(int start, int end) {
+        int number = start + random.nextInt(end - start + 1);
+        return String.format("%06d", number); // Ensure it's 6 digits
+    }
+        
+    private String generate3DigitNumber(int start, int end) {
+        int number = start + random.nextInt(end - start + 1);
+        return String.format("%03d", number); // Ensure it's 3 digits
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private button.Button button1;
@@ -276,6 +425,9 @@ public class SecondChance extends javax.swing.JPanel {
     private javax.swing.JTextField txtDraw;
     private javax.swing.JTextField txtWno1;
     private javax.swing.JTextField txtWno2;
+    private javax.swing.JTextField txtWno21;
+    private javax.swing.JTextField txtWno22;
+    private javax.swing.JTextField txtWno23;
     private javax.swing.JTextField txtWno3;
     private javax.swing.JTextField txtWno4;
     private javax.swing.JTextField txtWno5;

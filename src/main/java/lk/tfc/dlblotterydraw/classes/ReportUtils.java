@@ -12,7 +12,15 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_main_draw_summary_by_ticket_draw(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_main_draw_summary_by_ticket_draw(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_main_draw_summary_by_ticket_draw(?,?)}");
+            }
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -33,7 +41,15 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_slbc_report(?,?)}");
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_slbc_report(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_slbc_report(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -54,7 +70,15 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_result_sheet_summary(?,?)}");
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_result_sheet_summary(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_result_sheet_summary(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -96,7 +120,16 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_main_draw_summary_by_ticket_draw(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_main_draw_summary_by_ticket_draw(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_main_draw_summary_by_ticket_draw(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -117,7 +150,16 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_e_lot_summary(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_e_lot_summary(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_e_lot_summary(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -138,7 +180,16 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_p_lot_summary(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_p_lot_summary(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_p_lot_summary(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -185,7 +236,7 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_winners_temp(?,?,?,?)}");
+            CallableStatement cs = con.prepareCall("{CALL special_rpt_get_winners_temp(?,?,?,?)}");
             cs.setString(1, ticketCode);
             cs.setString(2, drawDate);
             cs.setString(3, drawNo);
@@ -208,7 +259,16 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_all_lot_summary(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_all_lot_summary(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_all_lot_summary(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -234,6 +294,60 @@ public class ReportUtils {
             cs.setString(2, drawNo);
 
             result = cs.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
+    public ResultSet getTempWinnersOnlySpecial1(String lotCode, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            String query = "SELECT * FROM winners_temp w " +
+                            "left outer join games g on w.prize_value = g.special_prize " +
+                            "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
+                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 11 " + 
+                            "and prize_tier not in ('13', '14', '15', '16', '17', '18', '19', '20', '21') " + 
+                            "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, lotCode);
+            ps.setString(2, drawNo);
+
+            result = ps.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
+    public ResultSet getTempWinnersOnlySpecial2(String lotCode, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            String query = "SELECT * FROM winners_temp w " +
+                            "left outer join games g on w.prize_value = g.special_prize " +
+                            "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
+                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 10 " + 
+                            "and prize_tier not in ('11', '22', '23', '24', '25', '26', '27', '28', '29', '30') " + 
+                            "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, lotCode);
+            ps.setString(2, drawNo);
+
+            result = ps.executeQuery();
 
         } catch (SQLException e) {
             System.out.println(e);

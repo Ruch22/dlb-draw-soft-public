@@ -241,7 +241,7 @@ public class DbUtils {
     
     public int insertTempSpecialPrizeWinners(String ticketCode, String drawNo, String drawDate, String bookNo, String ticketNo, String prizeTier, String prizeValue, 
                                         String agentCode, String nameEn, String adrsEn, String nameSin, String adrsSin, String nameTam, String adrsTam, 
-                                        String ticketType, String nameSinTtf, String adrsSinTtf, int rcCnt, String scNo, String drawTime, String operator){
+                                        String ticketType, String nameSinTtf, String adrsSinTtf, int rcCnt, String scNo, String scNo2, String drawTime, String operator){
         int result = 0;
         Connection con = null;
         try {
@@ -258,8 +258,8 @@ public class DbUtils {
 
             String inQuery = "INSERT INTO winners_temp (int_game_code, draw_no, book_no, ticket_no, prize_tier, prize_value, agent_code, "
                     + " agent_name_en, agent_adrs_en, agent_name_sin, agent_adrs_sin, agent_name_tm, agent_adrs_tm, draw_date, "
-                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf, special_no, draw_time, operator) VALUES "
-                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf, special_no, draw_time, operator, special_no_2) VALUES "
+                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement inStmt = con.prepareStatement(inQuery);
             inStmt.setString(1, ticketCode);
             inStmt.setString(2, drawNo);
@@ -281,6 +281,7 @@ public class DbUtils {
             inStmt.setString(18, scNo);
             inStmt.setString(19, drawTime);
             inStmt.setString(20, operator);
+            inStmt.setString(21, scNo2);
 
 
             result = inStmt.executeUpdate();
@@ -366,7 +367,16 @@ public class DbUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL json_get_winning_nos(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_json_get_winning_nos(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL json_get_winning_nos(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -469,9 +479,9 @@ public class DbUtils {
     }
     
     public int insertDrawDetails(String ticketCode, String drawNo, String drawDate, String drawDay, String drawType, String no1, String no2, String no3,
-                                String no4, String no5, String no6, String superNo, String scNo, String todaySuper, String nextSuper,
+                                String no4, String no5, String no6, String superNo, String scNo, String scNo2, String todaySuper, String nextSuper,
                                 String soldBookRange, int soldBookCount, int soldEticketCount, int ticketsPerBook, double soldPrice, int totWinners,
-                                double totPrize, double totPrice, double mainPayout, double specialPayout, int spcWinCount, 
+                                double totPrize, double totPrice, double mainPayout, double specialPayout, int spcWinCount, int spcWinCount2, 
                                 String dbNum1, String dbNum2, String dbNum3, String dbNum4, String drawTime, String operator){
         int result = 0;
         Connection con = null;
@@ -490,8 +500,8 @@ public class DbUtils {
                 String inQuery = "INSERT INTO draws (int_game_code, draw_no, draw_date, draw_day, draw_type, no1, no2, no3, no4, no5, no6, super_no, "
                                     + " today_super, next_super, sold_book_range, sold_books, sold_e_tickets, total_sold_tickets, status, special_no,"
                                     + " sold_price, total_winners, total_prize, total_price, main_payout, special_payout, special_winner_count, "
-                                    + " act_no1, act_no2, act_no3, act_no4, draw_time, operator) VALUES "
-                                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                                    + " act_no1, act_no2, act_no3, act_no4, draw_time, operator, special_no_2, special_winner_count_2) VALUES "
+                                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
                 PreparedStatement inStmt = con.prepareStatement(inQuery);
                 inStmt.setString(1, ticketCode);
                 inStmt.setString(2, drawNo);
@@ -526,6 +536,8 @@ public class DbUtils {
                 inStmt.setString(31, no4);
                 inStmt.setString(32, drawTime);
                 inStmt.setString(33, operator);
+                inStmt.setString(34, scNo2);
+                inStmt.setInt(35, spcWinCount2);
                 
                 result = inStmt.executeUpdate();
             } 
@@ -539,7 +551,81 @@ public class DbUtils {
         
         return result;
     }
+    
+    public ResultSet getLWXmlWinnersOnlySpecial1(String lotCode, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            String query = "SELECT * FROM winners w " +
+                            "left outer join games g on w.prize_value = g.special_prize " +
+                            "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
+                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 11 " + 
+                            "and prize_tier not in ('13', '14', '15', '16', '17', '18', '19', '20', '21') " + 
+                            "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, lotCode);
+            ps.setString(2, drawNo);
+
+            result = ps.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
+    
+    public ResultSet getLWXmlWinnersOnlySpecial2(String lotCode, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            String query = "SELECT * FROM winners w " +
+                            "left outer join games g on w.prize_value = g.special_prize " +
+                            "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
+                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 10 " + 
+                            "and prize_tier not in ('11', '22', '23', '24', '25', '26', '27', '28', '29', '30') " + 
+                            "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, lotCode);
+            ps.setString(2, drawNo);
+
+            result = ps.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
        
+    public ResultSet getWinnersForDistrictwiseSummary(String ticketCode, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            CallableStatement cs = con.prepareCall("{CALL special_rpt_get_winners_districtwise_log(?,?)}");
+            cs.setString(1, ticketCode);
+            cs.setString(2, drawNo);
+            
+            result = cs.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        } 
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
     
     public int insertDrawPrizes(String ticketCode, String drawNo, String drawDate, String prizeCode, double prizeValue, String prizeDescription, int winCount, int winPCount, int winECount, int mainCount){
         int result = 0;
@@ -644,32 +730,6 @@ public class DbUtils {
         try {
             con = DbConfig.getConnection();
             String query = "SELECT * FROM draw_prizes WHERE int_game_code = ? and draw_no = ?  and prize_code not in ('1', '2') ORDER BY prize_code DESC;";
-            PreparedStatement ps = con.prepareStatement(query);
-            ps.setString(1, lotCode);
-            ps.setString(2, drawNo);
-
-            result = ps.executeQuery();
-
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-        catch (Exception c) {
-            System.out.println(c);
-        } 
-        
-        return result;
-    }
-    
-    public ResultSet getLWXmlWinnersOnlySpecial(String lotCode, String drawNo){
-        ResultSet result = null;
-        Connection con = null;
-        try {
-            con = DbConfig.getConnection();
-            String query = "SELECT * FROM winners w " +
-                            "left outer join games g on w.prize_value = g.special_prize " +
-                            "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 10 " + 
-                            "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);

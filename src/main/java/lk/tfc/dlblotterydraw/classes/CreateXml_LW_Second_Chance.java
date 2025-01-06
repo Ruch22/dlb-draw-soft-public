@@ -14,7 +14,7 @@ public class CreateXml_LW_Second_Chance {
 
     DbUtils utils = new DbUtils();
     
-    public void createXml(String ticketCode, String ticketName, String drawNo, String drawDate, String outPath, ResultSet rsWinSpc, String spcNo, int prizeSpecial, int spcCnt) {
+    public void createXml(String ticketCode, String ticketName, String drawNo, String drawDate, String outPath, ResultSet rsWinSpc1, ResultSet rsWinSpc2, String spcNo1, String spcNo2, int prizeSpecial1, int prizeSpecial2, int spc1Cnt, int spc2Cnt) {
         try {        
             ResultSet rsTiers = utils.getPrizeTiersViewOnlyByLotteryCode(ticketCode);
             String prizeSuperJackpot = "0";
@@ -107,7 +107,7 @@ public class CreateXml_LW_Second_Chance {
             results.appendChild(document.adoptNode(prize1));
             
             
-            //second chance winners only for lagna wasana
+            //second chance 1 winners only for lagna wasana
             //win prize 2 - second chance 
             Element prize2 = document.createElement("prize");
             //code
@@ -118,10 +118,10 @@ public class CreateXml_LW_Second_Chance {
             pIndex2.appendChild(document.createTextNode("2"));     //HC           
             //value
             Element pValue2 = document.createElement("value");
-            pValue2.appendChild(document.createTextNode(String.valueOf(prizeSpecial)));
+            pValue2.appendChild(document.createTextNode(String.valueOf(prizeSpecial1)));
             //count
             Element pCount2 = document.createElement("count");
-            pCount2.appendChild(document.createTextNode(String.valueOf(spcCnt)));
+            pCount2.appendChild(document.createTextNode(String.valueOf(spc1Cnt)));
             //game
             Element pGame2 = document.createElement("game");
             pGame2.appendChild(document.createTextNode("1"));   //HC
@@ -133,33 +133,33 @@ public class CreateXml_LW_Second_Chance {
             prize2.appendChild(document.adoptNode(pGame2));
 
             //agents            
-            if (spcCnt > 0) {
-                while (rsWinSpc != null && rsWinSpc.next()) {
+            if (spc1Cnt > 0) {
+                while (rsWinSpc1 != null && rsWinSpc1.next()) {
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinSpc.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(rsWinSpc1.getString("agent_code")));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinSpc.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(rsWinSpc1.getString("agent_name_en")));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinSpc.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(rsWinSpc1.getString("agent_name_sin_ttf")));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinSpc.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(rsWinSpc1.getString("agent_name_tm")));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinSpc.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(rsWinSpc1.getString("agent_adrs_en").replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinSpc.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(rsWinSpc1.getString("agent_adrs_sin_ttf").replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinSpc.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(rsWinSpc1.getString("agent_adrs_tm").replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinSpc.getString("district")));
+                    aDist.appendChild(document.createTextNode(rsWinSpc1.getString("district")));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -174,6 +174,75 @@ public class CreateXml_LW_Second_Chance {
                 }
             }
             results.appendChild(document.adoptNode(prize2));
+            
+            
+            //second chance 2 winners only for lagna wasana
+            //win prize 2 - second chance 
+            Element prize22 = document.createElement("prize");
+            //code
+            Element pCode22 = document.createElement("code");
+            pCode22.appendChild(document.createTextNode("2"));
+            //index
+            Element pIndex22 = document.createElement("index");
+            pIndex22.appendChild(document.createTextNode("2"));     //HC           
+            //value
+            Element pValue22 = document.createElement("value");
+            pValue22.appendChild(document.createTextNode(String.valueOf(prizeSpecial2)));
+            //count
+            Element pCount22 = document.createElement("count");
+            pCount22.appendChild(document.createTextNode(String.valueOf(spc2Cnt)));
+            //game
+            Element pGame22 = document.createElement("game");
+            pGame22.appendChild(document.createTextNode("1"));   //HC
+
+            prize22.appendChild(document.adoptNode(pCode22));
+            prize22.appendChild(document.adoptNode(pIndex22));
+            prize22.appendChild(document.adoptNode(pValue22));
+            prize22.appendChild(document.adoptNode(pCount22));
+            prize22.appendChild(document.adoptNode(pGame22));
+
+            //agents            
+            if (spc2Cnt > 0) {
+                while (rsWinSpc2 != null && rsWinSpc2.next()) {
+                    Element pAgent = document.createElement("agent");
+                    //code
+                    Element aCode = document.createElement("code");
+                    aCode.appendChild(document.createTextNode(rsWinSpc2.getString("agent_code")));
+                    //nameen
+                    Element aNameEn = document.createElement("nameen");
+                    aNameEn.appendChild(document.createTextNode(rsWinSpc2.getString("agent_name_en")));
+                    //namesi
+                    Element aNameSi = document.createElement("namesi");
+                    aNameSi.appendChild(document.createTextNode(rsWinSpc2.getString("agent_name_sin_ttf")));
+                    //nametm
+                    Element aNameTm = document.createElement("nametm");
+                    aNameTm.appendChild(document.createTextNode(rsWinSpc2.getString("agent_name_tm")));
+                    //locen
+                    Element aLocationEn = document.createElement("locationen");
+                    aLocationEn.appendChild(document.createTextNode(rsWinSpc2.getString("agent_adrs_en").replace("\n", " ")));
+                    //locsi
+                    Element aLocationSi = document.createElement("locationsi");
+                    aLocationSi.appendChild(document.createTextNode(rsWinSpc2.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    //loctm
+                    Element aLocationTm = document.createElement("locationtm");
+                    aLocationTm.appendChild(document.createTextNode(rsWinSpc2.getString("agent_adrs_tm").replace("\n", " ")));
+                    //dist
+                    Element aDist = document.createElement("district");
+                    aDist.appendChild(document.createTextNode(rsWinSpc2.getString("district")));
+
+                    pAgent.appendChild(document.adoptNode(aCode));
+                    pAgent.appendChild(document.adoptNode(aNameEn));
+                    pAgent.appendChild(document.adoptNode(aNameSi));
+                    pAgent.appendChild(document.adoptNode(aNameTm));
+                    pAgent.appendChild(document.adoptNode(aLocationEn));
+                    pAgent.appendChild(document.adoptNode(aLocationSi));
+                    pAgent.appendChild(document.adoptNode(aLocationTm));
+                    pAgent.appendChild(document.adoptNode(aDist));
+
+                    prize22.appendChild(document.adoptNode(pAgent));
+                }
+            }
+            results.appendChild(document.adoptNode(prize22));
             
             
             
@@ -305,6 +374,7 @@ public class CreateXml_LW_Second_Chance {
             
             //attributes
             Element attributes = document.createElement("attributes");
+            //special 1
             for(int i =0; i <2; i++){
                 //attribute
                 Element att = document.createElement("attribute");           
@@ -317,17 +387,17 @@ public class CreateXml_LW_Second_Chance {
                     
                     if (i == 0 && x == 0) {
                         nKey = "key";
-                        val1 = "SP_" +  String.format("%,d", prizeSpecial) + "_NO";
+                        val1 = "SP_" +  String.format("%,d", prizeSpecial1) + "_NO";
                     } else if (i == 1  && x == 0) {
                         nKey = "key";
-                        val1 = "SP_" + String.format("%,d", prizeSpecial) + "_COUNT";
+                        val1 = "SP_" + String.format("%,d", prizeSpecial1) + "_COUNT";
                     }
                     else{
                         if(i == 0){
-                           val1 = spcNo;
+                           val1 = spcNo1;
                         }
                         else if(i == 1){
-                           val1 = String.valueOf(spcCnt);
+                           val1 = String.valueOf(spc1Cnt);
                         }
                         
                         if(x==1){
@@ -350,6 +420,54 @@ public class CreateXml_LW_Second_Chance {
                                 
                 attributes.appendChild(document.adoptNode(att));
             }
+            
+            //special 2
+            for(int i =0; i <2; i++){
+                //attribute
+                Element att = document.createElement("attribute");           
+                for(int x = 0; x<4; x++){
+                    
+                    String nKey = "";
+
+                    String val1 = "";
+                    String val2 = "";
+                    
+                    if (i == 0 && x == 0) {
+                        nKey = "key";
+                        val1 = "SP_" +  String.format("%,d", prizeSpecial2) + "_NO";
+                    } else if (i == 1  && x == 0) {
+                        nKey = "key";
+                        val1 = "SP_" + String.format("%,d", prizeSpecial2) + "_COUNT";
+                    }
+                    else{
+                        if(i == 0){
+                           val1 = spcNo2;
+                        }
+                        else if(i == 1){
+                           val1 = String.valueOf(spc2Cnt);
+                        }
+                        
+                        if(x==1){
+                            nKey = "valueen";
+                        }
+                        else if(x==2){
+                            nKey = "valuesi";
+                        }
+                        else if(x==3){
+                            nKey = "valuetm";
+                        }
+                    }                       
+                    
+                    //keys
+                    Element xx = document.createElement(nKey);
+                    xx.appendChild(document.createTextNode(val1));
+                    
+                    att.appendChild(document.adoptNode(xx));
+                }
+                                
+                attributes.appendChild(document.adoptNode(att));
+            }
+            
             results.appendChild(document.adoptNode(attributes));
             
             

@@ -155,6 +155,7 @@ public class DrawScreen extends javax.swing.JFrame {
         pnlTestMode = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
+        lblSchance2 = new javax.swing.JLabel();
         txtSChance = new javax.swing.JTextField();
         cmbLotName = new javax.swing.JComboBox<>();
         cmbDrawDate = new javax.swing.JComboBox<>();
@@ -184,6 +185,7 @@ public class DrawScreen extends javax.swing.JFrame {
         txtlotNo4 = new javax.swing.JTextField();
         lblScWinners = new javax.swing.JLabel();
         btnCalSecChance = new javax.swing.JButton();
+        txtSChance2 = new javax.swing.JTextField();
         jPanel5 = new javax.swing.JPanel();
         btnPanelEResult = new button.Button();
         btnPanelPrintResult = new button.Button();
@@ -221,7 +223,7 @@ public class DrawScreen extends javax.swing.JFrame {
         button1.setText("button1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.3");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.4");
         setBackground(new java.awt.Color(255, 255, 255));
         setPreferredSize(new java.awt.Dimension(1300, 730));
         setResizable(false);
@@ -531,6 +533,9 @@ public class DrawScreen extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setPreferredSize(new java.awt.Dimension(565, 361));
 
+        lblSchance2.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
+        lblSchance2.setText("Second Chance 2");
+
         txtSChance.setEditable(false);
         txtSChance.setBackground(new java.awt.Color(255, 255, 0));
         txtSChance.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
@@ -572,7 +577,7 @@ public class DrawScreen extends javax.swing.JFrame {
         jLabel6.setText("Date");
 
         lblSchance.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
-        lblSchance.setText("Second Chance");
+        lblSchance.setText("Second Chance 1");
 
         jLabel1.setText("Lottery");
 
@@ -772,6 +777,19 @@ public class DrawScreen extends javax.swing.JFrame {
             }
         });
 
+        txtSChance2.setEditable(false);
+        txtSChance2.setBackground(new java.awt.Color(255, 255, 0));
+        txtSChance2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        txtSChance2.setForeground(new java.awt.Color(255, 0, 0));
+        txtSChance2.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtSChance2.setMaximumSize(new java.awt.Dimension(64, 47));
+        txtSChance2.setMinimumSize(new java.awt.Dimension(64, 47));
+        txtSChance2.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+            public void propertyChange(java.beans.PropertyChangeEvent evt) {
+                txtSChance2PropertyChange(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
@@ -807,37 +825,55 @@ public class DrawScreen extends javax.swing.JFrame {
                             .addComponent(cmbSign, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addGap(6, 6, 6)
-                                .addComponent(txtlotNo3, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtlotNo4, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
-                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(lblLet, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(cmbLetter, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGap(5, 5, 5)
                                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel4Layout.createSequentialGroup()
-                                        .addComponent(txtSuperNO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addGap(0, 1, Short.MAX_VALUE))
-                                    .addComponent(lblsuper, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(lblSchance, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(jPanel4Layout.createSequentialGroup()
-                                    .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(chkCustomSec, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(btnScClear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(lblScWinners, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtSChance, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(btnCalSecChance, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE))))))
+                                        .addComponent(chkCustomSec)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addGroup(jPanel4Layout.createSequentialGroup()
+                                        .addComponent(btnScClear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addGap(25, 25, 25)))
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(lblScWinners, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(btnCalSecChance, javax.swing.GroupLayout.DEFAULT_SIZE, 146, Short.MAX_VALUE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel4Layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtSChance, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtSChance2, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(jPanel4Layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addComponent(txtlotNo3, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(txtlotNo4, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(36, 36, 36))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(lblSchance, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(25, 25, 25)))
+                                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jPanel4Layout.createSequentialGroup()
+                                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(lblLet, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(cmbLetter, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(jPanel4Layout.createSequentialGroup()
+                                                .addComponent(txtSuperNO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addGap(0, 0, Short.MAX_VALUE))
+                                            .addComponent(lblsuper, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                    .addGroup(jPanel4Layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addComponent(lblSchance2, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE))))))
+                    .addComponent(spToday, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblSign, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(spToday, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
@@ -888,22 +924,29 @@ public class DrawScreen extends javax.swing.JFrame {
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblSign)
                             .addComponent(lblSchance)))
-                    .addComponent(cmbLetter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtSuperNO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbLetter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtSuperNO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(lblSchance2)))
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addComponent(chkCustomSec)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnScClear))
-                            .addComponent(txtSChance, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(55, 55, 55)
                         .addComponent(lblScWinners)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCalSecChance, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(cmbSign, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnCalSecChance, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnScClear, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(cmbSign, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtSChance, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtSChance2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(chkCustomSec)
+                        .addGap(35, 35, 35)))
                 .addGap(25, 25, 25))
         );
 
@@ -1354,7 +1397,7 @@ public class DrawScreen extends javax.swing.JFrame {
         if ((isLive && res == 1) || (!isLive)) {
             ValidateForm valForm = new ValidateForm(this);
             String ticCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-            valForm.setValues(ticCode, txtlotNo1.getText(), txtlotNo2.getText(), txtlotNo3.getText(), txtlotNo4.getText(), cmbSign.getSelectedItem().toString(), cmbLetter.getSelectedItem().toString(), txtSuperNO.getText(), txtSChance.getText().trim().replace(" ", ""));
+            valForm.setValues(ticCode, txtlotNo1.getText(), txtlotNo2.getText(), txtlotNo3.getText(), txtlotNo4.getText(), cmbSign.getSelectedItem().toString(), cmbLetter.getSelectedItem().toString(), txtSuperNO.getText(), txtSChance.getText().trim().replace(" ", ""), txtSChance2.getText().trim().replace(" ", ""));
             valForm.setLocationRelativeTo(null);
             valForm.setVisible(true);
         }
@@ -1372,6 +1415,7 @@ public class DrawScreen extends javax.swing.JFrame {
             String engLet = cmbLetter.getSelectedItem().toString();
             String ticketName = cmbLotName.getSelectedItem().toString().split("-")[1];
             String secondChance = txtSChance.getText().trim().replace(" ", "");
+            String secondChance2 = txtSChance2.getText().trim().replace(" ", "");
 
             ResultSet rsDraw = utils.getDrawDetailsByTicketAndDrawNo(ticketCode, drawNo);
             while (rsDraw != null && rsDraw.next()) {
@@ -1402,21 +1446,29 @@ public class DrawScreen extends javax.swing.JFrame {
 
             if (n1val == -1 || n2val == -1 || n3val == -1 || n4val == -1) {
                 JOptionPane.showMessageDialog(rootPane, "One or more numbers are higher than max balls.", "Over than max balls", JOptionPane.ERROR_MESSAGE);
-            } else if (n1val == 0 || n2val == 0 || n3val == 0 || n4val == 0) {
+            } 
+            else if (n1val == 0 || n2val == 0 || n3val == 0 || n4val == 0) {
                 JOptionPane.showMessageDialog(rootPane, "One or more numbers are not a number", "Invalid numeric value", JOptionPane.ERROR_MESSAGE);
-            } else if (n1val == 2 || n2val == 2 || n3val == 2 || n4val == 2) {
+            } 
+            else if (n1val == 2 || n2val == 2 || n3val == 2 || n4val == 2) {
                 JOptionPane.showMessageDialog(rootPane, "Cant get max balls.", "SQL Error", JOptionPane.ERROR_MESSAGE);
-            } else if (((ticketCode.equals("KP") && (n1val == 3 || n2val == 3 || n3val == 3 || n4val == 3 || nSval == 3))) || (n1val == 3 || n2val == 3 || n3val == 3 || n4val == 3)) {
+            } 
+            else if (((ticketCode.equals("KP") && (n1val == 3 || n2val == 3 || n3val == 3 || n4val == 3 || nSval == 3))) || (n1val == 3 || n2val == 3 || n3val == 3 || n4val == 3)) {
                 JOptionPane.showMessageDialog(rootPane, "One or more blank fields found", "Blank fields", JOptionPane.ERROR_MESSAGE);
-            } else if (ticketCode.equals("KP") && cmbLetter.getSelectedIndex() == 0) {
+            } 
+            else if (ticketCode.equals("KP") && cmbLetter.getSelectedIndex() == 0) {
                 JOptionPane.showMessageDialog(rootPane, "Please select an English Letter", "Empty Letter", JOptionPane.ERROR_MESSAGE);
-            } else if (ticketCode.equals("LW") && cmbSign.getSelectedIndex() == 0) {
+            } 
+            else if (ticketCode.equals("LW") && cmbSign.getSelectedIndex() == 0) {
                 JOptionPane.showMessageDialog(rootPane, "Please select a Zodiac Sign", "Empty Zodiac", JOptionPane.ERROR_MESSAGE);
-            } else if (ticketCode.equals("LW") && (secondChance.equals("") || secondChance.length() < 6 || secondChance.length() > 6)) {
-                JOptionPane.showMessageDialog(rootPane, "Please check the Second Chance no", "Empty Second Chance No", JOptionPane.ERROR_MESSAGE);
-            } else if (checkForDuplicates(Integer.valueOf(num1), Integer.valueOf(num2), Integer.valueOf(num3), Integer.valueOf(num4))) {
+            } 
+            else if (ticketCode.equals("LW") && (secondChance.equals("") || secondChance.length() < 6 || secondChance.length() > 6) && (secondChance2.equals("") || secondChance2.length() < 3 || secondChance2.length() > 3)){
+                JOptionPane.showMessageDialog(rootPane, "Please check the Second Chance nos", "Empty Second Chance No", JOptionPane.ERROR_MESSAGE);
+            }
+            else if (checkForDuplicates(Integer.valueOf(num1), Integer.valueOf(num2), Integer.valueOf(num3), Integer.valueOf(num4))) {
                 JOptionPane.showMessageDialog(rootPane, "Duplicate numbers found. Please check.", "Duplicates", JOptionPane.ERROR_MESSAGE);
-            } else if (n1val == 1 && n2val == 1 && n3val == 1 && n4val == 1) {
+            } 
+            else if (n1val == 1 && n2val == 1 && n3val == 1 && n4val == 1) {
                 String dbNum1 = num1;
                 String dbNum2 = num2;
                 String dbNum3 = num3;
@@ -1634,7 +1686,7 @@ public class DrawScreen extends javax.swing.JFrame {
     }
 
     //lagna special
-    private String processLWSpecial(String ticket_code, String draw, String drawDate, String fPath, String flDtPath, String flSlPath, String flAgPath) {
+    private String processLWSpecial(String ticket_code, String draw, String drawDate, String fPath, String flDtPath, String flSlPath, String flAgPath){
         String output = "";
         try {
             System.out.println(LocalDateTime.now());
@@ -1642,29 +1694,32 @@ public class DrawScreen extends javax.swing.JFrame {
             String drawTime = LocalDateTime.now().toString();
             String printFileDate = drawDate;
             String outDrawDate = drawDate.split("_")[2] + "/" + drawDate.split("_")[1] + "/" + drawDate.split("_")[0];
-
+            
             String scNo = txtSChance.getText().trim().replace(" ", "");
+            String scNo2 = txtSChance2.getText().trim().replace(" ", "");
             String ticketName = cmbLotName.getSelectedItem().toString().split("-")[1];
+            
             String opName = txtOperator.getText();
-
+            
             int rdCnt = 0;
             int cntSales = 0;
             int cntSecondChance = 0;
-
+            int cntSecondChance2 = 0;
+            
             String soldBookRange = "";
             int soldBookCount = 0;
-            int soldEticketCount = 0;
-
+            int soldEticketCount = 0;     
+            
             String printBookRange = "";
-            String alloEtickRange = "";
+            String alloEtickRange = "";         
 
             LinkedHashMap<String, String> winLog = new LinkedHashMap<>();
             LinkedHashMap<String, String> prizeTiers = new LinkedHashMap<>();
             LinkedHashMap<String, Double> valueTiers = new LinkedHashMap<>();
             LinkedHashMap<String, String> tierCounts = new LinkedHashMap<>();
             ResultSet rs = utils.getAllPrizeTiersByLotteryCode(ticket_code);
-            while (rs != null && rs.next()) {
-                String key = rs.getString("num_count") + rs.getString("letter_count") + rs.getString("symbol_count") + rs.getString("special_count");
+            while(rs != null && rs.next()){
+                String key = rs.getString("num_count") + rs.getString("letter_count") + rs.getString("symbol_count") + rs.getString("special_count") + rs.getString("special2_count");
                 String val = rs.getString("org_prize_code") + "~" + rs.getDouble("prize_value");
 
                 prizeTiers.put(key, val);
@@ -1677,31 +1732,32 @@ public class DrawScreen extends javax.swing.JFrame {
 
             BufferedReader brPrint = new BufferedReader(new InputStreamReader(new FileInputStream(flDtPath), "UTF-8"));//print file  
             BufferedReader brSold = new BufferedReader(new InputStreamReader(new FileInputStream(flSlPath), "UTF-8"));//sold file 
-
+            
             String dirName = "DLB_Draw_Result_" + ticket_code + "_" + draw + "_" + drawDate.replace("_", "-");
             //String outDir = fPath + "\\" + ticket_code + "\\Output\\" + dirName;
             //String logDir = fPath + "\\" + ticket_code + "\\Output";
-
+            
             String outDir = "";
             String logDir = "";
-
-            if (isLive) {
+            
+            if(isLive){
                 outDir = fPath.replace("Data", "Live") + "\\" + ticket_code + "\\" + draw + "\\" + dirName;
                 logDir = fPath.replace("Data", "Live") + "\\" + ticket_code + "\\" + draw;
-            } else {
+            }
+            else{
                 String testTime = new SimpleDateFormat("yyyy-MM-dd HH-mm-ss").format(new Date());
                 outDir = fPath.replace("Data", "Testing") + "\\" + ticket_code + "\\" + draw + " " + testTime + "\\" + dirName;
                 logDir = fPath.replace("Data", "Testing") + "\\" + ticket_code + "\\" + draw + " " + testTime;
             }
-
+            
             File directory = new File(outDir);
-            if (!directory.exists()) {
+            if (! directory.exists()){
                 directory.mkdirs();
             }
 
             String outSalesFile = outDir + "\\" + dirName + "_SalesTickets.txt";
             PrintWriter wrSalesTickets = new PrintWriter(outSalesFile);
-
+            
             HashMap<String, String> soldPMap = new HashMap<>();
             //List<String> soldEMap = new ArrayList<>();
 
@@ -1722,7 +1778,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 String slTicketSeq = "";
                 String slTicketType = "";
 
-                if (rlSold.split(" ").length >= 2) {//except 1st 2 lines
+                if (rlSold.split(" ").length >= 2){//except 1st 2 lines
                     cntRlSales++;
                     if (rlSold.split(" ").length == 2) {//print
                         slBookNo = rlSold.split(" ")[0];
@@ -1733,12 +1789,13 @@ public class DrawScreen extends javax.swing.JFrame {
                         val = slBookNo + "~" + slAgentCode + "~" + slTicketSeq + "~" + slTicketType;
                         soldPMap.put(key, val);
 
-                        if (cntRlSales == 1) {
+                        if (cntRlSales == 1){
                             soldBookRange = slBookNo;
                         }
                         endBookNo = slBookNo;
-                        soldBookCount++;
-                    } else if (rlSold.split(" ").length > 2) {//e
+                        soldBookCount ++;
+                    } 
+                    else if (rlSold.split(" ").length > 2) {//e
                         cntRlESales++;
                         slBookNo = rlSold.split(" ")[0];
                         slTicketSeq = rlSold.split(" ")[1];
@@ -1750,8 +1807,8 @@ public class DrawScreen extends javax.swing.JFrame {
                         soldPMap.put(key, val);
 
                         soldEticketCount++;
-
-                        if (cntRlESales == 1) {
+                    
+                        if (cntRlESales == 1){
                             alloEtickRange = slBookNo;
                         }
                         endEBookNo = slBookNo;
@@ -1787,29 +1844,34 @@ public class DrawScreen extends javax.swing.JFrame {
                 String slNo4 = rlPrintP[5];
                 String rlLet = rlPrintP[6];
                 String rlSpecial = rlPrintP[7];
+                String rlSpecial2 = rlPrintP[8];
                 String rlTicket = slNo1 + "-" + slNo2 + "-" + slNo3 + "-" + slNo4 + "-" + rlLet;
                 String rlTicketType = "";
                 String rlSeqNo = "";
-
-                if (rdCnt <= 900000) {
+                
+                if (rdCnt <= 900000){
                     rlTicketType = "P";
                     rlSeqNo = "";
-
-                    if (rdCnt == 1) {
+                
+                    
+                    if (rdCnt == 1){
                         alloPrintRange = printBookNo;
-                    } else if (rdCnt == 900000) {
-                        alloPrintRange = alloPrintRange + " TO " + printBookNo;
                     }
-                } else {
+                    else if (rdCnt == 900000){
+                        alloPrintRange = alloPrintRange + " TO " + printBookNo;
+                    }    
+                }
+                else{
                     rlTicketType = "E";
                     rlSeqNo = printSeqNo;
-
+                    
+                    
                     if (rdCnt == 900001) {
                         alloERange = printBookNo;
                     }
                     alloERangeEn = printBookNo;
                 }
-
+                
                 //tickets adding
                 String val = soldPMap.get(printBookNo + "~" + rlTicketType + "~" + rlSeqNo);
                 if (val != null) {
@@ -1823,12 +1885,13 @@ public class DrawScreen extends javax.swing.JFrame {
 
                     if (selTicketType.equals("P")) {//print tickets
                         newTicketNo = draw + "-" + printBookNo + "-" + printCheckDigit + "-" + printSeqNo;
-                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + selAgentCode + "|" + selTicketType;
+                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
                         wrSalesTickets.println(sales);
                         saleTickets.add(rlPrint);
-                    } else if (selBookNo.equals(printBookNo) && selTicketType.equals("E") && printSeqNo.equals(selTicketSeq)) { //without considering check digit for e tickets      
+                    }
+                    else if (selBookNo.equals(printBookNo) && selTicketType.equals("E") && printSeqNo.equals(selTicketSeq)) { //without considering check digit for e tickets      
                         newTicketNo = draw + "-" + selBookNo + "-" + printCheckDigit + "-" + selTicketSeq;
-                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + selAgentCode + "|" + selTicketType;
+                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
                         wrSalesTickets.println(sales);
                         saleTickets.add(rlPrint);
                     }
@@ -1841,209 +1904,215 @@ public class DrawScreen extends javax.swing.JFrame {
             prgBar.setString("70%");
             txtSideNote.setText(txtSideNote.getText() + "\n" + "Print file reading ended...");
             System.out.println("Print file reading ended - " + LocalDateTime.now());
+
             
-            boolean printFileError = false;
-            if (rdCnt < 1000000){
-                JOptionPane.showMessageDialog(rootPane, "Print File Record count: " + rdCnt, "Print File Lines Missing", JOptionPane.ERROR_MESSAGE);
-                printFileError = true;
-                prgBar.setValue(0);
-                prgBar.setString("0%");
-            }
+            prgBar.setValue(80);
+            prgBar.setString("80%");
+            txtSideNote.setText(txtSideNote.getText() + "\n" + "Int Sales file reading started...");
+            //process
+            System.out.println("Int Sales file reading start - " + LocalDateTime.now());
+            BufferedReader brSales = new BufferedReader(new InputStreamReader(new FileInputStream(outSalesFile), "UTF-8"));//sales file 
+            String rlSales;
+            int scCnt = 0;
+            while ((rlSales = brSales.readLine()) != null) {
+                cntSales++;
+                String[] p = rlSales.split("\\|");
+                String slDrawNo = p[0];
+                String slTicketNo = p[2];
+                String slBookNo = slTicketNo.split("-")[1];
+                String slCheckDigit = slTicketNo.split("-")[2];
+                String slTicketSeq = slTicketNo.split("-")[3];
+                String slNo1 = p[3].split(" ")[0];
+                String slNo2 = p[3].split(" ")[1];
+                String slNo3 = p[3].split(" ")[2];
+                String slNo4 = p[3].split(" ")[3];
+                String slLet = p[3].split(" ")[4];
+                String slSpecial = p[4];
+                String slSpecial2 = p[5];
+                String slAgent = p[6];
+                String slTicketType = p[7];
+                int numCnt = 0;
+                int letCnt = 0;
+                int symCnt = 0;
+                int spCnt = 0;
+                int sp2Cnt = 0;
+                String tKey = "";
+                
+                boolean isScMatch = false;
+                boolean isSc2Match = false;
 
-            if (!printFileError){
-                prgBar.setValue(80);
-                prgBar.setString("80%");
-                txtSideNote.setText(txtSideNote.getText() + "\n" + "Int Sales file reading started...");
-                //process
-                System.out.println("Int Sales file reading start - " + LocalDateTime.now());
-                BufferedReader brSales = new BufferedReader(new InputStreamReader(new FileInputStream(outSalesFile), "UTF-8"));//sales file 
-                String rlSales;
-                while ((rlSales = brSales.readLine()) != null) {
-                    cntSales++;
-                    String[] p = rlSales.split("\\|");
-                    String slDrawNo = p[0];
-                    String slTicketNo = p[2];
-                    String slBookNo = slTicketNo.split("-")[1];
-                    String slCheckDigit = slTicketNo.split("-")[2];
-                    String slTicketSeq = slTicketNo.split("-")[3];
-                    String slNo1 = p[3].split(" ")[0];
-                    String slNo2 = p[3].split(" ")[1];
-                    String slNo3 = p[3].split(" ")[2];
-                    String slNo4 = p[3].split(" ")[3];
-                    String slLet = p[3].split(" ")[4];
-                    String slSpecial = p[4];
-                    String slAgent = p[5];
-                    String slTicketType = p[6];
-                    int numCnt = 0;
-                    int letCnt = 0;
-                    int symCnt = 0;
-                    int spCnt = 0;
-                    String tKey = "";
+                String[] rl1Nos = {slNo1, slNo2, slNo3, slNo4};
 
-                    boolean isScMatch = false;
+                String tierCode = "";
+                String tierValue = "";
+                String tVal = "";
 
-                    String[] rl1Nos = {slNo1, slNo2, slNo3, slNo4};
-
-                    String tierCode = "";
-                    String tierValue = "";
-                    String tVal = "";
-
-                    String agCode = "";
-                    String agNameEn = "";
-                    String agAdrsEn = "";
-                    String agNameSn = "";
-                    String agAdrsSn = "";
-                    String agNameSinTtf = "";
-                    String agAdrsSinTtf = "";
-                    String agNameTm = "";
-                    String agAdrsTm = "";
-
-                    if (slSpecial.equals(scNo)) {
+                String agCode = "";
+                String agNameEn = "";
+                String agAdrsEn = "";
+                String agNameSn = "";
+                String agAdrsSn = "";
+                String agNameSinTtf = "";
+                String agAdrsSinTtf = "";
+                String agNameTm = "";
+                String agAdrsTm = "";
+                
+                if (slSpecial.equals(scNo) || slSpecial2.equals(scNo2)){ 
+                    numCnt = 0;
+                    letCnt = 0;
+                    symCnt = 0;
+                    spCnt = 0;
+                    sp2Cnt = 0;
+                                            
+                    if (slSpecial.equals(scNo)){
                         cntSecondChance++;
-                        numCnt = 0;
-                        letCnt = 0;
-                        symCnt = 0;
+                        scCnt++;
                         spCnt = 1;
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-
-                        tVal = prizeTiers.get(tKey);
-                        if (tVal != null) {
-                            if (tVal.split("~").length >= 2) {
-                                tierCode = tVal.split("~")[0];
-                                tierValue = tVal.split("~")[1];
-                            }
+                    }
+                    if (slSpecial2.equals(scNo2)){
+                        cntSecondChance2++;
+                        scCnt++;
+                        sp2Cnt = 1;
+                    }
+                    
+                    tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    
+                    tVal = prizeTiers.get(tKey);
+                    if (tVal != null){
+                        if (tVal.split("~").length >= 2){
+                            tierCode = tVal.split("~")[0];
+                            tierValue = tVal.split("~")[1];
+                        }
+                    }
+                    
+                    BufferedReader brAgent = new BufferedReader(new InputStreamReader(new FileInputStream(flAgPath), "UTF-16"));//agent file  
+                    String rlAgent;
+                    while ((rlAgent = brAgent.readLine()) != null) {
+                        String[] r = (rlAgent + "|").split("	"); 
+                        if (r.length >= 12) {           
+                            agCode = r[0];               
+                            agNameEn = r[1];
+                            agAdrsEn = r[2] + "\n" + r[3] + "\n" + r[4];
+                            agNameSn = r[5];
+                            agAdrsSn = r[6] + "\n" + r[7];
+                            agNameSinTtf = r[8];
+                            agAdrsSinTtf = r[9];
+                            agNameTm = r[10];
+                            agAdrsTm = r[11].replace("|", "");
                         }
 
-                        BufferedReader brAgent = new BufferedReader(new InputStreamReader(new FileInputStream(flAgPath), "UTF-16"));//agent file  
-                        String rlAgent;
-                        while ((rlAgent = brAgent.readLine()) != null) {
-                            String[] r = (rlAgent + "|").split("	");
-                            if (r.length >= 12) {
-                                agCode = r[0];
-                                agNameEn = r[1];
-                                agAdrsEn = r[2] + "\n" + r[3] + "\n" + r[4];
-                                agNameSn = r[5];
-                                agAdrsSn = r[6] + "\n" + r[7];
-                                agNameSinTtf = r[8];
-                                agAdrsSinTtf = r[9];
-                                agNameTm = r[10];
-                                agAdrsTm = r[11].replace("|", "");
-                            }
-
-                            if (agCode.equals(slAgent.replace("/", ""))) {
-                                break;
-                            }
+                        if (agCode.equals(slAgent.replace("/", ""))) {
+                            break;
                         }
-                        brAgent.close();
-                        //System.out.println(r[0] + " ~ " + slAgent.replace("/", ""));
-                        utils.insertTempSpecialPrizeWinners(ticket_code, draw, outDrawDate, slBookNo, slTicketNo, tierCode, tierValue, slAgent.replace("/", ""), agNameEn, agAdrsEn, agNameSn, agAdrsSn, agNameTm, agAdrsTm, slTicketType, agNameSinTtf, agAdrsSinTtf, cntSecondChance, scNo, drawTime, opName);
-
                     }
+                    brAgent.close();
+                    //System.out.println(r[0] + " ~ " + slAgent.replace("/", ""));
+                    utils.insertTempSpecialPrizeWinners(ticket_code, draw, outDrawDate, slBookNo, slTicketNo, tierCode, tierValue, slAgent.replace("/", ""), agNameEn, agAdrsEn, agNameSn, agAdrsSn, agNameTm, agAdrsTm, slTicketType, agNameSinTtf, agAdrsSinTtf, scCnt, scNo, scNo2, drawTime, opName);
+
                 }
-                brSales.close();
-
-                prgBar.setValue(85);
-                prgBar.setString("85%");
-                txtSideNote.setText(txtSideNote.getText() + "\n" + "Int Sales file reading started...");
-                System.out.println("Int Sales file reading ended - " + LocalDateTime.now());
-
-                //**EMERGENCY**//
-                cntSales = soldBookCount * rsGame.getInt("tickets_per_book") + soldEticketCount;
-
-                output = "TOTAL PRINTED TICKETS : " + rdCnt + "\n"
-                        + "TOTAL SOLD TICKETS : " + cntSales + "\n"
-                        + "SECOND CHANCE WINNERS : " + cntSecondChance;
-
-                lblScWinners.setText("Winners : " + cntSecondChance);
-
-                prgBar.setValue(90);
-                prgBar.setString("90%");
-                txtSideNote.setText(txtSideNote.getText() + "\n" + "File generated started...");
-                System.out.println("File generation start - " + LocalDateTime.now());
-                //files generation
-                //String rptDir = fPath + "\\" + ticket_code + "\\Output\\" + ticket_code + "_" + draw + "_" + drawDate + "_BAK";
-                String rptDir = logDir + "\\" + ticket_code + "_" + draw + "_" + drawDate + "_BAK";
-                Reports reports = new Reports();
-                String fnSpcDraw = ticket_code + "_" + draw + "_SPECIAL_SUMMARY_";
-
-                ResultSet rsSpcDraw1 = rptUtils.getTempSpecialDrawWinners(ticket_code, outDrawDate, draw, cntSecondChance);
-                ResultSet rsSpcDraw2 = rptUtils.getTempSpecialDrawWinners(ticket_code, outDrawDate, draw, cntSecondChance);
-                ResultSet rsSpcDraw3 = rptUtils.getTempSpecialDrawWinners(ticket_code, outDrawDate, draw, cntSecondChance);
-
-                //xml
-                CreateXml_LW_Second_Chance xml = new CreateXml_LW_Second_Chance();
-                xml.createXml(ticket_code, ticketName, draw, outDrawDate, outDir, rsSpcDraw1, scNo, rsGame.getInt("special_prize"), cntSecondChance);
-                /////////////////////      
-
-                //main reports
-                File rptD = new File(rptDir);
-                if (!rptD.exists()) {
-                    rptD.mkdirs();
-                }
-
-                for (int i = 0; i < 2; i++) {
-                    int x = i + 1;
-                    HashMap<String, Object> param = new HashMap<>();
-                    param.put("f_type", i);
-                    param.put("d_type", isLive ? "L" : "T");
-
-                    String nDrawSum = "";
-                    String nAll = "";
-                    String nE = "";
-                    String nWin = "";
-                    String nSpc = "";
-
-                    if (i == 0) {
-                        nSpc = fnSpcDraw + "ADMIN.PDF";
-                        reports.compileReport(ticket_code + " Special Summary Temp", rptDir, nSpc, rsSpcDraw2, param, false, true, false);
-                    } else if (i == 1) {
-                        nSpc = fnSpcDraw + "PANEL.PDF";
-                        reports.compileReport(ticket_code + " Special Summary Temp", rptDir, nSpc, rsSpcDraw3, param, false, true, false);
-                    }
-
-                    /*
-                    //opening second chance report
-                    if (Desktop.isDesktopSupported()) {
-                        File file = new File(rptDir + "\\" + nSpc);
-                        Desktop.getDesktop().open(file);
-                    }
-                     */
-                }
-                prgBar.setValue(95);
-                prgBar.setString("95%");
-                txtSideNote.setText(txtSideNote.getText() + "\n" + "File generation ended...");
-                System.out.println("File generation end - " + LocalDateTime.now());
-
-                if (isLive) {
-                    String xmlName = ticket_code + "_XML_" + outDrawDate.replace("/", "-") + "_" + draw + ".xml";
-                    String xmlPath = outDir + "\\" + xmlName;
-                    ResultSet rsExtXml = utils.getExtFilePathsByType("XML");
-                    String extXmlDir = "";
-                    String username = "";
-                    String password = "";
-
-                    while (rsExtXml != null && rsExtXml.next()) {
-                        extXmlDir = rsExtXml.getString("path");
-                        username = rsExtXml.getString("username");
-                        password = rsExtXml.getString("password");
-                    }
-
-                    int rXml = transferFiles(ticket_code, xmlPath, extXmlDir, xmlName);
-
-                    if (rXml == 1) {
-                        txtSideNote.setText(txtSideNote.getText() + "\n" + "XML file transferred...");
-                    } else if (rXml == 0) {
-                        txtSideNote.setText(txtSideNote.getText() + "\n" + "Error when tranferring XML file...");
-                    }
-                }
-
-                prgBar.setValue(100);
-                prgBar.setString("100%");
-                //txtSideNote.setText("Success...");
             }
+            brSales.close();
+            
+            prgBar.setValue(85);
+            prgBar.setString("85%");
+            txtSideNote.setText(txtSideNote.getText() + "\n" + "Int Sales file reading started...");
+            System.out.println("Int Sales file reading ended - " + LocalDateTime.now());
+                                     
+            output = "TOTAL PRINTED TICKETS : " + rdCnt + "\n" +
+                    "TOTAL SOLD TICKETS : " + cntSales + "\n" +
+                    "SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize")) + " WINNERS : " + cntSecondChance + "\n" +
+                    "SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize_2")) +  " WINNERS : " + cntSecondChance2 + "\n" +
+                    "TOTAL SECOND CHANCE WINNERS : " + scCnt;
+            
+            lblScWinners.setText("Winners : " + scCnt);
+            
+            prgBar.setValue(90);
+            prgBar.setString("90%");
+            txtSideNote.setText(txtSideNote.getText() + "\n" + "File generated started...");
+            System.out.println("File generation start - " + LocalDateTime.now());
+            //files generation
+            //String rptDir = fPath + "\\" + ticket_code + "\\Output\\" + ticket_code + "_" + draw + "_" + drawDate + "_BAK";
+            String rptDir = logDir + "\\" + ticket_code + "_" + draw + "_" + drawDate + "_BAK";
+            Reports reports = new Reports();
+            String fnSpcDraw = ticket_code + "_" + draw + "_SPECIAL_SUMMARY_";
+            
+            ResultSet rsSpcDraw1 = rptUtils.getTempWinnersOnlySpecial1(ticket_code, draw);
+            ResultSet rsSpcDraw12 = rptUtils.getTempWinnersOnlySpecial2(ticket_code, draw);
+            ResultSet rsSpcDraw2 = rptUtils.getTempSpecialDrawWinners(ticket_code, outDrawDate, draw, cntSecondChance);
+            ResultSet rsSpcDraw3 = rptUtils.getTempSpecialDrawWinners(ticket_code, outDrawDate, draw, cntSecondChance);
+                                        
+            //xml
+            CreateXml_LW_Second_Chance xml = new CreateXml_LW_Second_Chance();
+            xml.createXml(ticket_code, ticketName, draw, outDrawDate, outDir, rsSpcDraw1, rsSpcDraw12, scNo, scNo2, rsGame.getInt("special_prize"), rsGame.getInt("special_prize_2"), cntSecondChance, cntSecondChance2);
+            /////////////////////      
+            
+            //main reports
+            File rptD = new File(rptDir);
+            if (! rptD.exists()){
+                rptD.mkdirs();
+            }
+            
+            for (int i = 0; i < 2; i++) {
+                int x = i + 1;
+                HashMap<String, Object> param = new HashMap<>();
+                param.put("f_type", i);
 
+                String nDrawSum = "";
+                String nAll = "";
+                String nE = "";
+                String nWin = "";
+                String nSpc = "";
+
+                if (i == 0) {
+                    nSpc = fnSpcDraw + "ADMIN.PDF";
+                    reports.compileReport(ticket_code + " Special Summary Temp", rptDir, nSpc, rsSpcDraw2, param, false, true, false);
+                } else if (i == 1) {
+                    nSpc = fnSpcDraw + "PANEL.PDF";
+                    reports.compileReport(ticket_code + " Special Summary Temp", rptDir, nSpc, rsSpcDraw3, param, false, true, false);
+                }
+                
+                /*
+                //opening second chance report
+                if (Desktop.isDesktopSupported()) {
+                    File file = new File(rptDir + "\\" + nSpc);
+                    Desktop.getDesktop().open(file);
+                }
+                */
+            }
+            prgBar.setValue(95);
+            prgBar.setString("95%");
+            txtSideNote.setText(txtSideNote.getText() + "\n" + "File generation ended...");
+            System.out.println("File generation end - " + LocalDateTime.now());
+                        
+            if (isLive){
+                String xmlName = ticket_code + "_XML_" + outDrawDate.replace("/", "-") + "_" + draw + ".xml";
+                String xmlPath = outDir + "\\" + xmlName;
+                ResultSet rsExtXml = utils.getExtFilePathsByType("XML");
+                String extXmlDir = "";
+                String username = "";
+                String password = "";
+
+                while (rsExtXml != null && rsExtXml.next()) {
+                    extXmlDir = rsExtXml.getString("path");
+                    username = rsExtXml.getString("username");
+                    password = rsExtXml.getString("password");
+                }
+
+                int rXml = transferFiles(ticket_code, xmlPath, extXmlDir, xmlName);
+
+                if (rXml == 1) {
+                    txtSideNote.setText(txtSideNote.getText() + "\n" + "XML file transferred...");
+                } else if (rXml == 0) {
+                    txtSideNote.setText(txtSideNote.getText() + "\n" + "Error when tranferring XML file...");
+                }
+            }
+            
+            prgBar.setValue(100);
+            prgBar.setString("100%");
+            //txtSideNote.setText("Success...");
+            
             return output;
-
+            
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println(e.getMessage());
@@ -2179,6 +2248,7 @@ public class DrawScreen extends javax.swing.JFrame {
             String outDrawDate = drawDate.split("_")[2] + "/" + drawDate.split("_")[1] + "/" + drawDate.split("_")[0];
 
             String scNo = txtSChance.getText().trim().replace(" ", "");
+            String scNo2 = txtSChance2.getText().trim().replace(" ", "");
 
             int ticketsPBook = rsGame.getInt("tickets_per_book");
 
@@ -2194,6 +2264,7 @@ public class DrawScreen extends javax.swing.JFrame {
             int cnt1Match = 0;
             int cntZodMatch = 0;
             int cntScMatch = 0;
+            int cntSc2Match = 0;
             int cntTotWin = 0;
 
             String soldBookRange = "";
@@ -2210,8 +2281,8 @@ public class DrawScreen extends javax.swing.JFrame {
             LinkedHashMap<String, Double> valueTiers = new LinkedHashMap<>();
             LinkedHashMap<String, String> tierCounts = new LinkedHashMap<>();
             ResultSet rs = utils.getAllPrizeTiersByLotteryCode(ticket_code);
-            while (rs != null && rs.next()) {
-                String key = rs.getString("num_count") + rs.getString("letter_count") + rs.getString("symbol_count") + rs.getString("special_count");
+            while(rs != null && rs.next()){
+                String key = rs.getString("num_count") + rs.getString("letter_count") + rs.getString("symbol_count") + rs.getString("special_count") + rs.getString("special2_count");
                 String val = rs.getString("org_prize_code") + "~" + rs.getDouble("prize_value");
 
                 prizeTiers.put(key, val);
@@ -2268,6 +2339,7 @@ public class DrawScreen extends javax.swing.JFrame {
             }
 
             String outLogFile = logDir + "\\" + ticket_code + "_" + draw + "_" + drawDate.replace("_", "-") + "_LOG.txt";
+            //String distSummary = logDir + "\\" + ticket_code + "_" + draw + "_" + "DISTRICT SUMMARY.tsv";
             String outSalesFile = outDir + "\\" + dirName + "_SalesTickets.txt";
             String outEwinnerFile = outDir + "\\DLB_WINNER_" + ticket_code + "_" + draw + "_" + printFileDate + ".txt";
             String outPwinnerFile = outDir + "\\DLB_PRINTED_WINNER_" + ticket_code + "_" + draw + "_" + printFileDate + ".txt";
@@ -2275,6 +2347,7 @@ public class DrawScreen extends javax.swing.JFrame {
             PrintWriter wrEwinner = new PrintWriter(outEwinnerFile);
             PrintWriter wrPwinner = new PrintWriter(outPwinnerFile);
             PrintWriter wrLog = new PrintWriter(outLogFile);
+            //PrintWriter wrDistSummary = new PrintWriter(distSummary);
 
             HashMap<String, String> soldPMap = new HashMap<>();
             //List<String> soldEMap = new ArrayList<>();
@@ -2373,6 +2446,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 String slNo4 = rlPrintP[5];
                 String rlLet = rlPrintP[6];
                 String rlSpecial = rlPrintP[7];
+                String rlSpecial2 = rlPrintP[8];
                 String rlTicket = slNo1 + "-" + slNo2 + "-" + slNo3 + "-" + slNo4 + "-" + rlLet;
                 String rlTicketType = "";
                 String rlSeqNo = "";
@@ -2409,12 +2483,12 @@ public class DrawScreen extends javax.swing.JFrame {
 
                     if (selTicketType.equals("P")) {//print tickets
                         newTicketNo = draw + "-" + printBookNo + "-" + printCheckDigit + "-" + printSeqNo;
-                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + selAgentCode + "|" + selTicketType;
+                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
                         wrSalesTickets.println(sales);
                         saleTickets.add(rlPrint);
                     } else if (selBookNo.equals(printBookNo) && selTicketType.equals("E") && printSeqNo.equals(selTicketSeq)) { //without considering check digit for e tickets      
                         newTicketNo = draw + "-" + selBookNo + "-" + printCheckDigit + "-" + selTicketSeq;
-                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + selAgentCode + "|" + selTicketType;
+                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
                         wrSalesTickets.println(sales);
                         saleTickets.add(rlPrint);
                     }
@@ -2444,6 +2518,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 System.out.println("Int Sales file reading start - " + LocalDateTime.now());
                 BufferedReader brSales = new BufferedReader(new InputStreamReader(new FileInputStream(outSalesFile), "UTF-8"));//sales file 
                 String rlSales;
+                int scCnt = 0;
                 while ((rlSales = brSales.readLine()) != null) {
                     cntSales++;
                     String[] p = rlSales.split("\\|");
@@ -2458,12 +2533,14 @@ public class DrawScreen extends javax.swing.JFrame {
                     String slNo4 = p[3].split(" ")[3];
                     String slLet = p[3].split(" ")[4];
                     String slSpecial = p[4];
-                    String slAgent = p[5];
-                    String slTicketType = p[6];
+                    String slSpecial2 = p[5];
+                    String slAgent = p[6];
+                    String slTicketType = p[7];
                     int numCnt = 0;
                     int letCnt = 0;
                     int symCnt = 0;
                     int spCnt = 0;
+                    int sp2Cnt = 0; 
                     String tKey = "";
 
                     boolean is4NosZodMatched = false;
@@ -2477,6 +2554,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     boolean isZodMatched = false;
                     boolean isMatch = false;
                     boolean isScMatch = false;
+                    boolean isSc2Match = false;
 
                     String[] rl3Nos = {slNo1 + "-" + slNo2 + "-" + slNo3,
                         slNo1 + "-" + slNo2 + "-" + slNo4,
@@ -2492,9 +2570,15 @@ public class DrawScreen extends javax.swing.JFrame {
 
                     String[] rl1Nos = {slNo1, slNo2, slNo3, slNo4};
 
-                    if (slSpecial.equals(scNo)) {
+                    if (slSpecial.equals(scNo)){
                         isScMatch = true;
                         spCnt = 1;
+                        //System.out.println(rlSales);
+                    }
+
+                    if (slSpecial2.equals(scNo2)){
+                        isSc2Match = true;
+                        sp2Cnt = 1;
                         //System.out.println(rlSales);
                     }
 
@@ -2503,7 +2587,8 @@ public class DrawScreen extends javax.swing.JFrame {
                         isMatch = true;
                         numCnt = 4;
                         symCnt = 1;
-                    } //checking 4nos + zodiac not matched
+                    } 
+                    //checking 4nos + zodiac not matched
                     else if ((slNo1 + "-" + slNo2 + "-" + slNo3 + "-" + slNo4).equalsIgnoreCase(winNo)) {
                         is4NosMatched = true;
                         isMatch = true;
@@ -2511,7 +2596,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         symCnt = 0;
                     }
                     //checking 3nos if 4nos not matched
-                    if (!is4NosZodMatched && !is4NosMatched && !isMatch) {
+                    if (!is4NosZodMatched && !is4NosMatched && !isMatch){
                         for (String t3nos : rl3Nos) {
                             for (String m3nos : win3Nos) {
                                 if ((t3nos + "-" + slLet).equals(m3nos + "-" + zodiacCode)) {//checking 3nos + zodiac
@@ -2533,7 +2618,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         }
                     }
                     //checking 2nos if 3nos not matched
-                    if (!is4NosZodMatched && !is4NosMatched && !is3NosZodMatched && !is3NosMatched && !isMatch) {
+                    if (!is4NosZodMatched && !is4NosMatched && !is3NosZodMatched && !is3NosMatched && !isMatch){
                         for (String t2nos : rl2Nos) {
                             for (String m2nos : win2Nos) {
                                 if ((t2nos + "-" + slLet).equals(m2nos + "-" + zodiacCode)) {//checking 2nos + zodiac
@@ -2596,68 +2681,96 @@ public class DrawScreen extends javax.swing.JFrame {
                         cntTotWin++;
                         isWin = true;
                         //tKey = "401" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
                         isWinLog = true;
                         isSuperJackpot = true;
-                    } else if (is4NosMatched) {
+                    } 
+                    else if (is4NosMatched) {
                         cnt4Match++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "400" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
                         isWinLog = true;
-                    } else if (is3NosZodMatched) {
+                    } 
+                    else if (is3NosZodMatched) {
                         cnt3ZodMatch++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "301" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (is3NosMatched) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    } 
+                    else if (is3NosMatched) {
                         cnt3Match++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "300" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (is2NosZodMatched) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    } 
+                    else if (is2NosZodMatched) {
                         cnt2ZodMatch++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "201" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (is2NosMatched) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    } 
+                    else if (is2NosMatched) {
                         cnt2Match++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "200" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (is1NosZodMatched) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    } 
+                    else if (is1NosZodMatched) {
                         cnt1ZodMatch++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "101" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (is1NosMatched) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    } 
+                    else if (is1NosMatched) {
                         cnt1Match++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "100" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (isZodMatched) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    } 
+                    else if (isZodMatched ) {
                         cntZodMatch++;
                         cntTotWin++;
                         isWin = true;
                         //tKey = "001" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
-                    } else if (isScMatch) {
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    }
+                    else if (isScMatch){   
                         cntTotWin++;
                         //tKey = "000" + String.valueOf(spCnt);
-                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt);
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
+                    }
+                    else if (isSc2Match){   
+                        cntTotWin++;
+                        //tKey = "000" + String.valueOf(spCnt);
+                        tKey = String.valueOf(numCnt) + String.valueOf(letCnt) + String.valueOf(symCnt) + String.valueOf(spCnt) + String.valueOf(sp2Cnt);
                     }
 
-                    if (isScMatch) {
-                        isWin = true;
-                        isWinLog = true;
+                    if (isScMatch){   
+                        isWin = true;     
+                        isWinLog = true;                   
                         cntScMatch++;
+                    }
+
+                    if (isSc2Match){   
+                        isWin = true;     
+                        isWinLog = true;                   
+                        cntSc2Match++;
+                    }
+
+                    if (isScMatch){
+                        scCnt++;
+                    }
+
+                    if (isSc2Match){
+                        scCnt++;
                     }
 
                     //counting all winner count
@@ -2665,7 +2778,18 @@ public class DrawScreen extends javax.swing.JFrame {
                         if (is4NosZodMatched || is4NosMatched || is3NosZodMatched || is3NosMatched || is2NosZodMatched || is2NosMatched || is1NosZodMatched || is1NosMatched || isZodMatched) {
                             cntTotWin++;
                         }
-                    } else if (is4NosZodMatched || is4NosMatched || is3NosZodMatched || is3NosMatched || is2NosZodMatched || is2NosMatched || is1NosZodMatched || is1NosMatched || isZodMatched) {
+                    } 
+                    else if (is4NosZodMatched || is4NosMatched || is3NosZodMatched || is3NosMatched || is2NosZodMatched || is2NosMatched || is1NosZodMatched || is1NosMatched || isZodMatched) {
+                        //cntTotWin++;
+                    }
+
+                    //counting all winner count
+                    if (isSc2Match) {
+                        if (is4NosZodMatched || is4NosMatched || is3NosZodMatched || is3NosMatched || is2NosZodMatched || is2NosMatched || is1NosZodMatched || is1NosMatched || isZodMatched) {
+                            cntTotWin++;
+                        }
+                    } 
+                    else if (is4NosZodMatched || is4NosMatched || is3NosZodMatched || is3NosMatched || is2NosZodMatched || is2NosMatched || is1NosZodMatched || is1NosMatched || isZodMatched) {
                         //cntTotWin++;
                     }
 
@@ -2763,9 +2887,9 @@ public class DrawScreen extends javax.swing.JFrame {
                     String winBook = winTicket.split("-")[1];
                     String winDigit = winTicket.split("-")[2];
                     String winSeq = winTicket.split("-")[3];
-                    String winAgent = win.split("\\|")[5];
-                    String winType = win.split("\\|")[6];
-                    String winTier = win.split("\\|")[7];
+                    String winAgent = win.split("\\|")[6];
+                    String winType = win.split("\\|")[7];
+                    String winTier = win.split("\\|")[8];
                     String pWin = "";
                     String eWin = "";
                     String newOutDrawDate = outDrawDate.split("/")[2] + "/" + outDrawDate.split("/")[1] + "/" + outDrawDate.split("/")[0];
@@ -2886,24 +3010,26 @@ public class DrawScreen extends javax.swing.JFrame {
                     }
                 }
 
-                double finTotal = totPrice + (cntScMatch * rsGame.getDouble("special_prize"));
+                double finTotal = totPrice + (cntScMatch * rsGame.getDouble("special_prize")) + (cntSc2Match * rsGame.getDouble("special_prize_2"));
 
                 System.out.println("Table update ended - " + LocalDateTime.now());
 
-                output = "TOTAL PRINTED : " + rdCnt + "\n"
-                        + "TOTAL SOLD : " + cntSales + "\n"
-                        + "TOTAL E-TICKET SOLD : " + soldEticketCount + "\n"
-                        + "4NOS + ZOD MATCHED : " + cnt4ZodMatch + "\n"
-                        + "4NOS MATCHED : " + cnt4Match + "\n"
-                        + "3NOS + ZOD MATCHED : " + cnt3ZodMatch + "\n"
-                        + "3NOS MATCHED : " + cnt3Match + "\n"
-                        + "2NOS + ZOD MATCHED : " + cnt2ZodMatch + "\n"
-                        + "2NOS MATCHED : " + cnt2Match + "\n"
-                        + "1NOS + ZOD MATCHED : " + cnt1ZodMatch + "\n"
-                        + "1NO MATCHED : " + cnt1Match + "\n"
-                        + "ZOD MATCHED : " + cntZodMatch + "\n"
-                        + "SECOND CHANCE MATCHED : " + cntScMatch + "\n"
-                        + "TOTAL WINNERS : " + cntTotWin;
+                output = "TOTAL PRINTED : " + rdCnt + "\n" +
+                        "TOTAL SOLD : " + cntSales + "\n" +
+                        "TOTAL E-TICKET SOLD : " + soldEticketCount + "\n" +
+                        "4NOS + ZOD MATCHED : " + cnt4ZodMatch + "\n" +
+                        "4NOS MATCHED : " + cnt4Match + "\n" +
+                        "3NOS + ZOD MATCHED : " + cnt3ZodMatch + "\n" +
+                        "3NOS MATCHED : " + cnt3Match + "\n" +
+                        "2NOS + ZOD MATCHED : " + cnt2ZodMatch + "\n" +
+                        "2NOS MATCHED : " + cnt2Match + "\n" +
+                        "1NOS + ZOD MATCHED : " + cnt1ZodMatch + "\n" +
+                        "1NO MATCHED : " + cnt1Match + "\n" +
+                        "ZOD MATCHED : " + cntZodMatch + "\n" +
+                        "SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize")) +  " MATCHED : " + cntScMatch + "\n" +
+                        "SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize_2")) + " MATCHED : " + cntSc2Match + "\n" +
+                        "TOTAL SECOND CHANCE WINNERS : " + scCnt + "\n" +
+                        "TOTAL WINNERS : " + cntTotWin;
 
                 wrLog.println("TOTAL ALLOCATED TICKETS	" + rdCnt);
                 wrLog.println("TOTAL ALLOCATED FOR PRINT BOOK RANGE	" + alloPrintRange);
@@ -2916,7 +3042,7 @@ public class DrawScreen extends javax.swing.JFrame {
 
                 double retailPrice = (double) spTicket.getValue();
                 double pctMainPayout = totPrice / (retailPrice * cntSales) * 100;
-                double pctSpcPayout = (cntScMatch * rsGame.getDouble("special_prize")) / (retailPrice * cntSales) * 100;
+                double pctSpcPayout = ((cntScMatch * rsGame.getDouble("special_prize")) + (cntSc2Match * rsGame.getDouble("special_prize_2"))) / (retailPrice * cntSales) * 100;
 
                 txtTotwin.setText(String.format("%,d", cntTotWin));
                 txtTotPrize.setText(String.format("%,.2f", totPrize));
@@ -2934,18 +3060,56 @@ public class DrawScreen extends javax.swing.JFrame {
                 wrLog.close();
 
                 System.out.println("DB update start - " + LocalDateTime.now());
-                utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", zodiacCode, scNo, spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, finTotal, pctMainPayout, pctSpcPayout, cntScMatch, no1, no2, no3, no4, drawTime, opName);
+                utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", zodiacCode, scNo, scNo2, spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, finTotal, pctMainPayout, pctSpcPayout, cntScMatch, cntSc2Match, no1, no2, no3, no4, drawTime, opName);
                 System.out.println("DB update ended - " + LocalDateTime.now());
 
                 prgBar.setValue(90);
                 prgBar.setString("90%");
+                
+                //files generation
                 txtSideNote.setText(txtSideNote.getText() + "\n" + "File generation started...");
                 System.out.println("File generation start - " + LocalDateTime.now());
-                //files generation
+                
+                //district summary for special draw
+//                int sumP1Cnt = 0;
+//                int sumP2Cnt = 0;
+//                boolean p1Added = false;
+//                boolean p2Added = false;
+//                ResultSet rsDistSum1 = utils.getWinnersForDistrictwiseSummary(ticket_code, draw);
+//                ResultSet rsDistSum2 = utils.getWinnersForDistrictwiseSummary(ticket_code, draw);
+//                while(rsDistSum1 != null && rsDistSum1.next()){
+//                    if (rsDistSum1.getString("prize_tier").equals("11")){
+//                        sumP1Cnt = sumP1Cnt + rsDistSum1.getInt("winner_count");
+//                    }
+//                    if (rsDistSum1.getString("prize_tier").equals("10")){
+//                        sumP2Cnt = sumP2Cnt + rsDistSum1.getInt("winner_count");
+//                    }
+//                }            
+//                while(rsDistSum2 != null && rsDistSum2.next()){
+//                    if (rsDistSum2.getString("prize_tier").equals("11")){
+//                        if(p1Added == false){
+//                            wrDistSummary.println();
+//                            wrDistSummary.println("P1	50000.00	" + sumP1Cnt);
+//                            p1Added = true;
+//                        }
+//                        wrDistSummary.println(rsDistSum2.getString("district_code") + "	" + rsDistSum2.getString("district") + "	" + rsDistSum2.getString("winner_count"));
+//                    }
+//                    else if (rsDistSum2.getString("prize_tier").equals("10")){
+//                        if(p2Added == false){
+//                            wrDistSummary.println("P2	40.00	" + sumP2Cnt);
+//                            p2Added = true;
+//                        }
+//                        wrDistSummary.println(rsDistSum2.getString("district_code") + "	" + rsDistSum2.getString("district") + "	" + rsDistSum2.getString("winner_count"));
+//                    }
+//                }
+//                wrDistSummary.flush();
+//                wrDistSummary.close();
+
                 //String rptDir = fPath + "\\" + ticket_code + "\\Output\\" + ticket_code + "_" + draw + "_" + drawDate + "_BAK";
                 String rptDir = logDir + "\\" + ticket_code + "_" + draw + "_" + drawDate + "_BAK";
                 Reports reports = new Reports();
                 String fnResultSheet = ticket_code + "_" + draw + "_RESULT_SHEET.PDF";
+                String fnSpResultSheet = ticket_code + "_" + draw + "_SPECIAL_RESULTS.PDF";
                 String fnSlbc = ticket_code + "_" + draw + "_SLBC_REPORTS.PDF";
                 String fnPrize = ticket_code + "_PRIZE_" + outDrawDate.replace("/", "-") + "_" + draw + ".png";
                 String fnSc = "DLB_" + ticket_code + "_SPECIAL_DRAW_" + outDrawDate.replace("/", "-") + "_" + draw + ".png";
@@ -2955,6 +3119,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 String fnMain = ticket_code + "_" + draw + "_MAIN_DRAW_";
                 String fnWinner = ticket_code + "_" + draw + "_SINHALA_";
                 String fnSpcDraw = ticket_code + "_" + draw + "_SPECIAL_SUMMARY_";
+                String fnSpAgent = ticket_code + "_" + draw + "_SPECIAL_AGENTS_";
 
                 ResultSet rsSlbc = rptUtils.getSlbcReportDetails(ticket_code, draw);
                 ResultSet rsResultSheet = rptUtils.getResultSheetDetails(ticket_code, draw);
@@ -2968,6 +3133,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 ResultSet rsAllDraw1 = rptUtils.getAllLotSummary(ticket_code, draw);
                 ResultSet rsWinner1 = rptUtils.getWinners(ticket_code, draw);
                 ResultSet rsSpcDraw1 = rptUtils.getAllLotSummary(ticket_code, draw);
+                ResultSet rsSpAgent1 = rptUtils.getWinners(ticket_code, draw);
 
                 ResultSet rsMainDraw2 = rptUtils.getMainDrawDetails(ticket_code, draw);
                 ResultSet rsEDraw2 = rptUtils.getElotSummary(ticket_code, draw);
@@ -2975,6 +3141,9 @@ public class DrawScreen extends javax.swing.JFrame {
                 ResultSet rsAllDraw2 = rptUtils.getAllLotSummary(ticket_code, draw);
                 ResultSet rsWinner2 = rptUtils.getWinners(ticket_code, draw);
                 ResultSet rsSpcDraw2 = rptUtils.getAllLotSummary(ticket_code, draw);
+                ResultSet rsSpAgent2 = rptUtils.getWinners(ticket_code, draw);
+
+                ResultSet rsSpResult = rptUtils.getWinners(ticket_code, draw);
 
                 HashMap<String, Object> param = new HashMap<>();
                 param.put("ticket_code", ticket_code);
@@ -2982,7 +3151,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 param.put("draw_no", draw);
 
                 //result sheet
-                reports.compileReport(ticket_code + " Result Sheet", outDir, fnResultSheet, rsResultSheet, param, false, true, false);
+                reports.compileReport (ticket_code + " Result Sheet", outDir, fnResultSheet, rsResultSheet, param, false, true, false);
                 //prize tier
                 HashMap<String, Object> prizeParam = new HashMap<>();
                 prizeParam.put("no1", no1);
@@ -2995,8 +3164,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 //special draw
                 HashMap<String, Object> fPAram = new HashMap<>();
                 fPAram.put("f_type", 1);
-                fPAram.put("d_type", isLive ? "L" : "T");
-                reports.compileReport(ticket_code + " Special Draw", outDir, fnSc, rsSc, fPAram, false, false, true);
+                reports.compileReport (ticket_code + " Special Draw", outDir, fnSc, rsSc, fPAram, false, false, true);
 
                 //xml
                 CreateXml_LW xml = new CreateXml_LW();
@@ -3015,14 +3183,13 @@ public class DrawScreen extends javax.swing.JFrame {
 
                 //main reports
                 File rptD = new File(rptDir);
-                if (!rptD.exists()) {
+                if (! rptD.exists()){
                     rptD.mkdirs();
                 }
 
                 for (int i = 0; i < 2; i++) {
                     int x = i + 1;
                     param.put("f_type", i);
-                    param.put("d_type", isLive ? "L" : "T");
 
                     String nDrawSum = "";
                     String nAll = "";
@@ -3030,6 +3197,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     String nP = "";
                     String nWin = "";
                     String nSpc = "";
+                    String nSpAgent = "";
 
                     if (i == 0) {
                         nDrawSum = fnDrawSummary + "ADMIN.PDF";
@@ -3038,6 +3206,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         nAll = fnMain + "ADMIN.PDF";
                         nWin = fnWinner + "ADMIN.PDF";
                         nSpc = fnSpcDraw + "ADMIN.PDF";
+                        nSpAgent = fnSpAgent + "ADMIN.PDF";
 
                         reports.compileReport(ticket_code + " Draw Summary", rptDir, nDrawSum, rsMainDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " E Draw", rptDir, nE, rsEDraw1, param, false, true, false);
@@ -3045,6 +3214,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner1, param, false, true, false);
                         reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw1, param, false, true, false);
+                        //reports.compileReport(ticket_code + " Special Agents", rptDir, nSpAgent, rsSpAgent1, param, false, true, false);
                     } else if (i == 1) {
                         nDrawSum = fnDrawSummary + "PANEL.PDF";
                         nE = fnEmain + "PANEL.PDF";
@@ -3052,6 +3222,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         nAll = fnMain + "PANEL.PDF";
                         nWin = fnWinner + "PANEL.PDF";
                         nSpc = fnSpcDraw + "PANEL.PDF";
+                        nSpAgent = fnSpAgent + "PANEL.PDF";
 
                         reports.compileReport(ticket_code + " Draw Summary", rptDir, nDrawSum, rsMainDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " E Draw", rptDir, nE, rsEDraw2, param, false, true, false);
@@ -3059,11 +3230,13 @@ public class DrawScreen extends javax.swing.JFrame {
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner2, param, false, true, false);
                         reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw2, param, false, true, false);
+                        //reports.compileReport(ticket_code + " Special Agents", rptDir, nSpAgent, rsSpAgent2, param, false, true, false);
                     }
 
                 }
-                reports.compileReport(ticket_code + " Result Sheet", rptDir, fnResultSheet, rsResultSheet2, param, false, true, false);
-                reports.compileReport(ticket_code + " SLBC Report", rptDir, fnSlbc, rsSlbc, param, false, true, false);
+                reports.compileReport (ticket_code + " Result Sheet", rptDir, fnResultSheet, rsResultSheet2, param, false, true, false);
+                //reports.compileReport (ticket_code + " Special Results", rptDir, fnSpResultSheet, rsSpResult, param, false, true, false);
+                reports.compileReport (ticket_code + " SLBC Report", rptDir, fnSlbc, rsSlbc, param, false, true, false);
                 /////////////   
 
                 prgBar.setValue(95);
@@ -3071,7 +3244,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 txtSideNote.setText(txtSideNote.getText() + "\n" + "File generation ended...");
 
                 //moving files
-                moveFiles(ticket_code, draw, drawDate, dirName, logDir, testPath, livePath, isSuperJackpot, todaySuper, addPrize, rsGame.getDouble("base_super"));
+                //moveFiles(ticket_code, draw, drawDate, dirName, logDir, testPath, livePath, isSuperJackpot, todaySuper, addPrize, rsGame.getDouble("base_super"));
 
                 System.out.println("File generation end - " + LocalDateTime.now());
 
@@ -3089,7 +3262,7 @@ public class DrawScreen extends javax.swing.JFrame {
             return e.getMessage();
         }
     }
-
+    
     private void moveFiles(String ticketCode, String drawNo, String drawDate, String dirName, String sourceDir, String testPath, String livePath, boolean isSuperJackpot, double todaySuper, double addPrize, double baseJackpot) {
         try {
             String dateTime = new SimpleDateFormat("yyyy-MM-dd HH-mm-ss").format(new Date());
@@ -4180,7 +4353,7 @@ public class DrawScreen extends javax.swing.JFrame {
 
                 System.out.println("DB update start - " + LocalDateTime.now());
                 //need below to do
-                utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", engLet, supNo, spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, totPrice, pctMainPayout, pctSpcPayout, 1, no1, no2, no3, no4, drawTime, opName);
+                utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", engLet, supNo, "", spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, totPrice, pctMainPayout, pctSpcPayout, 1, 1, no1, no2, no3, no4, drawTime, opName);
                 System.out.println("DB update ended - " + LocalDateTime.now());
 
                 prgBar.setValue(90);
@@ -4544,7 +4717,7 @@ public class DrawScreen extends javax.swing.JFrame {
 
                         JFrame frame = new JFrame("Second Chance");
 
-                        SecondChance secondChancePanel = new SecondChance(this, drawNo, lotName, rsGame.getInt("sc_start"), rsGame.getInt("sc_end"));
+                        SecondChance secondChancePanel = new SecondChance(this, drawNo, lotName, rsGame.getInt("sc_start"), rsGame.getInt("sc_end"), rsGame.getInt("sc_start_2"), rsGame.getInt("sc_end_2"));
                         frame.add(secondChancePanel);
                         frame.setSize(839, 554);
                         frame.setLocationRelativeTo(null);
@@ -4700,11 +4873,13 @@ public class DrawScreen extends javax.swing.JFrame {
     private void chkCustomSecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkCustomSecActionPerformed
         try {
             String scVal = txtSChance.getText().trim().replace(" ", "");
+            String scVal2 = txtSChance2.getText().trim().replace(" ", "");
 
             if (chkCustomSec.isSelected()) {
                 int access = getAccess();
                 if (access == 1) {
                     txtSChance.setEditable(true);
+                    txtSChance2.setEditable(true);
                     btnSchance.setEnabled(false);
                 } else if (access == 0) {
                     chkCustomSec.setSelected(false);
@@ -4713,6 +4888,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 }
             } else {
                 txtSChance.setEditable(false);
+                txtSChance2.setEditable(false);
                 btnSchance.setEnabled(true);
             }
         } catch (Exception e) {
@@ -4854,13 +5030,17 @@ public class DrawScreen extends javax.swing.JFrame {
         int access = getAccess();
         if (access == 1) {
             txtSChance.setText("");
+            txtSChance2.setText("");
             chkCustomSec.setSelected(true);
             txtSChance.setEditable(true);
+            txtSChance2.setEditable(true);
         } else if (access == 0) {
             txtSChance.setEditable(false);
+            txtSChance2.setEditable(false);
             JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
         } else {
             txtSChance.setEditable(false);
+            txtSChance2.setEditable(false);
         }
 
     }//GEN-LAST:event_btnScClearActionPerformed
@@ -5174,6 +5354,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     }
 
                     txtSChance.setText("");
+                    txtSChance2.setText("");
 
                     if (rs == 4) {
                         JOptionPane.showMessageDialog(rootPane, "You can re-do the Live Draw for " + ticketCode + ".", "Success", JOptionPane.INFORMATION_MESSAGE);
@@ -5857,6 +6038,10 @@ public class DrawScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnAdminPResultActionPerformed
 
+    private void txtSChance2PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtSChance2PropertyChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSChance2PropertyChange
+
     private void loadPrizingTiersTable(String lotCode) {
         try {
             DefaultTableModel model = (DefaultTableModel) tblWinners.getModel();
@@ -5986,12 +6171,15 @@ public class DrawScreen extends javax.swing.JFrame {
             cmbLetter.setVisible(true);
             lblLet.setVisible(true);
             lblSchance.setVisible(false);
+            lblSchance2.setVisible(false);
             lblScWinners.setVisible(false);
             chkCustomSec.setVisible(false);
             btnScClear.setVisible(false);
             btnCalSecChance.setVisible(false);
             txtSChance.setVisible(false);
             txtSChance.setEnabled(false);
+            txtSChance2.setVisible(false);
+            txtSChance2.setEnabled(false);
             btnSchance.setEnabled(false);
         } else if ("LW".equals(selLotCode)) {
             txtSuperNO.setVisible(false);
@@ -6000,9 +6188,12 @@ public class DrawScreen extends javax.swing.JFrame {
             lblsuper.setEnabled(false);
 
             lblSchance.setVisible(true);
+            lblSchance2.setVisible(true);
             txtSChance.setVisible(true);
+            txtSChance2.setVisible(true);
             lblScWinners.setVisible(true);
             txtSChance.setEnabled(true);
+            txtSChance2.setEnabled(true);
             btnSchance.setEnabled(true);
 
             lblSign.setVisible(true);
@@ -6011,6 +6202,7 @@ public class DrawScreen extends javax.swing.JFrame {
             cmbLetter.setVisible(false);
             lblLet.setVisible(false);
             lblSchance.setVisible(true);
+            lblSchance2.setVisible(true);
             chkCustomSec.setVisible(true);
             btnScClear.setVisible(true);
             btnCalSecChance.setVisible(true);
@@ -6040,6 +6232,7 @@ public class DrawScreen extends javax.swing.JFrame {
             String n4 = "";
             String let = "";
             String sn = "";
+            String sn2 = "";
             String todaySuper = "";
             String nextSuper = "";
 
@@ -6056,6 +6249,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     n4 = rs.getString("no4");
                     let = rs.getString("super_no");
                     sn = rs.getString("special_no");
+                    sn2 = rs.getString("special_no_2");
 
                     todaySuper = rs.getString("today_super");
                     nextSuper = rs.getString("next_super");
@@ -6073,6 +6267,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     txtlotNo4.setEnabled(false);
                     txtSuperNO.setEnabled(false);
                     txtSChance.setEnabled(false);
+                    txtSChance2.setEnabled(false);
                     cmbLetter.setEnabled(false);
                     cmbSign.setEnabled(false);
 
@@ -6086,6 +6281,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     if (ticketCode.equals("LW")) {
                         cmbSign.setSelectedItem(let);
                         txtSChance.setText(sn);
+                        txtSChance2.setText(sn2);
                     } else if (ticketCode.equals("KP")) {
                         cmbLetter.setSelectedItem(let);
                         txtSuperNO.setText(sn);
@@ -6102,6 +6298,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     txtlotNo4.setEnabled(true);
                     txtSuperNO.setEnabled(true);
                     txtSChance.setEnabled(true);
+                    txtSChance2.setEnabled(true);
                     cmbLetter.setEnabled(true);
                     cmbSign.setEnabled(true);
                 }
@@ -6112,35 +6309,39 @@ public class DrawScreen extends javax.swing.JFrame {
         }
     }
 
-    public void setTxtSChance(String number) {
-        txtSChance.setText(number);
-        isScClickable = false;
-        prgBar.setValue(75);
-        prgBar.setString("75%");
+    public void setTxtSChance(String number, String number2) {
+        if (!number.equals("") && !number2.equals("")){
+            txtSChance.setText(number);
+            txtSChance2.setText(number2);
+            
+            isScClickable = false;
+            prgBar.setValue(75);
+            prgBar.setString("75%");
 
-        try {
-            new SwingWorker<String, Void>() {
-                @Override
-                protected String doInBackground() throws Exception {
-                    return calculateLWSecChance();
-                }
-
-                @Override
-                protected void done() {
-                    try {
-                        String result = get();
-                        prgBar.setValue(100);
-                        prgBar.setString("100%");
-                        txtResult.setText(result);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            try {
+                new SwingWorker<String, Void>() {
+                    @Override
+                    protected String doInBackground() throws Exception {
+                        return calculateLWSecChance();
                     }
-                }
-            }.execute();
-        } catch (Exception e) {
-            txtSideNote.setText("");
-            JOptionPane.showMessageDialog(rootPane, "Error when processing the Second Chance winners", "Error", JOptionPane.ERROR_MESSAGE);
+
+                    @Override
+                    protected void done() {
+                        try {
+                            String result = get();
+                            prgBar.setValue(100);
+                            prgBar.setString("100%");
+                            txtResult.setText(result);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                }.execute();
+            } catch (Exception e) {
+                txtSideNote.setText("");
+                JOptionPane.showMessageDialog(rootPane, "Error when processing the Second Chance winners", "Error", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 
@@ -6503,6 +6704,7 @@ public class DrawScreen extends javax.swing.JFrame {
     private javax.swing.JLabel lblLet;
     private javax.swing.JLabel lblScWinners;
     private javax.swing.JLabel lblSchance;
+    private javax.swing.JLabel lblSchance2;
     private javax.swing.JLabel lblSign;
     private javax.swing.JLabel lblSign1;
     private javax.swing.JLabel lblSign2;
@@ -6520,6 +6722,7 @@ public class DrawScreen extends javax.swing.JFrame {
     private javax.swing.JTextField txtPayout;
     private javax.swing.JTextArea txtResult;
     private javax.swing.JTextField txtSChance;
+    private javax.swing.JTextField txtSChance2;
     private javax.swing.JTextArea txtSideNote;
     private javax.swing.JTextField txtSuperNO;
     private javax.swing.JTextField txtTotPrice;

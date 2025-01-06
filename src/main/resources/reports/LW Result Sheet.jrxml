@@ -6,7 +6,7 @@
 	<parameter name="ticket_code" class="java.lang.String"/>
 	<parameter name="draw_no" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[Call lottery_new.rpt_get_result_sheet_summary ($P{ticket_code}, $P{draw_no}
+		<![CDATA[Call lottery_new.special_rpt_get_result_sheet_summary ($P{ticket_code}, $P{draw_no}
 )]]>
 	</queryString>
 	<field name="draw_time" class="java.time.LocalDateTime">
@@ -79,9 +79,19 @@
 		<property name="com.jaspersoft.studio.field.label" value="special_no"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
 	</field>
+	<field name="special_no_2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="special_no_2"/>
+		<property name="com.jaspersoft.studio.field.label" value="special_no_2"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+	</field>
 	<field name="special_winner_count" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="special_winner_count"/>
 		<property name="com.jaspersoft.studio.field.label" value="special_winner_count"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+	</field>
+	<field name="special_winner_count_2" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="special_winner_count_2"/>
+		<property name="com.jaspersoft.studio.field.label" value="special_winner_count_2"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
 	</field>
 	<field name="today_super" class="java.lang.Double">
@@ -328,7 +338,7 @@
 				<imageExpression><![CDATA[$F{symbol}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="390" y="160" width="70" height="30" uuid="4ed2aac6-d164-4623-b32c-572a271be411"/>
+				<reportElement x="140" y="170" width="110" height="30" uuid="4ed2aac6-d164-4623-b32c-572a271be411"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
@@ -426,7 +436,7 @@
 				<textFieldExpression><![CDATA[$F{special_winner_count}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="340" y="482" width="180" height="30" uuid="65bd437a-391c-4a97-95b1-eb623c51c59e">
+				<reportElement x="340" y="517" width="180" height="30" uuid="65bd437a-391c-4a97-95b1-eb623c51c59e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -436,7 +446,7 @@
 				<textFieldExpression><![CDATA[$F{total_winners}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="370" y="510" width="150" height="30" uuid="37e064ec-511a-4e97-99a8-f1f15d9a8b0a">
+				<reportElement x="370" y="545" width="150" height="30" uuid="37e064ec-511a-4e97-99a8-f1f15d9a8b0a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -446,7 +456,7 @@
 				<textFieldExpression><![CDATA[String.format("%,.2f",$F{total_price})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="430" y="540" width="90" height="12" uuid="8ab6526b-6d0f-4f7b-b4d4-774f5ebe6644">
+				<reportElement x="430" y="575" width="90" height="12" uuid="8ab6526b-6d0f-4f7b-b4d4-774f5ebe6644">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -456,7 +466,7 @@
 				<textFieldExpression><![CDATA[$F{next_day_sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="430" y="552" width="90" height="18" uuid="f67a82c4-82fd-4b9d-9500-984a9b61558a">
+				<reportElement x="430" y="587" width="90" height="18" uuid="f67a82c4-82fd-4b9d-9500-984a9b61558a">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -465,7 +475,7 @@
 				<textFieldExpression><![CDATA[$F{next_day}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="342" y="540" width="90" height="30" uuid="69f2d390-02fb-4e91-8e67-67bd7698ff62">
+				<reportElement x="342" y="575" width="90" height="30" uuid="69f2d390-02fb-4e91-8e67-67bd7698ff62">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -475,7 +485,7 @@
 				<textFieldExpression><![CDATA[new SimpleDateFormat("yyyy.MM.dd").format($F{next_draw_date})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="370" y="566" width="150" height="22" uuid="1979cc62-7478-4822-aec8-e4d975df131f">
+				<reportElement x="370" y="601" width="150" height="22" uuid="1979cc62-7478-4822-aec8-e4d975df131f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -503,9 +513,23 @@
 				<textFieldExpression><![CDATA[$F{known_name}.toUpperCase()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="66" y="712" width="264" height="18" uuid="66463e82-bbeb-4989-bc76-b23ef5d8e90d"/>
+				<reportElement x="70" y="745" width="264" height="18" uuid="66463e82-bbeb-4989-bc76-b23ef5d8e90d"/>
 				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="372" y="170" width="79" height="30" uuid="977d6587-ec2c-4916-ac73-749ac4e53888"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{special_no_2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="485" width="60" height="32" uuid="a9701618-9bb9-4335-90da-44a78f8855ac"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{special_winner_count_2}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

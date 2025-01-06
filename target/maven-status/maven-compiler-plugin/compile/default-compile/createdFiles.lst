@@ -11,6 +11,7 @@ lk\tfc\dlblotterydraw\DrawScreen$24.class
 lk\tfc\dlblotterydraw\DrawScreen$44.class
 lk\tfc\dlblotterydraw\SecondChance$7.class
 lk\tfc\dlblotterydraw\DrawScreen$4.class
+lk\tfc\dlblotterydraw\DrawScreen$67.class
 jnafilechooser\win32\Shell32.class
 lk\tfc\dlblotterydraw\DrawScreen$32.class
 lk\tfc\dlblotterydraw\DrawScreen$52.class
@@ -21,6 +22,7 @@ lk\tfc\dlblotterydraw\DrawScreen$55.class
 lk\tfc\dlblotterydraw\classes\CreateXml_LW.class
 swing\shadow\util\RippleEffect$Effect.class
 swing\shadow\GraphicsUtilities.class
+lk\tfc\dlblotterydraw\SecondChance$14.class
 lk\tfc\dlblotterydraw\SecondChance$1.class
 lk\tfc\dlblotterydraw\classes\DbUtils.class
 lk\tfc\dlblotterydraw\DrawScreen$5.class
@@ -32,6 +34,7 @@ swing\shadow\util\RippleEffect$1.class
 lk\tfc\dlblotterydraw\DrawScreen$59.class
 lk\tfc\dlblotterydraw\SecondChance$8.class
 lk\tfc\dlblotterydraw\DrawScreen$41.class
+lk\tfc\dlblotterydraw\SecondChance$15.class
 lk\tfc\dlblotterydraw\DrawScreen$36.class
 lk\tfc\dlblotterydraw\DrawScreen$54.class
 jnafilechooser\api\JnaFileChooser$Mode.class
@@ -62,6 +65,7 @@ lk\tfc\dlblotterydraw\DrawScreen$13.class
 lk\tfc\dlblotterydraw\Main$1.class
 swing\shadow\util\RippleEffect.class
 lk\tfc\dlblotterydraw\DrawScreen$3.class
+lk\tfc\dlblotterydraw\SecondChance$13.class
 lk\tfc\dlblotterydraw\DrawScreen$46.class
 lk\tfc\dlblotterydraw\DrawScreen$56.class
 lk\tfc\dlblotterydraw\DrawScreen$66.class
@@ -107,6 +111,7 @@ lk\tfc\dlblotterydraw\DrawScreen$9.class
 lk\tfc\dlblotterydraw\ValidateForm.class
 lk\tfc\dlblotterydraw\DrawScreen$28.class
 lk\tfc\dlblotterydraw\SecondChance$5.class
+lk\tfc\dlblotterydraw\SecondChance$12.class
 lk\tfc\dlblotterydraw\DrawScreen$57.class
 lk\tfc\dlblotterydraw\DrawScreen$62.class
 lk\tfc\dlblotterydraw\DrawScreen$22.class

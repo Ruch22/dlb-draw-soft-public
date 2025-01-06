@@ -13,6 +13,7 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
 		<box>
 			<pen lineWidth="0.5" lineColor="#000000"/>
@@ -73,11 +74,21 @@
 		<parameter name="ticket_code" class="java.lang.String"/>
 		<parameter name="draw_no" class="java.lang.String"/>
 		<queryString>
-			<![CDATA[{call lottery_new.rpt_get_winners($P{ticket_code}, $P{draw_no})}]]>
+			<![CDATA[{call lottery_new.special_rpt_get_winners($P{ticket_code}, $P{draw_no})}]]>
 		</queryString>
+		<field name="known_name" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="known_name"/>
+			<property name="com.jaspersoft.studio.field.label" value="known_name"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="games"/>
+		</field>
 		<field name="prize_tier" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="prize_tier"/>
 			<property name="com.jaspersoft.studio.field.label" value="prize_tier"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+		</field>
+		<field name="prize_description" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="prize_description"/>
+			<property name="com.jaspersoft.studio.field.label" value="prize_description"/>
 			<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
 		</field>
 		<field name="prize_value" class="java.lang.Double">
@@ -85,22 +96,62 @@
 			<property name="com.jaspersoft.studio.field.label" value="prize_value"/>
 			<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
 		</field>
+		<field name="draw_time" class="java.time.LocalDateTime">
+			<property name="com.jaspersoft.studio.field.name" value="draw_time"/>
+			<property name="com.jaspersoft.studio.field.label" value="draw_time"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
 		<field name="today_super" class="java.lang.Double">
 			<property name="com.jaspersoft.studio.field.name" value="today_super"/>
 			<property name="com.jaspersoft.studio.field.label" value="today_super"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
+		<field name="draw_no" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="draw_no"/>
+			<property name="com.jaspersoft.studio.field.label" value="draw_no"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
+		<field name="draw_date" class="java.sql.Date">
+			<property name="com.jaspersoft.studio.field.name" value="draw_date"/>
+			<property name="com.jaspersoft.studio.field.label" value="draw_date"/>
 			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
 		</field>
 		<field name="agent_code" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="agent_code"/>
 			<property name="com.jaspersoft.studio.field.label" value="agent_code"/>
 		</field>
+		<field name="ticket_no" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ticket_no"/>
+			<property name="com.jaspersoft.studio.field.label" value="ticket_no"/>
+		</field>
+		<field name="agent_name_en" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_name_en"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_name_en"/>
+		</field>
 		<field name="agent_name_sin_ttf" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="agent_name_sin_ttf"/>
 			<property name="com.jaspersoft.studio.field.label" value="agent_name_sin_ttf"/>
 		</field>
+		<field name="agent_name_tm" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_name_tm"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_name_tm"/>
+		</field>
+		<field name="agent_adrs_en" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_en"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_en"/>
+		</field>
 		<field name="agent_adrs_sin_ttf" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_sin_ttf"/>
 			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_sin_ttf"/>
+		</field>
+		<field name="agent_adrs_tm" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_tm"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_tm"/>
+		</field>
+		<field name="district_sin_ttf" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="district_sin_ttf"/>
+			<property name="com.jaspersoft.studio.field.label" value="district_sin_ttf"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="districts"/>
 		</field>
 		<group name="prize_tier">
 			<groupExpression><![CDATA[$F{prize_tier}]]></groupExpression>
@@ -111,7 +162,7 @@
 	<parameter name="f_type" class="java.lang.Integer"/>
 	<parameter name="d_type" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[{call lottery_new.rpt_get_winners($P{ticket_code}, $P{draw_no})}]]>
+		<![CDATA[{call lottery_new.special_rpt_get_winners($P{ticket_code}, $P{draw_no})}]]>
 	</queryString>
 	<field name="known_name" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="known_name"/>
@@ -193,6 +244,11 @@
 		<property name="com.jaspersoft.studio.field.label" value="agent_adrs_tm"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
 	</field>
+	<field name="district_sin_ttf" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="district_sin_ttf"/>
+		<property name="com.jaspersoft.studio.field.label" value="district_sin_ttf"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="districts"/>
+	</field>
 	<field name="operator" class="java.lang.String"/>
 	<variable name="prize_sJack" class="java.lang.String" calculation="Highest">
 		<variableExpression><![CDATA[$F{today_super}]]></variableExpression>
@@ -243,48 +299,61 @@
 								<textField>
 									<reportElement x="0" y="0" width="35" height="27" uuid="20863ef7-79dc-4600-8635-c4720502b22f"/>
 									<textElement>
-										<font size="12"/>
+										<font size="10"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$V{prize_tier_COUNT}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="60" uuid="0e014015-f421-4bbb-9e85-3bd77fa4a7dc">
+						<jr:column width="50" uuid="0e014015-f421-4bbb-9e85-3bd77fa4a7dc">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="55" height="27" uuid="75329f98-f685-4063-a289-241d0e32c20c"/>
+									<reportElement x="0" y="0" width="45" height="27" uuid="75329f98-f685-4063-a289-241d0e32c20c"/>
 									<textElement textAlignment="Left">
-										<font fontName="Times New Roman" size="14"/>
+										<font fontName="Times New Roman" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_code}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="131fd3c7-0405-44de-a1a5-884a9994f4bd">
+						<jr:column width="170" uuid="131fd3c7-0405-44de-a1a5-884a9994f4bd">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="d33c0775-4345-4820-bd2d-1bd698f544d5"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="d33c0775-4345-4820-bd2d-1bd698f544d5"/>
 									<textElement>
-										<font fontName="FMAbhaya" size="14"/>
+										<font fontName="FMAbhaya" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_name_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="236" uuid="1b131b06-367a-4755-bca1-d1a75d222f6d">
+						<jr:column width="180" uuid="1b131b06-367a-4755-bca1-d1a75d222f6d">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="231" height="27" uuid="47f8b45a-6d58-43d7-91c7-064e073ba18c"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="47f8b45a-6d58-43d7-91c7-064e073ba18c"/>
 									<textElement>
-										<font fontName="FMAbhaya" size="14"/>
+										<font fontName="FMAbhaya" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="76" uuid="c8d9f49d-9f92-4fd4-8cbc-c9a1cad2ac69">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table 1_TD" height="30">
+								<box topPadding="3" leftPadding="5"/>
+								<textField>
+									<reportElement x="0" y="0" width="71" height="27" uuid="0dcb646a-ce61-4081-9955-50c0a2e69b25"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -336,48 +405,61 @@
 								<textField>
 									<reportElement x="0" y="0" width="35" height="27" uuid="2c72c0ec-c318-4cbc-9eb1-5e8c6cbc6d7e"/>
 									<textElement textAlignment="Left">
-										<font size="12"/>
+										<font size="10"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$V{prize_tier_COUNT}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="60" uuid="be6b3e62-2a85-408c-98d6-e28d4cfad456">
+						<jr:column width="50" uuid="be6b3e62-2a85-408c-98d6-e28d4cfad456">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5" bottomPadding="0" rightPadding="0"/>
 								<textField>
-									<reportElement x="0" y="0" width="55" height="27" uuid="08afc63a-a50e-40d0-8cd2-c2eee6c229dc"/>
+									<reportElement x="0" y="0" width="45" height="27" uuid="08afc63a-a50e-40d0-8cd2-c2eee6c229dc"/>
 									<textElement textAlignment="Left">
-										<font fontName="Times New Roman" size="14"/>
+										<font fontName="Times New Roman" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_code}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="db14263e-67b2-40e3-9701-c34761a50235">
+						<jr:column width="170" uuid="db14263e-67b2-40e3-9701-c34761a50235">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5" rightPadding="0"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="ad1a9ecd-c1bd-4254-9ed1-794700162c63"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="ad1a9ecd-c1bd-4254-9ed1-794700162c63"/>
 									<textElement>
-										<font fontName="FMAbhaya" size="14"/>
+										<font fontName="FMAbhaya" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_name_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="236" uuid="51a7a883-ad4a-4f23-9cbc-7542580373ea">
+						<jr:column width="180" uuid="51a7a883-ad4a-4f23-9cbc-7542580373ea">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5" rightPadding="0"/>
 								<textField>
-									<reportElement x="0" y="0" width="231" height="27" uuid="fa1f2ae4-35fb-4c06-8619-8857b1ef77a8"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="fa1f2ae4-35fb-4c06-8619-8857b1ef77a8"/>
 									<textElement>
-										<font fontName="FMAbhaya" size="14"/>
+										<font fontName="FMAbhaya" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="76" uuid="338bc963-c1dc-47ac-9947-ececc78a9f63">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table 1_TD" height="30">
+								<textField>
+									<reportElement x="0" y="0" width="76" height="30" uuid="c905e50b-07d1-4ed6-9efc-372577e086e5"/>
+									<box topPadding="3" leftPadding="5"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -390,17 +472,17 @@
 		</groupHeader>
 	</group>
 	<group name="grpSecond">
-		<groupExpression><![CDATA[$F{prize_tier}.equals("10")]]></groupExpression>
+		<groupExpression><![CDATA[$F{prize_tier}.equals("11")]]></groupExpression>
 		<groupHeader>
 			<band height="76">
-				<printWhenExpression><![CDATA[$F{prize_tier}.equals("10")]]></printWhenExpression>
+				<printWhenExpression><![CDATA[$F{prize_tier}.equals("11")]]></printWhenExpression>
 				<componentElement>
 					<reportElement x="17" y="34" width="516" height="31" uuid="f43f4b99-1641-4dc0-a3c2-42fc7ee3632f">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
 						<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
-						<printWhenExpression><![CDATA[$F{prize_tier}.equals("10")]]></printWhenExpression>
+						<printWhenExpression><![CDATA[$F{prize_tier}.equals("11")]]></printWhenExpression>
 					</reportElement>
 					<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 						<datasetRun subDataset="subDs" uuid="d5616efb-8911-4b4d-a1ab-7202a3bd1daf">
@@ -422,53 +504,66 @@
 								<textField>
 									<reportElement x="0" y="0" width="35" height="27" uuid="a8b6ddf2-fc76-41ff-b488-041e8b45557d"/>
 									<textElement>
-										<font size="12"/>
+										<font size="10"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$V{prize_tier_COUNT}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="60" uuid="9ac1a493-d6b0-47f5-87c6-422ced07a975">
+						<jr:column width="50" uuid="9ac1a493-d6b0-47f5-87c6-422ced07a975">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="55" height="27" uuid="18dc94d9-53e1-4460-a78a-c638d90f599f"/>
+									<reportElement x="0" y="0" width="45" height="27" uuid="18dc94d9-53e1-4460-a78a-c638d90f599f"/>
 									<textElement textAlignment="Left">
-										<font fontName="Times New Roman" size="14"/>
+										<font fontName="Times New Roman" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_code}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="3a344512-c51c-4c1e-a6c5-5e1b0a639c98">
+						<jr:column width="170" uuid="3a344512-c51c-4c1e-a6c5-5e1b0a639c98">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="bbcf6a92-56e3-4118-8f76-6a854aead8f0"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="bbcf6a92-56e3-4118-8f76-6a854aead8f0"/>
 									<textElement>
-										<font fontName="FMAbhaya" size="14"/>
+										<font fontName="FMAbhaya" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_name_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="236" uuid="dfc40a40-dd3a-4b57-adb4-556f4a42a110">
+						<jr:column width="180" uuid="dfc40a40-dd3a-4b57-adb4-556f4a42a110">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table 1_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="231" height="27" uuid="1d121527-dd75-4de5-961e-a811a3267727"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="1d121527-dd75-4de5-961e-a811a3267727"/>
 									<textElement>
-										<font fontName="FMAbhaya" size="14"/>
+										<font fontName="FMAbhaya" size="12"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
+						<jr:column width="76" uuid="8b59a6fc-3696-45d0-92fd-b7175885b5a7">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table 1_TD" height="30">
+								<box topPadding="3" leftPadding="5"/>
+								<textField>
+									<reportElement x="0" y="0" width="71" height="27" uuid="bf3c7c80-cecb-485e-89a9-cb6bcbb1b699"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="12"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
 						<jr:detail>
-							<printWhenExpression><![CDATA[$F{prize_tier}.equals("10") && $F{agent_code} != null]]></printWhenExpression>
+							<printWhenExpression><![CDATA[$F{prize_tier}.equals("11") && $F{agent_code} != null]]></printWhenExpression>
 						</jr:detail>
 					</jr:table>
 				</componentElement>
@@ -481,6 +576,9 @@
 				</textField>
 			</band>
 		</groupHeader>
+	</group>
+	<group name="grpSecond2">
+		<groupExpression><![CDATA[$F{prize_tier}.equals("11")]]></groupExpression>
 	</group>
 	<background>
 		<band splitType="Stretch"/>
@@ -545,9 +643,9 @@
 		</band>
 	</columnFooter>
 	<pageFooter>
-		<band height="242" splitType="Stretch">
+		<band height="171" splitType="Stretch">
 			<staticText>
-				<reportElement x="17" y="70" width="100" height="30" uuid="ff9f3c62-e203-4ab6-9835-e91a069781ab">
+				<reportElement x="19" y="44" width="100" height="30" uuid="55f7d373-7cba-498b-bc51-c3faa12ae66a">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -556,7 +654,7 @@
 				<text><![CDATA[.................................. (AGM FINANCE)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="157" y="70" width="100" height="30" uuid="71cb4e38-05e7-457f-b43e-ce613794ad57">
+				<reportElement x="159" y="44" width="100" height="30" uuid="28f173a6-c90c-425a-8f84-ca942f3f695b">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -565,7 +663,7 @@
 				<text><![CDATA[.................................. (AGM MARKETING)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="297" y="70" width="100" height="30" uuid="f8934365-3dcd-4a6a-92ae-f57104b029cd">
+				<reportElement x="299" y="44" width="100" height="30" uuid="7d2dfc4b-c72f-4688-b870-6497f2dbeaf3">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -574,7 +672,7 @@
 				<text><![CDATA[.................................. (DGM FINANCE)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="437" y="70" width="100" height="30" uuid="33f91e85-3af9-4129-a804-1efb9a05ff79">
+				<reportElement x="439" y="44" width="100" height="30" uuid="a742a422-f239-4eda-91c9-21901f16724a">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -583,7 +681,7 @@
 				<text><![CDATA[.................................. (DGM MARKETING)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="147" y="183" width="110" height="30" uuid="08973f99-763b-48bc-9646-a56bef010302">
+				<reportElement x="149" y="122" width="110" height="30" uuid="7c6a2c35-d7a3-4e6c-81c2-59cb0fa9af96">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -592,7 +690,7 @@
 				<text><![CDATA[.................................. (GENERAL MANAGER)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="297" y="183" width="110" height="30" uuid="9654efe2-0315-42dc-8fe2-51fbb73d0312">
+				<reportElement x="299" y="122" width="110" height="30" uuid="c9abe803-09de-44d7-a02a-7d0095da7622">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -601,10 +699,10 @@
 				<text><![CDATA[.................................. (CHAIRMAN)]]></text>
 			</staticText>
 			<line>
-				<reportElement x="-1" y="221" width="550" height="1" uuid="0600dd5e-072f-4947-8906-86d3221f141e"/>
+				<reportElement x="-1" y="155" width="550" height="1" uuid="9a4773ee-2929-438a-bc97-bfd970ae11e3"/>
 			</line>
 			<staticText>
-				<reportElement x="369" y="70" width="100" height="30" uuid="05f99fc5-26f4-4f62-8018-5ec0f4826f82">
+				<reportElement x="371" y="85" width="100" height="30" uuid="d66c06a1-d6ba-4b9a-8386-db6c7001bddb">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -613,7 +711,7 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 3)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="229" y="70" width="100" height="30" uuid="92ab33f8-fac0-4729-abe5-5ab1562129f1">
+				<reportElement x="231" y="85" width="100" height="30" uuid="2ee1eb5e-5d59-419b-9a09-54bb49a7ba8e">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -622,7 +720,7 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 2)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="89" y="70" width="100" height="30" uuid="673df729-a5bc-4919-9dd7-392adc525010">
+				<reportElement x="91" y="85" width="100" height="30" uuid="8cac0f65-3d49-4e30-a7b9-14ebaad21e1a">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -631,12 +729,12 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 1)]]></text>
 			</staticText>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="9" y="221" width="251" height="16" uuid="7c7873a2-c7e9-4186-9f1c-2035ca12cbce"/>
+				<reportElement x="9" y="155" width="267" height="16" uuid="469a7a6c-2293-4405-ad44-6ecf635e65eb"/>
 				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="291" y="222" width="253" height="16" uuid="bec23fe3-04ba-42f1-aace-014c4b670a05"/>
+				<reportElement x="290" y="155" width="253" height="16" uuid="10fcc8e5-152a-4ba5-990f-adb7a1e94451"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Computer Operator: " + $F{operator}]]></textFieldExpression>
 			</textField>

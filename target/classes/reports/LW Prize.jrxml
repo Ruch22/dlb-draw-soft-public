@@ -11,7 +11,7 @@
 	<parameter name="no4" class="java.lang.String"/>
 	<parameter name="zod" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[{call lottery_new_special.special_rpt_get_prize($P{ticket_code}, $P{draw_no})}]]>
+		<![CDATA[{call lottery_new.special_rpt_get_prize($P{ticket_code}, $P{draw_no})}]]>
 	</queryString>
 	<field name="int_game_code" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="int_game_code"/>
@@ -213,7 +213,7 @@
 		</band>
 	</columnFooter>
 	<pageFooter>
-		<band height="9" splitType="Stretch"/>
+		<band splitType="Stretch"/>
 	</pageFooter>
 	<summary>
 		<band splitType="Stretch"/>
