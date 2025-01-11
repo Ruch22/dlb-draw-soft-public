@@ -99,7 +99,16 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_prize(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_prize(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_prize(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 
@@ -289,7 +298,16 @@ public class ReportUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            CallableStatement cs = con.prepareCall("{CALL rpt_get_winners(?,?)}");
+            
+            CallableStatement cs;
+            
+            if(ticketCode.equals("LW")){
+                cs = con.prepareCall("{CALL special_rpt_get_winners(?,?)}");
+            }
+            else{
+                cs = con.prepareCall("{CALL rpt_get_winners(?,?)}");
+            }
+            
             cs.setString(1, ticketCode);
             cs.setString(2, drawNo);
 

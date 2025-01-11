@@ -1914,6 +1914,7 @@ public class DrawScreen extends javax.swing.JFrame {
             BufferedReader brSales = new BufferedReader(new InputStreamReader(new FileInputStream(outSalesFile), "UTF-8"));//sales file 
             String rlSales;
             int scCnt = 0;
+            int t = 0;
             while ((rlSales = brSales.readLine()) != null) {
                 cntSales++;
                 String[] p = rlSales.split("\\|");
@@ -2007,8 +2008,12 @@ public class DrawScreen extends javax.swing.JFrame {
                     }
                     brAgent.close();
                     //System.out.println(r[0] + " ~ " + slAgent.replace("/", ""));
+                    
+                    if(!tierCode.equals("11")){
+                        System.out.println(t++);
+                    }
+                    
                     utils.insertTempSpecialPrizeWinners(ticket_code, draw, outDrawDate, slBookNo, slTicketNo, tierCode, tierValue, slAgent.replace("/", ""), agNameEn, agAdrsEn, agNameSn, agAdrsSn, agNameTm, agAdrsTm, slTicketType, agNameSinTtf, agAdrsSinTtf, scCnt, scNo, scNo2, drawTime, opName);
-
                 }
             }
             brSales.close();
@@ -2857,6 +2862,11 @@ public class DrawScreen extends javax.swing.JFrame {
                             }
                         }
                         brAgent.close();
+                        
+                        if(!tierCode.equals("11")){
+                            System.out.println(t++);
+                        }
+                    
                         //System.out.println(r[0] + " ~ " + slAgent.replace("/", ""));
                         utils.insertPrizeWinners(ticket_code, draw, outDrawDate, slBookNo, slTicketNo, tierCode, tierValue, slAgent.replace("/", ""), agNameEn, agAdrsEn, agNameSn, agAdrsSn, agNameTm, agAdrsTm, slTicketType, agNameSinTtf, agAdrsSinTtf);
 
@@ -3244,7 +3254,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 txtSideNote.setText(txtSideNote.getText() + "\n" + "File generation ended...");
 
                 //moving files
-                //moveFiles(ticket_code, draw, drawDate, dirName, logDir, testPath, livePath, isSuperJackpot, todaySuper, addPrize, rsGame.getDouble("base_super"));
+                moveFiles(ticket_code, draw, drawDate, dirName, logDir, testPath, livePath, isSuperJackpot, todaySuper, addPrize, rsGame.getDouble("base_super"));
 
                 System.out.println("File generation end - " + LocalDateTime.now());
 

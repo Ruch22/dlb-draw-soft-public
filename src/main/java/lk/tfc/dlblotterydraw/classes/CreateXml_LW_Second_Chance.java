@@ -201,6 +201,7 @@ public class CreateXml_LW_Second_Chance {
             prize22.appendChild(document.adoptNode(pCount22));
             prize22.appendChild(document.adoptNode(pGame22));
 
+            /*
             //agents            
             if (spc2Cnt > 0) {
                 while (rsWinSpc2 != null && rsWinSpc2.next()) {
@@ -241,7 +242,7 @@ public class CreateXml_LW_Second_Chance {
 
                     prize22.appendChild(document.adoptNode(pAgent));
                 }
-            }
+            }*/
             results.appendChild(document.adoptNode(prize22));
             
             
