@@ -68,6 +68,8 @@ public class DrawScreen extends javax.swing.JFrame {
     boolean isNosValid = false;
     boolean isLiveSaved = false;
     String liveOperator = "";
+    
+    boolean processing = false;
 
     public DrawScreen() {
         initComponents();
@@ -1392,14 +1394,20 @@ public class DrawScreen extends javax.swing.JFrame {
     }//GEN-LAST:event_txtPayoutActionPerformed
 
     private void btnCalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalActionPerformed
-        int res = saveOperator();
+        if(processing){
+            JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+        }
+        else{
+            processing = true;
+            int res = saveOperator();
 
-        if ((isLive && res == 1) || (!isLive)) {
-            ValidateForm valForm = new ValidateForm(this);
-            String ticCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-            valForm.setValues(ticCode, txtlotNo1.getText(), txtlotNo2.getText(), txtlotNo3.getText(), txtlotNo4.getText(), cmbSign.getSelectedItem().toString(), cmbLetter.getSelectedItem().toString(), txtSuperNO.getText(), txtSChance.getText().trim().replace(" ", ""), txtSChance2.getText().trim().replace(" ", ""));
-            valForm.setLocationRelativeTo(null);
-            valForm.setVisible(true);
+            if ((isLive && res == 1) || (!isLive)) {
+                ValidateForm valForm = new ValidateForm(this);
+                String ticCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                valForm.setValues(ticCode, txtlotNo1.getText(), txtlotNo2.getText(), txtlotNo3.getText(), txtlotNo4.getText(), cmbSign.getSelectedItem().toString(), cmbLetter.getSelectedItem().toString(), txtSuperNO.getText(), txtSChance.getText().trim().replace(" ", ""), txtSChance2.getText().trim().replace(" ", ""));
+                valForm.setLocationRelativeTo(null);
+                valForm.setVisible(true);
+            }
         }
     }//GEN-LAST:event_btnCalActionPerformed
 
@@ -1469,6 +1477,9 @@ public class DrawScreen extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(rootPane, "Duplicate numbers found. Please check.", "Duplicates", JOptionPane.ERROR_MESSAGE);
             } 
             else if (n1val == 1 && n2val == 1 && n3val == 1 && n4val == 1) {
+                
+                processing = true;
+                
                 String dbNum1 = num1;
                 String dbNum2 = num2;
                 String dbNum3 = num3;
@@ -1571,6 +1582,7 @@ public class DrawScreen extends javax.swing.JFrame {
                                 prgBar.setValue(10);
                                 prgBar.setString("10%");
                                 txtSideNote.setText("PLEASE WAIT..!");
+                                btnCal.setEnabled(false);
                                 btnCal.setBackground(Color.YELLOW);
                                 btnCal.setForeground(Color.BLACK);
                                 btnCal.setText("Wait..");
@@ -1580,16 +1592,20 @@ public class DrawScreen extends javax.swing.JFrame {
                             @Override
                             protected void done() {
                                 try {
+                                    processing = false;
                                     String result = get();
                                     prgBar.setValue(100);
                                     prgBar.setString("100%");
                                     txtResult.setText(result);
+                                    btnCal.setEnabled(false);
                                     btnCal.setBackground(new Color(204, 255, 204));
                                     btnCal.setForeground(Color.BLACK);
                                     btnCal.setText("Calculate");
                                     JOptionPane.showMessageDialog(rootPane, result, "STATUS", JOptionPane.INFORMATION_MESSAGE);
                                 } catch (Exception e) {
+                                    processing = false;
                                     txtSideNote.setText(txtSideNote.getText() + "\n" + e.getMessage());
+                                    btnCal.setEnabled(false);
                                     e.printStackTrace();
                                     JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
                                 }
@@ -1597,28 +1613,36 @@ public class DrawScreen extends javax.swing.JFrame {
                         }.execute();
                     }
                 } else {
+                    processing = false;
                     btnCal.setBackground(new Color(204, 255, 204));
                     btnCal.setForeground(Color.BLACK);
                     btnCal.setText("Calculate");
                     txtSideNote.setText("");
+                    btnCal.setEnabled(true);
                     JOptionPane.showMessageDialog(rootPane, "One or more files does not exist. Please make sure below file(s) available.\n\n" + flError, "File No Found", JOptionPane.ERROR_MESSAGE);
                 }
             } else {
+                processing = false;
                 btnCal.setBackground(new Color(204, 255, 204));
                 btnCal.setForeground(Color.BLACK);
                 btnCal.setText("Calculate");
+                btnCal.setEnabled(true);
                 JOptionPane.showMessageDialog(rootPane, "Please check the input numbers again.", "Validate numbers", JOptionPane.ERROR_MESSAGE);
             }
         } catch (SQLException ex) {
+            processing = false;
             btnCal.setBackground(new Color(204, 255, 204));
             btnCal.setForeground(Color.BLACK);
             btnCal.setText("Calculate");
+            btnCal.setEnabled(true);
             txtSideNote.setText(txtSideNote.getText() + "\n" + ex.getMessage());
             Logger.getLogger(DrawScreen.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
+            processing = false;
             btnCal.setBackground(new Color(204, 255, 204));
             btnCal.setForeground(Color.BLACK);
             btnCal.setText("Calculate");
+            btnCal.setEnabled(true);
             txtSideNote.setText(txtSideNote.getText() + "\n" + ex.getMessage());
             Logger.getLogger(DrawScreen.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -1915,6 +1939,7 @@ public class DrawScreen extends javax.swing.JFrame {
             String rlSales;
             int scCnt = 0;
             int t = 0;
+            int ts1 = 0;
             while ((rlSales = brSales.readLine()) != null) {
                 cntSales++;
                 String[] p = rlSales.split("\\|");
@@ -2012,7 +2037,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     if(!tierCode.equals("11")){
                         System.out.println(t++);
                     }
-                    
+                                        
                     utils.insertTempSpecialPrizeWinners(ticket_code, draw, outDrawDate, slBookNo, slTicketNo, tierCode, tierValue, slAgent.replace("/", ""), agNameEn, agAdrsEn, agNameSn, agAdrsSn, agNameTm, agAdrsTm, slTicketType, agNameSinTtf, agAdrsSinTtf, scCnt, scNo, scNo2, drawTime, opName);
                 }
             }
@@ -5236,27 +5261,41 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnCalSecChanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalSecChanceActionPerformed
         try {
-            new SwingWorker<String, Void>() {
-                @Override
-                protected String doInBackground() throws Exception {
-                    return calculateLWSecChance();
-                }
-
-                @Override
-                protected void done() {
-                    try {
-                        String result = get();
-                        prgBar.setValue(100);
-                        prgBar.setString("100%");
-                        txtResult.setText(result);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                        JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                processing = true;
+                btnCalSecChance.setEnabled(false);
+                    
+                new SwingWorker<String, Void>() {
+                    @Override
+                    protected String doInBackground() throws Exception {
+                        return calculateLWSecChance();
                     }
-                }
-            }.execute();
+
+                    @Override
+                    protected void done() {
+                        try {
+                            processing = false;
+                            btnCalSecChance.setEnabled(true);
+                            String result = get();
+                            prgBar.setValue(100);
+                            prgBar.setString("100%");
+                            txtResult.setText(result);
+                        } catch (Exception e) {
+                            processing = false;
+                            btnCalSecChance.setEnabled(true);
+                            e.printStackTrace();
+                            JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                }.execute();
+            }
         } catch (Exception e) {
+            processing = false;
             txtSideNote.setText("");
+            btnCalSecChance.setEnabled(true);
             JOptionPane.showMessageDialog(rootPane, "Error when processing the Second Chance winners", "Error", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnCalSecChanceActionPerformed
@@ -5544,41 +5583,45 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void button25ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button25ActionPerformed
         try {
-            if (isLive) {
-
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                String dirDate = new SimpleDateFormat("dd_MM_yyyy").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
-                }
-                /*
-                Reports reports = new Reports();
-                ResultSet rsResultSheet = rptUtils.getSlbcReportDetails(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 1);
-                reports.compileReport(ticketCode + " SLBC Report", "", "", rsResultSheet, param, true, false, false);
-                 */
-
-                String directoryPath = "C:\\DLB\\Live\\" + ticketCode + "\\" + draw;
-                File directory = new File(directoryPath);
-                File[] folders = directory.listFiles(File::isDirectory);
-                if (folders == null || folders.length == 0) {
-                    JOptionPane.showMessageDialog(rootPane, "Directory Not Found");
-                } else {
-                    if (Desktop.isDesktopSupported()) {
-                        String rptPath = directoryPath + "\\" + ticketCode + "_" + draw + "_" + dirDate + "_BAK" + "\\" + ticketCode + "_" + draw + "_" + "SLBC_REPORTS.PDF";
-                        System.out.println(rptPath);
-                        File pdf = new File(rptPath);
-
-                        Desktop.getDesktop().open(pdf);
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    String dirDate = new SimpleDateFormat("dd_MM_yyyy").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
                     }
-                }
+                    /*
+                    Reports reports = new Reports();
+                    ResultSet rsResultSheet = rptUtils.getSlbcReportDetails(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    reports.compileReport(ticketCode + " SLBC Report", "", "", rsResultSheet, param, true, false, false);
+                     */
 
-            } else {
-                viewTestReportsFromDir("SLBC_REPORTS");
+                    String directoryPath = "C:\\DLB\\Live\\" + ticketCode + "\\" + draw;
+                    File directory = new File(directoryPath);
+                    File[] folders = directory.listFiles(File::isDirectory);
+                    if (folders == null || folders.length == 0) {
+                        JOptionPane.showMessageDialog(rootPane, "Directory Not Found");
+                    } else {
+                        if (Desktop.isDesktopSupported()) {
+                            String rptPath = directoryPath + "\\" + ticketCode + "_" + draw + "_" + dirDate + "_BAK" + "\\" + ticketCode + "_" + draw + "_" + "SLBC_REPORTS.PDF";
+                            System.out.println(rptPath);
+                            File pdf = new File(rptPath);
+
+                            Desktop.getDesktop().open(pdf);
+                        }
+                    }
+
+                } else {
+                    viewTestReportsFromDir("SLBC_REPORTS");
+                }
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5586,23 +5629,28 @@ public class DrawScreen extends javax.swing.JFrame {
     }//GEN-LAST:event_button25ActionPerformed
 
     private void btnAdminSummaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminSummaryActionPerformed
-        try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+        try {            
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsMainDraw = rptUtils.getMainDrawDetails(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 0);
+                    param.put("d_type", isLive ? "L" : "T");
+                    reports.compileReport(ticketCode + " Draw Summary", "", "", rsMainDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("DRAW_SUMMARY_ADMIN");
                 }
-                Reports reports = new Reports();
-                ResultSet rsMainDraw = rptUtils.getMainDrawDetails(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 0);
-                param.put("d_type", isLive ? "L" : "T");
-                reports.compileReport(ticketCode + " Draw Summary", "", "", rsMainDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("DRAW_SUMMARY_ADMIN");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5611,56 +5659,61 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnAdminSpecialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminSpecialActionPerformed
         try {
-            String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-            String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-            ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-            String strwinc = lblScWinners.getText();
-            int spcNewWc = 0;
-            int spcCnt = 0;
-            int spcTempCnt = 0;
-            String spcNo = txtSChance.getText().trim().replace(" ", "");
-
-            String draw = "";
-            String drawCur = txtDrawNo.getText();
-            System.out.println(drawCur);
-            while (rsLast != null && rsLast.next()) {
-                draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
             }
-            Reports reports = new Reports();
-            ResultSet rsSpcCnt = rptUtils.getAllLotSummary(ticketCode, draw);
-            ResultSet rsSpcDraw = rptUtils.getAllLotSummary(ticketCode, draw);
+            else{
+                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                String strwinc = lblScWinners.getText();
+                int spcNewWc = 0;
+                int spcCnt = 0;
+                int spcTempCnt = 0;
+                String spcNo = txtSChance.getText().trim().replace(" ", "");
 
-            while (rsSpcCnt != null && rsSpcCnt.next()) {
-                spcCnt++;
-            }
+                String draw = "";
+                String drawCur = txtDrawNo.getText();
+                System.out.println(drawCur);
+                while (rsLast != null && rsLast.next()) {
+                    draw = rsLast.getString("draw_no");
+                }
+                Reports reports = new Reports();
+                ResultSet rsSpcCnt = rptUtils.getAllLotSummary(ticketCode, draw);
+                ResultSet rsSpcDraw = rptUtils.getAllLotSummary(ticketCode, draw);
 
-            HashMap<String, Object> param = new HashMap<>();
-            param.put("f_type", 0);
-            param.put("d_type", isLive ? "L" : "T");
-            param.put("ticket_code", ticketCode);
-            param.put("draw_no", draw);
-            param.put("draw_date", drawDate);
-
-            if (spcCnt == 0) {
-                //temp winners
-                ResultSet rsSpcDrawTempCnt = rptUtils.getLatestTempSpecialDrawWinners(ticketCode, drawDate, drawCur);
-                while (rsSpcDrawTempCnt != null && rsSpcDrawTempCnt.next()) {
-                    spcTempCnt = rsSpcDrawTempCnt.getInt("count");
-                    spcNo = rsSpcDrawTempCnt.getString("special_no");
-                    param.put("spc_count", spcTempCnt);
+                while (rsSpcCnt != null && rsSpcCnt.next()) {
+                    spcCnt++;
                 }
 
-                if (spcTempCnt > 0) {
-                    ResultSet rsSpcDrawTemp = rptUtils.getTempSpecialDrawWinners(ticketCode, drawDate, drawCur, spcTempCnt);
-                    reports.compileReport(ticketCode + " Special Summary Temp", "", "", rsSpcDrawTemp, param, true, false, false);
-                } else if (spcTempCnt == 0 && !isLive) {
-                    viewTestReportsFromDir("SPECIAL_SUMMARY_ADMIN");
-                }
-            } else {
-                if (isLive) {
-                    reports.compileReport(ticketCode + " Special Summary", "", "", rsSpcDraw, param, true, false, false);
+                HashMap<String, Object> param = new HashMap<>();
+                param.put("f_type", 0);
+                param.put("d_type", isLive ? "L" : "T");
+                param.put("ticket_code", ticketCode);
+                param.put("draw_no", draw);
+                param.put("draw_date", drawDate);
+
+                if (spcCnt == 0) {
+                    //temp winners
+                    ResultSet rsSpcDrawTempCnt = rptUtils.getLatestTempSpecialDrawWinners(ticketCode, drawDate, drawCur);
+                    while (rsSpcDrawTempCnt != null && rsSpcDrawTempCnt.next()) {
+                        spcTempCnt = rsSpcDrawTempCnt.getInt("count");
+                        spcNo = rsSpcDrawTempCnt.getString("special_no");
+                        param.put("spc_count", spcTempCnt);
+                    }
+
+                    if (spcTempCnt > 0) {
+                        ResultSet rsSpcDrawTemp = rptUtils.getTempSpecialDrawWinners(ticketCode, drawDate, drawCur, spcTempCnt);
+                        reports.compileReport(ticketCode + " Special Summary Temp", "", "", rsSpcDrawTemp, param, true, false, false);
+                    } else if (spcTempCnt == 0 && !isLive) {
+                        viewTestReportsFromDir("SPECIAL_SUMMARY_ADMIN");
+                    }
                 } else {
-                    viewTestReportsFromDir("SPECIAL_SUMMARY_ADMIN");
+                    if (isLive) {
+                        reports.compileReport(ticketCode + " Special Summary", "", "", rsSpcDraw, param, true, false, false);
+                    } else {
+                        viewTestReportsFromDir("SPECIAL_SUMMARY_ADMIN");
+                    }
                 }
             }
         } catch (Exception e) {
@@ -5670,24 +5723,29 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnAdminWinnersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminWinnersActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsWinner = rptUtils.getWinners(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 0);
+                    param.put("d_type", isLive ? "L" : "T");
+                    param.put("ticket_code", ticketCode);
+                    param.put("draw_no", draw);
+                    reports.compileReport(ticketCode + " Winners", "", "", rsWinner, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("SINHALA_ADMIN");
                 }
-                Reports reports = new Reports();
-                ResultSet rsWinner = rptUtils.getWinners(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 0);
-                param.put("d_type", isLive ? "L" : "T");
-                param.put("ticket_code", ticketCode);
-                param.put("draw_no", draw);
-                reports.compileReport(ticketCode + " Winners", "", "", rsWinner, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("SINHALA_ADMIN");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5696,22 +5754,27 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnAdminPrintResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminPrintResultActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsAllDraw = rptUtils.getAllLotSummary(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 0);
+                    param.put("d_type", isLive ? "L" : "T");
+                    reports.compileReport(ticketCode + " All Draw", "", "", rsAllDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("MAIN_DRAW_ADMIN");
                 }
-                Reports reports = new Reports();
-                ResultSet rsAllDraw = rptUtils.getAllLotSummary(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 0);
-                param.put("d_type", isLive ? "L" : "T");
-                reports.compileReport(ticketCode + " All Draw", "", "", rsAllDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("MAIN_DRAW_ADMIN");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5720,22 +5783,28 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnAdminEResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminEResultActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsEDraw = rptUtils.getElotSummary(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 0);
+                    param.put("d_type", isLive ? "L" : "T");
+                    reports.compileReport(ticketCode + " E Draw", "", "", rsEDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("E_MAIN_ADMIN");
                 }
-                Reports reports = new Reports();
-                ResultSet rsEDraw = rptUtils.getElotSummary(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 0);
-                param.put("d_type", isLive ? "L" : "T");
-                reports.compileReport(ticketCode + " E Draw", "", "", rsEDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("E_MAIN_ADMIN");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5756,110 +5825,10 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnPanelSpAgentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelSpAgentActionPerformed
         try {
-            String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-            String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-            ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-            String draw = "";
-            while (rsLast != null && rsLast.next()) {
-                draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
             }
-            Reports reports = new Reports();
-            ResultSet rsWinner = rptUtils.getWinners(ticketCode, draw);
-            HashMap<String, Object> param = new HashMap<>();
-            param.put("f_type", 1);
-            param.put("d_type", isLive ? "L" : "T");
-            reports.compileReport(ticketCode + " Special Summary", "", "", rsWinner, param, true, false, false);
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
-        }
-    }//GEN-LAST:event_btnPanelSpAgentActionPerformed
-
-    private void btnPanelSpecialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelSpecialActionPerformed
-        try {
-            String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-            String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-            ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-            String strwinc = lblScWinners.getText();
-            int spcNewWc = 0;
-            int spcCnt = 0;
-            int spcTempCnt = 0;
-            String spcNo = txtSChance.getText().trim().replace(" ", "");
-
-            String draw = "";
-            String drawCur = txtDrawNo.getText();
-            System.out.println(drawCur);
-            while (rsLast != null && rsLast.next()) {
-                draw = rsLast.getString("draw_no");
-            }
-            Reports reports = new Reports();
-            ResultSet rsSpcCnt = rptUtils.getAllLotSummary(ticketCode, draw);
-            ResultSet rsSpcDraw = rptUtils.getAllLotSummary(ticketCode, draw);
-
-            while (rsSpcCnt != null && rsSpcCnt.next()) {
-                spcCnt++;
-            }
-
-            String rptDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-            HashMap<String, Object> param = new HashMap<>();
-            param.put("f_type", 1);
-            param.put("d_type", isLive ? "L" : "T");
-
-            if (spcCnt == 0) {
-                //temp winners
-                ResultSet rsSpcDrawTempCnt = rptUtils.getLatestTempSpecialDrawWinners(ticketCode, drawDate, drawCur);
-                while (rsSpcDrawTempCnt != null && rsSpcDrawTempCnt.next()) {
-                    spcTempCnt = rsSpcDrawTempCnt.getInt("count");
-                    spcNo = rsSpcDrawTempCnt.getString("special_no");
-
-                    param.put("spc_count", spcTempCnt);
-                }
-
-                if (spcTempCnt > 0) {
-                    ResultSet rsSpcDrawTemp = rptUtils.getTempSpecialDrawWinners(ticketCode, drawDate, drawCur, spcTempCnt);
-
-                    reports.compileReport(ticketCode + " Special Summary Temp", "", "", rsSpcDrawTemp, param, true, false, false);
-                } else if (spcTempCnt == 0 && !isLive) {
-                    viewTestReportsFromDir("SPECIAL_SUMMARY_PANEL");
-                }
-            } else {
-                if (isLive) {
-                    reports.compileReport(ticketCode + " Special Summary", "", "", rsSpcDraw, param, true, false, false);
-                } else {
-                    viewTestReportsFromDir("SPECIAL_SUMMARY_PANEL");
-                }
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
-        }
-    }//GEN-LAST:event_btnPanelSpecialActionPerformed
-
-    private void btnMediaReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMediaReportActionPerformed
-        try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
-                }
-                Reports reports = new Reports();
-                ResultSet rsResultSheet = rptUtils.getResultSheetDetails(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 1);
-                param.put("d_type", isLive ? "L" : "T");
-                reports.compileReport(ticketCode + " Result Sheet", "", "", rsResultSheet, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("RESULT_SHEET");
-            }
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
-        }
-    }//GEN-LAST:event_btnMediaReportActionPerformed
-
-    private void btnPanelWinnersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelWinnersActionPerformed
-        try {
-            if (isLive) {
+            else{
                 String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
                 String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
                 ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
@@ -5872,11 +5841,131 @@ public class DrawScreen extends javax.swing.JFrame {
                 HashMap<String, Object> param = new HashMap<>();
                 param.put("f_type", 1);
                 param.put("d_type", isLive ? "L" : "T");
-                param.put("ticket_code", ticketCode);
-                param.put("draw_no", draw);
-                reports.compileReport(ticketCode + " Winners", "", "", rsWinner, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("SINHALA_PANEL");
+                reports.compileReport(ticketCode + " Special Summary", "", "", rsWinner, param, true, false, false);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnPanelSpAgentActionPerformed
+
+    private void btnPanelSpecialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelSpecialActionPerformed
+        try {
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                String strwinc = lblScWinners.getText();
+                int spcNewWc = 0;
+                int spcCnt = 0;
+                int spcTempCnt = 0;
+                String spcNo = txtSChance.getText().trim().replace(" ", "");
+
+                String draw = "";
+                String drawCur = txtDrawNo.getText();
+                System.out.println(drawCur);
+                while (rsLast != null && rsLast.next()) {
+                    draw = rsLast.getString("draw_no");
+                }
+                Reports reports = new Reports();
+                ResultSet rsSpcCnt = rptUtils.getAllLotSummary(ticketCode, draw);
+                ResultSet rsSpcDraw = rptUtils.getAllLotSummary(ticketCode, draw);
+
+                while (rsSpcCnt != null && rsSpcCnt.next()) {
+                    spcCnt++;
+                }
+
+                String rptDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                HashMap<String, Object> param = new HashMap<>();
+                param.put("f_type", 1);
+                param.put("d_type", isLive ? "L" : "T");
+
+                if (spcCnt == 0) {
+                    //temp winners
+                    ResultSet rsSpcDrawTempCnt = rptUtils.getLatestTempSpecialDrawWinners(ticketCode, drawDate, drawCur);
+                    while (rsSpcDrawTempCnt != null && rsSpcDrawTempCnt.next()) {
+                        spcTempCnt = rsSpcDrawTempCnt.getInt("count");
+                        spcNo = rsSpcDrawTempCnt.getString("special_no");
+
+                        param.put("spc_count", spcTempCnt);
+                    }
+
+                    if (spcTempCnt > 0) {
+                        ResultSet rsSpcDrawTemp = rptUtils.getTempSpecialDrawWinners(ticketCode, drawDate, drawCur, spcTempCnt);
+
+                        reports.compileReport(ticketCode + " Special Summary Temp", "", "", rsSpcDrawTemp, param, true, false, false);
+                    } else if (spcTempCnt == 0 && !isLive) {
+                        viewTestReportsFromDir("SPECIAL_SUMMARY_PANEL");
+                    }
+                } else {
+                    if (isLive) {
+                        reports.compileReport(ticketCode + " Special Summary", "", "", rsSpcDraw, param, true, false, false);
+                    } else {
+                        viewTestReportsFromDir("SPECIAL_SUMMARY_PANEL");
+                    }
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnPanelSpecialActionPerformed
+
+    private void btnMediaReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMediaReportActionPerformed
+        try {
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsResultSheet = rptUtils.getResultSheetDetails(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    param.put("d_type", isLive ? "L" : "T");
+                    reports.compileReport(ticketCode + " Result Sheet", "", "", rsResultSheet, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("RESULT_SHEET");
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }//GEN-LAST:event_btnMediaReportActionPerformed
+
+    private void btnPanelWinnersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelWinnersActionPerformed
+        try {
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsWinner = rptUtils.getWinners(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    param.put("d_type", isLive ? "L" : "T");
+                    param.put("ticket_code", ticketCode);
+                    param.put("draw_no", draw);
+                    reports.compileReport(ticketCode + " Winners", "", "", rsWinner, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("SINHALA_PANEL");
+                }
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5885,24 +5974,29 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnPanelSummaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelSummaryActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsMainDraw = rptUtils.getMainDrawDetails(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    param.put("d_type", isLive ? "L" : "T");
+                    param.put("ticket_code", ticketCode);
+                    param.put("draw_no", draw);
+                    reports.compileReport(ticketCode + " Draw Summary", "", "", rsMainDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("DRAW_SUMMARY_PANEL");
                 }
-                Reports reports = new Reports();
-                ResultSet rsMainDraw = rptUtils.getMainDrawDetails(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 1);
-                param.put("d_type", isLive ? "L" : "T");
-                param.put("ticket_code", ticketCode);
-                param.put("draw_no", draw);
-                reports.compileReport(ticketCode + " Draw Summary", "", "", rsMainDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("DRAW_SUMMARY_PANEL");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5911,25 +6005,30 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnPanelPrintResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelPrintResultActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
-                }
-                Reports reports = new Reports();
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
 
-                ResultSet rsAllDraw = rptUtils.getAllLotSummary(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 1);
-                param.put("d_type", isLive ? "L" : "T");
-                param.put("ticket_code", ticketCode);
-                param.put("draw_no", draw);
-                reports.compileReport(ticketCode + " All Draw", "", "", rsAllDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("MAIN_DRAW_PANEL");
+                    ResultSet rsAllDraw = rptUtils.getAllLotSummary(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    param.put("d_type", isLive ? "L" : "T");
+                    param.put("ticket_code", ticketCode);
+                    param.put("draw_no", draw);
+                    reports.compileReport(ticketCode + " All Draw", "", "", rsAllDraw, param, true, false, false);
+                } 
+                else {
+                    viewTestReportsFromDir("MAIN_DRAW_PANEL");
+                }
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -5942,24 +6041,30 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnPanelEResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelEResultActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsEDraw = rptUtils.getElotSummary(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    param.put("d_type", isLive ? "L" : "T");
+                    param.put("ticket_code", ticketCode);
+                    param.put("draw_no", draw);
+                    reports.compileReport(ticketCode + " E Draw", "", "", rsEDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("E_MAIN_PANEL");
                 }
-                Reports reports = new Reports();
-                ResultSet rsEDraw = rptUtils.getElotSummary(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 1);
-                param.put("d_type", isLive ? "L" : "T");
-                param.put("ticket_code", ticketCode);
-                param.put("draw_no", draw);
-                reports.compileReport(ticketCode + " E Draw", "", "", rsEDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("E_MAIN_PANEL");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -6000,24 +6105,29 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnPanelPResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanelPResultActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsPDraw = rptUtils.getPlotSummary(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 1);
+                    param.put("d_type", isLive ? "L" : "T");
+                    param.put("ticket_code", ticketCode);
+                    param.put("draw_no", draw);
+                    reports.compileReport(ticketCode + " P Draw", "", "", rsPDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("PRINT_MAIN_PANEL");
                 }
-                Reports reports = new Reports();
-                ResultSet rsPDraw = rptUtils.getPlotSummary(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 1);
-                param.put("d_type", isLive ? "L" : "T");
-                param.put("ticket_code", ticketCode);
-                param.put("draw_no", draw);
-                reports.compileReport(ticketCode + " P Draw", "", "", rsPDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("PRINT_MAIN_PANEL");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -6026,22 +6136,27 @@ public class DrawScreen extends javax.swing.JFrame {
 
     private void btnAdminPResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminPResultActionPerformed
         try {
-            if (isLive) {
-                String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
-                ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
-                String draw = "";
-                while (rsLast != null && rsLast.next()) {
-                    draw = rsLast.getString("draw_no");
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                if (isLive) {
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String drawDate = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+                    ResultSet rsLast = utils.getLastActualDrawNoForToday(ticketCode, drawDate);
+                    String draw = "";
+                    while (rsLast != null && rsLast.next()) {
+                        draw = rsLast.getString("draw_no");
+                    }
+                    Reports reports = new Reports();
+                    ResultSet rsPDraw = rptUtils.getPlotSummary(ticketCode, draw);
+                    HashMap<String, Object> param = new HashMap<>();
+                    param.put("f_type", 0);
+                    param.put("d_type", isLive ? "L" : "T");
+                    reports.compileReport(ticketCode + " P Draw", "", "", rsPDraw, param, true, false, false);
+                } else {
+                    viewTestReportsFromDir("PRINT_MAIN_ADMIN");
                 }
-                Reports reports = new Reports();
-                ResultSet rsPDraw = rptUtils.getPlotSummary(ticketCode, draw);
-                HashMap<String, Object> param = new HashMap<>();
-                param.put("f_type", 0);
-                param.put("d_type", isLive ? "L" : "T");
-                reports.compileReport(ticketCode + " P Draw", "", "", rsPDraw, param, true, false, false);
-            } else {
-                viewTestReportsFromDir("PRINT_MAIN_ADMIN");
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(rootPane, "Error occured when opening the report \n\n" + e.getMessage(), "Error", JOptionPane.WARNING_MESSAGE);
@@ -6329,26 +6444,35 @@ public class DrawScreen extends javax.swing.JFrame {
             prgBar.setString("75%");
 
             try {
-                new SwingWorker<String, Void>() {
-                    @Override
-                    protected String doInBackground() throws Exception {
-                        return calculateLWSecChance();
-                    }
-
-                    @Override
-                    protected void done() {
-                        try {
-                            String result = get();
-                            prgBar.setValue(100);
-                            prgBar.setString("100%");
-                            txtResult.setText(result);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                processing = true;
+                    btnCalSecChance.setEnabled(false);
+                    
+                    new SwingWorker<String, Void>() {
+                        @Override
+                        protected String doInBackground() throws Exception {
+                            return calculateLWSecChance();
                         }
-                    }
-                }.execute();
+
+                        @Override
+                        protected void done() {
+                            try {
+                                processing = false;
+                                btnCalSecChance.setEnabled(true);
+                                String result = get();
+                                prgBar.setValue(100);
+                                prgBar.setString("100%");
+                                txtResult.setText(result);
+                            } catch (Exception e) {
+                                processing = false;
+                                btnCalSecChance.setEnabled(true);
+                                e.printStackTrace();
+                                JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                            }
+                        }
+                    }.execute();
             } catch (Exception e) {
+                processing = false;
+                btnCalSecChance.setEnabled(true);
                 txtSideNote.setText("");
                 JOptionPane.showMessageDialog(rootPane, "Error when processing the Second Chance winners", "Error", JOptionPane.ERROR_MESSAGE);
             }
