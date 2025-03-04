@@ -2906,6 +2906,9 @@ public class DrawScreen extends javax.swing.JFrame {
                 prgBar.setString("85%");
                 txtSideNote.setText(txtSideNote.getText() + "\n" + "Int Sales file reading ended...");
                 System.out.println("Int Sales file reading ended - " + LocalDateTime.now());
+                
+                //adding all counts for total
+                cntTotWin = cnt4ZodMatch + cnt4Match + cnt3ZodMatch + cnt3Match + cnt2ZodMatch + cnt2Match + cnt1ZodMatch + cnt1Match + cntZodMatch + cntScMatch + cntSc2Match; 
 
                 //**EMERGENCY**//
                 System.out.println("Actual : " + cntSales);
