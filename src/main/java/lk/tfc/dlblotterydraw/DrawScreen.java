@@ -8,6 +8,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import static java.lang.Compiler.disable;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -57,6 +58,7 @@ import lk.tfc.dlblotterydraw.classes.CreateXml_LW_Second_Chance;
 import lk.tfc.dlblotterydraw.classes.FolderToZip;
 import lk.tfc.dlblotterydraw.classes.ReportUtils;
 import lk.tfc.dlblotterydraw.classes.Reports;
+import lk.tfc.dlblotterydraw.classes.SFTPDownloader;
 import org.apache.commons.io.FileUtils;
 
 public class DrawScreen extends javax.swing.JFrame {
@@ -151,6 +153,8 @@ public class DrawScreen extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         txtSideNote = new javax.swing.JTextArea();
         prgBar = new javax.swing.JProgressBar();
+        jButton4 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
         btnSchance = new button.Button();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblWinners = new javax.swing.JTable();
@@ -227,7 +231,6 @@ public class DrawScreen extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TOPPAN - DLB DRAW SOFTWARE v15.4");
         setBackground(new java.awt.Color(255, 255, 255));
-        setPreferredSize(new java.awt.Dimension(1300, 730));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowOpened(java.awt.event.WindowEvent evt) {
@@ -319,6 +322,15 @@ public class DrawScreen extends javax.swing.JFrame {
         prgBar.setBorderPainted(false);
         prgBar.setStringPainted(true);
 
+        jButton4.setText("Live Folder");
+
+        jButton5.setText("Copy Data Files");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -327,18 +339,35 @@ public class DrawScreen extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 319, Short.MAX_VALUE)
-                    .addComponent(prgBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(prgBar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(89, 89, 89)
+                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jButton4)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(prgBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
+                .addComponent(jButton5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(prgBar, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 243, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
+            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jButton4)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
+
+        jButton5.getAccessibleContext().setAccessibleName("btnSftpCopy");
 
         btnSchance.setBackground(new java.awt.Color(102, 204, 255));
         btnSchance.setText("Special Draw");
@@ -6170,6 +6199,31 @@ public class DrawScreen extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSChance2PropertyChange
 
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+           
+        
+        SFTPDownloader sftp = new SFTPDownloader();
+
+   
+    
+
+        JOptionPane.showMessageDialog(null, "Downloading files... Please wait.", "Loading", JOptionPane.INFORMATION_MESSAGE);
+
+    try {
+        //  SFTP download methods
+        sftp.downloadFilesFromSFTP();
+        sftp.downloadAndUnzipSecondSFTP();
+
+        
+        JOptionPane.showMessageDialog(null, "All files downloaded and validated successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+    } catch (Exception ex) {
+        
+        JOptionPane.showMessageDialog(null, "Error during download process: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    
+             
+    }//GEN-LAST:event_jButton5ActionPerformed
+
     private void loadPrizingTiersTable(String lotCode) {
         try {
             DefaultTableModel model = (DefaultTableModel) tblWinners.getModel();
@@ -6811,6 +6865,8 @@ public class DrawScreen extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
+    private javax.swing.JButton jButton5;
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;

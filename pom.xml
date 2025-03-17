@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>lk.tfc</groupId>
     <artifactId>DLBLotteryDraw</artifactId>
-    <version>v15.4</version>
+    <version>v15.5</version>
     <packaging>jar</packaging>
     <build>
         <plugins>
@@ -115,6 +115,11 @@
             <artifactId>commons-io</artifactId>
             <version>2.15.1</version>
             <type>jar</type>
+        </dependency>
+        <dependency>
+           <groupId>com.jcraft</groupId>
+           <artifactId>jsch</artifactId>
+           <version>0.1.55</version>
         </dependency>
     </dependencies>
     <properties>

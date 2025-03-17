@@ -1,5 +1,6 @@
 swing\shadow\util\RippleEffect$Effect$1.class
 lk\tfc\dlblotterydraw\DrawScreen$17.class
+lk\tfc\dlblotterydraw\classes\SFTPDownloader.class
 lk\tfc\dlblotterydraw\DrawScreen$37.class
 lk\tfc\dlblotterydraw\DrawScreen$27.class
 lk\tfc\dlblotterydraw\DrawScreen$47.class
@@ -9,6 +10,7 @@ lk\tfc\dlblotterydraw\DrawScreen$64.class
 lk\tfc\dlblotterydraw\DrawScreen$7.class
 lk\tfc\dlblotterydraw\DrawScreen$24.class
 lk\tfc\dlblotterydraw\DrawScreen$44.class
+lk\tfc\dlblotterydraw\classes\SHA256sftp.class
 lk\tfc\dlblotterydraw\SecondChance$7.class
 lk\tfc\dlblotterydraw\DrawScreen$4.class
 lk\tfc\dlblotterydraw\DrawScreen$67.class
@@ -44,6 +46,7 @@ lk\tfc\dlblotterydraw\classes\CreateJson.class
 lk\tfc\dlblotterydraw\DrawScreen$48.class
 customePane\ShadowRenderer.class
 lk\tfc\dlblotterydraw\SecondChance$2.class
+lk\tfc\dlblotterydraw\classes\SFTPDownloader$1.class
 lk\tfc\dlblotterydraw\DrawScreen$25.class
 lk\tfc\dlblotterydraw\DrawScreen$65.class
 lk\tfc\dlblotterydraw\classes\DbConfig.class
@@ -93,6 +96,7 @@ lk\tfc\dlblotterydraw\classes\FolderToZip$1.class
 lk\tfc\dlblotterydraw\classes\Reports.class
 lk\tfc\dlblotterydraw\SecondChance.class
 lk\tfc\dlblotterydraw\Main.class
+lk\tfc\dlblotterydraw\DrawScreen$68.class
 lk\tfc\dlblotterydraw\DrawScreen$1.class
 lk\tfc\dlblotterydraw\DrawScreen$29.class
 lk\tfc\dlblotterydraw\SecondChance$11.class
