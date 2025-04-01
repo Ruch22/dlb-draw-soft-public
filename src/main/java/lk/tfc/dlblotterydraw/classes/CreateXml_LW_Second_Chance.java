@@ -84,8 +84,8 @@ public class CreateXml_LW_Second_Chance {
             //results
             Element results = document.createElement("results");
             //win prize 1 - base tiers
-            Element prize1 = document.createElement("prize");
             while(rsTiers != null && rsTiers.next()){
+                Element prize = document.createElement("prize");
                 //code
                 Element pCode = document.createElement("code");
                 pCode.appendChild(document.createTextNode(rsTiers.getString("org_prize_code")));                
@@ -99,12 +99,13 @@ public class CreateXml_LW_Second_Chance {
                 Element pCount = document.createElement("count");
                 pCount.appendChild(document.createTextNode("0"));
                 
-                prize1.appendChild(document.adoptNode(pCode));
-                prize1.appendChild(document.adoptNode(pIndex));
-                prize1.appendChild(document.adoptNode(pValue));
-                prize1.appendChild(document.adoptNode(pCount));
+                prize.appendChild(document.adoptNode(pCode));
+                prize.appendChild(document.adoptNode(pIndex));
+                prize.appendChild(document.adoptNode(pValue));
+                prize.appendChild(document.adoptNode(pCount));
+                
+                results.appendChild(document.adoptNode(prize));
             }
-            results.appendChild(document.adoptNode(prize1));
             
             
             //second chance 1 winners only for lagna wasana

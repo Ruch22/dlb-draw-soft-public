@@ -178,6 +178,7 @@ public class CreateXml_KP {
             //win prize 1 - base tiers
             Element prize1 = document.createElement("prize");
             while(rsWinBase != null && rsWinBase.next()){
+                Element prize = document.createElement("prize");
                 //code
                 Element pCode = document.createElement("code");
                 pCode.appendChild(document.createTextNode(rsWinBase.getString("prize_code")));                
@@ -191,12 +192,13 @@ public class CreateXml_KP {
                 Element pCount = document.createElement("count");
                 pCount.appendChild(document.createTextNode(rsWinBase.getString("winner_count")));
                 
-                prize1.appendChild(document.adoptNode(pCode));
-                prize1.appendChild(document.adoptNode(pIndex));
-                prize1.appendChild(document.adoptNode(pValue));
-                prize1.appendChild(document.adoptNode(pCount));
+                prize.appendChild(document.adoptNode(pCode));
+                prize.appendChild(document.adoptNode(pIndex));
+                prize.appendChild(document.adoptNode(pValue));
+                prize.appendChild(document.adoptNode(pCount));
+                
+                results.appendChild(document.adoptNode(prize));
             }
-            results.appendChild(document.adoptNode(prize1));
             
             
             //win prize - t5

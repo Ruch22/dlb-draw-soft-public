@@ -36,7 +36,7 @@ public class ValidateForm extends javax.swing.JFrame {
         txtSec2 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.4");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.6");
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 51));
