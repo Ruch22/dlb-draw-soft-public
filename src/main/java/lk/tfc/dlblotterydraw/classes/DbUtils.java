@@ -238,6 +238,44 @@ public class DbUtils {
         return result;
     }
     
+    public int insertTempSpecialDrawDetails(String ticketCode, String drawNo, String drawDate,String scNo, String scNo2, int scCnt, int scCnt2, String drawTime, String operator){
+        int result = 0;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            
+            String chkQuery = "DELETE FROM draw_second_chance WHERE int_game_code = ? and draw_date = ? and draw_no = ? and id > 0";
+            PreparedStatement chkStmt = con.prepareStatement(chkQuery);
+            chkStmt.setString(1, ticketCode);
+            chkStmt.setString(2, drawDate);
+            chkStmt.setString(3, drawNo);
+            chkStmt.executeUpdate();
+
+            String inQuery = "INSERT INTO draw_second_chance (int_game_code, draw_date, draw_no, sc_no_1, sc_win_count_1, sc_no_2, sc_win_count_2, "
+                    + "draw_time, operator) VALUES "
+                    + " (?,?,?,?,?,?,?,?,?)";
+            PreparedStatement inStmt = con.prepareStatement(inQuery);
+            inStmt.setString(1, ticketCode);
+            inStmt.setString(2, drawDate);
+            inStmt.setString(3, drawNo);
+            inStmt.setString(4, scNo);
+            inStmt.setInt(5, scCnt);
+            inStmt.setString(6, scNo2);
+            inStmt.setInt(7, scCnt2);
+            inStmt.setString(8, drawTime);
+            inStmt.setString(9, operator);
+
+            result = inStmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        } 
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    }
     
     public int insertTempSpecialPrizeWinners(String ticketCode, String drawNo, String drawDate, String bookNo, String ticketNo, String prizeTier, String prizeValue, 
                                         String agentCode, String nameEn, String adrsEn, String nameSin, String adrsSin, String nameTam, String adrsTam, 
@@ -560,12 +598,12 @@ public class DbUtils {
             String query = "SELECT * FROM winners w " +
                             "left outer join games g on w.prize_value = g.special_prize " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 11 " + 
-                            "and prize_tier not in ('13', '14', '15', '16', '17', '18', '19', '20', '21') " + 
+                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier in (SELECT org_prize_code FROM prizing_tiers where int_game_code = ? and special_count = '1') " + 
                             "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);
+            ps.setString(3, lotCode);
 
             result = ps.executeQuery();
 
@@ -587,12 +625,13 @@ public class DbUtils {
             String query = "SELECT * FROM winners w " +
                             "left outer join games g on w.prize_value = g.special_prize " +
                             "left outer join districts d on substring(w.agent_code, 1, 2) = d.dist_code " +
-                            "where w.int_game_code = ? and w.draw_no = ? and cast(w.prize_tier as unsigned) >= 10 " + 
-                            "and prize_tier not in ('11', '22', '23', '24', '25', '26', '27', '28', '29', '30') " + 
+                            "where w.int_game_code = ? and w.draw_no = ? and prize_tier in (SELECT org_prize_code FROM prizing_tiers where int_game_code = ? and special2_count = '1') " + 
                             "order by w.agent_code asc, cast(w.prize_tier as unsigned)";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);
+            ps.setString(3, lotCode);
+
 
             result = ps.executeQuery();
 
@@ -703,6 +742,29 @@ public class DbUtils {
         return result;
     } 
     
+    public ResultSet getSecChanceTempSummary(String ticketCode, String drawDate, String drawNo){
+        ResultSet result = null;
+        Connection con = null;
+        try {
+            con = DbConfig.getConnection();
+            String query = "SELECT * FROM draw_second_chance WHERE int_game_code = ? and draw_date = ? and draw_no = ? ORDER BY id DESC;";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, ticketCode);
+            ps.setString(2, drawDate);
+            ps.setString(3, drawNo);
+            
+            result = ps.executeQuery();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        catch (Exception c) {
+            System.out.println(c);
+        } 
+        
+        return result;
+    } 
+    
     public ResultSet getXmlAllPrizeTiers(String lotCode){
         ResultSet result = null;
         Connection con = null;
@@ -729,7 +791,7 @@ public class DbUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            String query = "SELECT * FROM draw_prizes WHERE int_game_code = ? and draw_no = ?  and prize_code not in ('1', '2') ORDER BY prize_code DESC;";
+            String query = "SELECT * FROM draw_prizes WHERE int_game_code = ? and draw_no = ?  and prize_code not in ('1', '2', '10') ORDER BY prize_code DESC;";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, lotCode);
             ps.setString(2, drawNo);

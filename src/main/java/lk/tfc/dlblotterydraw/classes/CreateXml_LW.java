@@ -30,6 +30,8 @@ public class CreateXml_LW {
             ResultSet rsCntWinJack = utils.getLWXmlWinnersOnlyJackpots(ticketCode, drawNo);
             ResultSet rsCntWinSup = utils.getLWXmlWinnersOnlySuperJackpot(ticketCode, drawNo);
             
+            ResultSet rsSpcTemp = utils.getSecChanceTempSummary(ticketCode, drawDate, drawNo);
+            
             String prizeSuperJackpot = "0";
             String prizeJackpot = "0";
             int prizeSpecial1 = 0;
@@ -66,17 +68,11 @@ public class CreateXml_LW {
             rsMain.next();
             
             int spc1Cnt =0;
-            while (rsCntWinSpc1 != null && rsCntWinSpc1.next()) 
-            {
-                System.out.println(rsCntWinSpc1.getString("agent_code"));
-                spc1Cnt++;
-            }
-            
             int spc2Cnt =0;
-            while (rsCntWinSpc2 != null && rsCntWinSpc2.next()) 
+            while (rsSpcTemp != null && rsSpcTemp.next()) 
             {
-                System.out.println(rsCntWinSpc2.getString("agent_code"));
-                spc2Cnt++;
+                spc1Cnt = rsSpcTemp.getInt("sc_win_count_1");
+                spc2Cnt = rsSpcTemp.getInt("sc_win_count_2");
             }
             
             int jkCnt = 0;
@@ -259,7 +255,7 @@ public class CreateXml_LW {
             pValue22.appendChild(document.createTextNode(String.valueOf(prizeSpecial2)));
             //count
             Element pCount22 = document.createElement("count");
-            pCount22.appendChild(document.createTextNode(String.valueOf(spc2Cnt)));
+            pCount22.appendChild(document.createTextNode(String.valueOf(rsMain.getString("special_winner_count_2"))));
             //game
             Element pGame22 = document.createElement("game");
             pGame22.appendChild(document.createTextNode("1"));   //HC

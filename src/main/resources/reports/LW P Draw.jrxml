@@ -13,13 +13,13 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="JDBC1"/>
 	<parameter name="draw_no" class="java.lang.String"/>
 	<parameter name="ticket_code" class="java.lang.String"/>
 	<parameter name="f_type" class="java.lang.Integer"/>
 	<parameter name="d_type" class="java.lang.String"/>
 	<queryString>
-		<![CDATA[{call lottery_new.special_rpt_get_e_lot_summary($P{ticket_code}, $P{draw_no}
+		<![CDATA[{call lottery_new.special_rpt_get_p_lot_summary($P{ticket_code}, $P{draw_no}
 )}]]>
 	</queryString>
 	<field name="draw_time" class="java.time.LocalDateTime">

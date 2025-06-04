@@ -10,6 +10,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
@@ -78,7 +79,7 @@ public class CreateJson {
             while (rsThisDraw != null && rsThisDraw.next()) {
                 LinkedHashMap<String, Object> newDraw = new LinkedHashMap<>();
                 newDraw.put("Description", "This Draw First Prize (Super Jackpot)");
-                newDraw.put("Value", new BigDecimal(rsThisDraw.getDouble("today_super")));
+                newDraw.put("Value", new BigDecimal(rsThisDraw.getDouble("today_super")).setScale(2, RoundingMode.HALF_UP));
                 newDraw.put("PrizeCode", "01");
                 thisDrawPrizes.add(newDraw);
             }
@@ -87,7 +88,7 @@ public class CreateJson {
             while (rsNextDraw != null && rsNextDraw.next()) {
                 LinkedHashMap<String, Object> newDraw = new LinkedHashMap<>();
                 newDraw.put("Description", "Next Draw First Prize (Super Jackpot)");
-                newDraw.put("Value", new BigDecimal(rsNextDraw.getDouble("next_super")));
+                newDraw.put("Value", new BigDecimal(rsNextDraw.getDouble("next_super")).setScale(2, RoundingMode.HALF_UP));
                 newDraw.put("PrizeCode", "01");
                 nextDrawPrizes.add(newDraw);
             }
@@ -130,7 +131,7 @@ public class CreateJson {
             mainMap.put("DrawnTime", drawnTime);
             mainMap.put("SalesFileName", salesFileName);
             mainMap.put("SalesFileChecksum", salesFileChecksum);
-            mainMap.put("TotalPayable", totalPayable);
+            mainMap.put("TotalPayable", totalPayable.setScale(2, RoundingMode.HALF_UP));
             mainMap.put("WinningNos", winningNos);
             mainMap.put("PrizeCodes", prizeCodes);
             mainMap.put("ThisDrawPrizes", thisDrawPrizes);
