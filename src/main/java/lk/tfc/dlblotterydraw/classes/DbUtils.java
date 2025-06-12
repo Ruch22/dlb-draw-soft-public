@@ -747,7 +747,8 @@ public class DbUtils {
         Connection con = null;
         try {
             con = DbConfig.getConnection();
-            String query = "SELECT * FROM draw_second_chance WHERE int_game_code = ? and draw_date = ? and draw_no = ? ORDER BY id DESC;";
+            //String query = "SELECT * FROM draw_second_chance WHERE int_game_code = ? and draw_date = ? and draw_no = ? ORDER BY id DESC;";
+            String query = "SELECT * FROM draws WHERE int_game_code = ? and draw_date = ? and draw_no = ? ORDER BY id DESC;";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setString(1, ticketCode);
             ps.setString(2, drawDate);

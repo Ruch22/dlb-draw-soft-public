@@ -25,12 +25,13 @@ public class CreateXml_LW {
             ResultSet rsPrize = utils.getXmlAllPrizeTiers(ticketCode);
             
             ResultSet rsCntMain = utils.getXmlMainData(ticketCode, drawNo);
+            ResultSet rsCntMain2 = utils.getXmlMainData(ticketCode, drawNo);
             ResultSet rsCntWinSpc1 = utils.getLWXmlWinnersOnlySpecial1(ticketCode, drawNo);
             ResultSet rsCntWinSpc2 = utils.getLWXmlWinnersOnlySpecial2(ticketCode, drawNo);
             ResultSet rsCntWinJack = utils.getLWXmlWinnersOnlyJackpots(ticketCode, drawNo);
             ResultSet rsCntWinSup = utils.getLWXmlWinnersOnlySuperJackpot(ticketCode, drawNo);
             
-            ResultSet rsSpcTemp = utils.getSecChanceTempSummary(ticketCode, drawDate, drawNo);
+            //ResultSet rsSpcTemp = utils.getSecChanceTempSummary(ticketCode, drawDate, drawNo);
             
             String prizeSuperJackpot = "0";
             String prizeJackpot = "0";
@@ -69,10 +70,10 @@ public class CreateXml_LW {
             
             int spc1Cnt =0;
             int spc2Cnt =0;
-            while (rsSpcTemp != null && rsSpcTemp.next()) 
+            while (rsCntMain2 != null && rsCntMain2.next()) 
             {
-                spc1Cnt = rsSpcTemp.getInt("sc_win_count_1");
-                spc2Cnt = rsSpcTemp.getInt("sc_win_count_2");
+                spc1Cnt = rsCntMain2.getInt("special_winner_count");
+                spc2Cnt = rsCntMain2.getInt("special_winner_count_2");
             }
             
             int jkCnt = 0;
