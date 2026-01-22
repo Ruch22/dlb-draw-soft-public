@@ -237,7 +237,7 @@
 				<imageExpression><![CDATA["C:/DLB/images/LW Result Sheet.jpg"]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="120" y="100" width="35" height="30" uuid="d7e39a8d-d4be-410b-adcc-904c305a54a0">
+				<reportElement x="120" y="151" width="35" height="30" uuid="d7e39a8d-d4be-410b-adcc-904c305a54a0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -246,7 +246,7 @@
 				<textFieldExpression><![CDATA[$F{no1}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="160" y="100" width="35" height="30" uuid="6641e8dc-cf7b-47ae-a57b-887ff09e8593">
+				<reportElement x="160" y="151" width="35" height="30" uuid="6641e8dc-cf7b-47ae-a57b-887ff09e8593">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -255,7 +255,7 @@
 				<textFieldExpression><![CDATA[$F{no2}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="200" y="100" width="35" height="30" uuid="0c44b51f-0fc2-4563-920f-d03f6d8cc2c0">
+				<reportElement x="200" y="151" width="35" height="30" uuid="0c44b51f-0fc2-4563-920f-d03f6d8cc2c0">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -264,7 +264,7 @@
 				<textFieldExpression><![CDATA[$F{no3}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="238" y="100" width="35" height="30" uuid="c121006c-1ee3-4aab-ba91-e2dab7ffb059">
+				<reportElement x="238" y="151" width="35" height="30" uuid="c121006c-1ee3-4aab-ba91-e2dab7ffb059">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -274,7 +274,7 @@
 				<textFieldExpression><![CDATA[$F{no4}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="130" y="65" width="150" height="15" uuid="c626d514-9d67-4fcf-a3eb-e1414ad7c8ec">
+				<reportElement x="130" y="116" width="150" height="15" uuid="c626d514-9d67-4fcf-a3eb-e1414ad7c8ec">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -284,7 +284,7 @@
 				<textFieldExpression><![CDATA[new SimpleDateFormat("yyyy.MM.dd").format($F{draw_date})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="130" y="82" width="70" height="20" uuid="b631a497-abb6-430b-b31c-2758b12e73fd">
+				<reportElement x="130" y="133" width="70" height="20" uuid="b631a497-abb6-430b-b31c-2758b12e73fd">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Top">
@@ -293,7 +293,7 @@
 				<textFieldExpression><![CDATA[$F{draw_day_sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="210" y="80" width="80" height="22" uuid="afcd4565-0616-4a2c-bb55-d652d3bc3047">
+				<reportElement x="210" y="131" width="80" height="22" uuid="afcd4565-0616-4a2c-bb55-d652d3bc3047">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Top">
@@ -302,48 +302,41 @@
 				<textFieldExpression><![CDATA[$F{draw_day}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="201" y="80" width="9" height="20" uuid="a46a239e-a205-4cc5-b4f2-5f9ef127babc"/>
+				<reportElement x="201" y="131" width="9" height="20" uuid="a46a239e-a205-4cc5-b4f2-5f9ef127babc"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[/]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="420" y="65" width="70" height="30" uuid="15c6b6a9-ab27-4af6-9214-90cd3dc067a9"/>
+				<reportElement x="420" y="116" width="70" height="30" uuid="15c6b6a9-ab27-4af6-9214-90cd3dc067a9"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="15" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{draw_no}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="410" y="102" width="100" height="18" uuid="8b96f59f-64d6-4c0e-8f5d-76adc2038103"/>
+				<reportElement x="410" y="153" width="100" height="18" uuid="8b96f59f-64d6-4c0e-8f5d-76adc2038103"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Iskoola Pota" size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="410" y="120" width="100" height="20" uuid="151e9d04-80de-4e9d-b58e-3b0836b86fc2"/>
+				<reportElement x="410" y="171" width="100" height="20" uuid="151e9d04-80de-4e9d-b58e-3b0836b86fc2"/>
 				<textElement textAlignment="Center">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{english}]]></textFieldExpression>
 			</textField>
 			<image>
-				<reportElement x="370" y="104" width="35" height="30" uuid="66d61622-cf81-4682-b227-8b74eb04dbb9">
+				<reportElement x="370" y="155" width="35" height="30" uuid="66d61622-cf81-4682-b227-8b74eb04dbb9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<imageExpression><![CDATA[$F{symbol}]]></imageExpression>
 			</image>
-			<textField>
-				<reportElement x="140" y="170" width="110" height="30" uuid="4ed2aac6-d164-4623-b32c-572a271be411"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no}]]></textFieldExpression>
-			</textField>
 			<textField>
 				<reportElement x="52" y="214" width="410" height="18" uuid="13fe19d8-9252-4dee-a52d-c18f9b5bb93b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -429,14 +422,7 @@
 				<textFieldExpression><![CDATA[String.format("%,.0f",$F{9})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="460" y="448" width="60" height="32" uuid="9cbdbeae-a719-498a-9795-0b68c9a434bb"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_winner_count}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="340" y="517" width="180" height="30" uuid="65bd437a-391c-4a97-95b1-eb623c51c59e">
+				<reportElement x="340" y="445" width="180" height="30" uuid="65bd437a-391c-4a97-95b1-eb623c51c59e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -446,7 +432,7 @@
 				<textFieldExpression><![CDATA[$F{total_winners}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="370" y="545" width="150" height="30" uuid="37e064ec-511a-4e97-99a8-f1f15d9a8b0a">
+				<reportElement x="370" y="473" width="150" height="30" uuid="37e064ec-511a-4e97-99a8-f1f15d9a8b0a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -456,7 +442,7 @@
 				<textFieldExpression><![CDATA[String.format("%,.2f",$F{total_price})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="430" y="575" width="90" height="12" uuid="8ab6526b-6d0f-4f7b-b4d4-774f5ebe6644">
+				<reportElement x="430" y="503" width="90" height="12" uuid="8ab6526b-6d0f-4f7b-b4d4-774f5ebe6644">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -466,7 +452,7 @@
 				<textFieldExpression><![CDATA[$F{next_day_sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="430" y="587" width="90" height="18" uuid="f67a82c4-82fd-4b9d-9500-984a9b61558a">
+				<reportElement x="430" y="515" width="90" height="18" uuid="f67a82c4-82fd-4b9d-9500-984a9b61558a">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -475,7 +461,7 @@
 				<textFieldExpression><![CDATA[$F{next_day}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="342" y="575" width="90" height="30" uuid="69f2d390-02fb-4e91-8e67-67bd7698ff62">
+				<reportElement x="342" y="503" width="90" height="30" uuid="69f2d390-02fb-4e91-8e67-67bd7698ff62">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -485,7 +471,7 @@
 				<textFieldExpression><![CDATA[new SimpleDateFormat("yyyy.MM.dd").format($F{next_draw_date})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="370" y="601" width="150" height="22" uuid="1979cc62-7478-4822-aec8-e4d975df131f">
+				<reportElement x="370" y="529" width="150" height="22" uuid="1979cc62-7478-4822-aec8-e4d975df131f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -495,7 +481,7 @@
 				<textFieldExpression><![CDATA[String.format("%,.2f",$F{next_super})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="284" y="35" width="86" height="14" uuid="ca694aab-ecc6-41bf-82f9-9242d07c4b21">
+				<reportElement x="284" y="86" width="86" height="14" uuid="ca694aab-ecc6-41bf-82f9-9242d07c4b21">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -504,7 +490,7 @@
 				<textFieldExpression><![CDATA[$F{known_name_sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="262" y="47" width="128" height="16" uuid="5bcf2e7f-36d1-44e6-a43f-b8f99652ce17">
+				<reportElement x="262" y="98" width="128" height="16" uuid="5bcf2e7f-36d1-44e6-a43f-b8f99652ce17">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -514,22 +500,8 @@
 			</textField>
 			<textField>
 				<reportElement x="70" y="745" width="264" height="18" uuid="66463e82-bbeb-4989-bc76-b23ef5d8e90d"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="372" y="170" width="79" height="30" uuid="977d6587-ec2c-4916-ac73-749ac4e53888"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="14" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no_2}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="460" y="485" width="60" height="32" uuid="a9701618-9bb9-4335-90da-44a78f8855ac"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_winner_count_2}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

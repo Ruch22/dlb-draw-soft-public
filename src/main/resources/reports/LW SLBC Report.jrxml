@@ -339,14 +339,7 @@
 				<imageExpression><![CDATA[$F{symbol}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="312" y="397" width="70" height="30" uuid="4ed2aac6-d164-4623-b32c-572a271be411"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Iskoola Pota" size="19" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="372" y="504" width="48" height="16" uuid="13fe19d8-9252-4dee-a52d-c18f9b5bb93b">
+				<reportElement x="372" y="398" width="48" height="16" uuid="13fe19d8-9252-4dee-a52d-c18f9b5bb93b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -356,14 +349,14 @@
 				<textFieldExpression><![CDATA[String.format("%,.0f",$F{1}).equals("1") ? "ඇත." : "නැත."]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="280" y="483" width="31" height="15" uuid="8489dcdb-48f6-4590-9a09-912b2867617c"/>
+				<reportElement x="280" y="377" width="31" height="15" uuid="8489dcdb-48f6-4590-9a09-912b2867617c"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Iskoola Pota" size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[String.format("%,.0f",$F{2})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="314" y="525" width="96" height="14" uuid="37e064ec-511a-4e97-99a8-f1f15d9a8b0a">
+				<reportElement x="314" y="419" width="96" height="14" uuid="37e064ec-511a-4e97-99a8-f1f15d9a8b0a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -382,26 +375,19 @@
 				<textFieldExpression><![CDATA[$F{known_name_sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="30" y="780" width="264" height="18" uuid="66463e82-bbeb-4989-bc76-b23ef5d8e90d"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<reportElement x="30" y="768" width="264" height="18" uuid="66463e82-bbeb-4989-bc76-b23ef5d8e90d"/>
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="312" y="440" width="70" height="30" uuid="977d6587-ec2c-4916-ac73-749ac4e53888"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Iskoola Pota" size="19" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no_2}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="202" y="503" width="72" height="15" uuid="e0f029d5-f9f1-4685-b6c6-f8c97aa59fdb"/>
+				<reportElement x="202" y="397" width="72" height="15" uuid="e0f029d5-f9f1-4685-b6c6-f8c97aa59fdb"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Iskoola Pota" size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA["ලක්ෂ " + (int)($F{today_super}/100000)]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="334" y="546" width="96" height="14" uuid="edbcdd30-44a5-43cd-948c-2aa4279b10c6">
+				<reportElement x="334" y="440" width="96" height="14" uuid="edbcdd30-44a5-43cd-948c-2aa4279b10c6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -411,7 +397,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA["ලක්ෂ " + (int)($F{next_super}/100000)]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="279" y="566" width="143" height="15" uuid="6623b7ac-e254-415d-9d05-bf6c09dc01d2">
+				<reportElement x="279" y="460" width="143" height="15" uuid="6623b7ac-e254-415d-9d05-bf6c09dc01d2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -421,7 +407,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{next_day_sinhala}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="126" y="587" width="157" height="15" uuid="609ef998-a951-47f1-ae5d-d16924ec7661">
+				<reportElement x="126" y="481" width="157" height="15" uuid="609ef998-a951-47f1-ae5d-d16924ec7661">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -429,20 +415,6 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 					<font fontName="Iskoola Pota" size="11" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{known_name_sinhala} + " " + $F{next_day_color_sinhala}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="119" y="409" width="47" height="15" uuid="b117d446-8490-4f46-8a41-fd9fd6cee9e6"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Iskoola Pota" size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.0f", $F{special_prize})]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="118" y="452" width="47" height="15" uuid="e6adf96b-413a-4a9d-8aa6-3484e8cf58a8"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Iskoola Pota" size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.0f", $F{special_prize_2})]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="181" y="216" width="84" height="15" uuid="dac16039-ba56-4c3f-a34a-db279a7312be">
@@ -539,40 +511,12 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<imageExpression><![CDATA[$F{symbol}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="195" y="388" width="62" height="15" uuid="4bf94381-d556-4372-8f08-ac18391ac284"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Rs. " + String.format("%,.0f", $F{special_prize})]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="196" y="430" width="62" height="15" uuid="8565707b-04c6-4974-a999-e2ef23d55103"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="11" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Rs. " + String.format("%,.0f", $F{special_prize_2})]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="296" y="419" width="70" height="30" uuid="b17dbf46-7d37-48b3-8fc5-0a30bfc63af9"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="16" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no_2}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="296" y="378" width="70" height="30" uuid="f1e12527-6c90-468b-b39e-8720026707c8"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="16" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="30" y="780" width="264" height="18" uuid="7690210e-7a23-43e0-939a-528a1f8bfdfd"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<reportElement x="30" y="769" width="264" height="18" uuid="7690210e-7a23-43e0-939a-528a1f8bfdfd"/>
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="457" width="560" height="180" uuid="184b5fd2-c1af-41ba-9295-c90e725f7445">
+				<reportElement x="0" y="361" width="560" height="180" uuid="184b5fd2-c1af-41ba-9295-c90e725f7445">
 					<property name="com.jaspersoft.studio.unit.spacingAfter" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Top">
@@ -611,20 +555,6 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{known_name_tamil}.toUpperCase()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="110" y="448" width="42" height="19" uuid="6c1b193d-dccf-4c34-b90f-43f64aba581c"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="LathaRegular" size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.0f", $F{special_prize_2})]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="293" y="438" width="70" height="30" uuid="2ae63420-cc8b-4b37-aed0-09c42648417d"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="LathaRegular" size="18" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no_2}]]></textFieldExpression>
-			</textField>
-			<textField>
 				<reportElement x="229" y="264" width="41" height="34" uuid="ad48b34c-f0e3-48d4-b4d2-e2ce37390cb5">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -659,15 +589,8 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{no3}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="293" y="395" width="70" height="30" uuid="6e29566a-c69c-4e0c-a9cd-745d8f31fd6b"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="LathaRegular" size="18" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{special_no}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="30" y="780" width="264" height="18" uuid="17d150d8-9cea-4c50-97a8-00a2381ba4a0"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<reportElement x="30" y="775" width="264" height="18" uuid="17d150d8-9cea-4c50-97a8-00a2381ba4a0"/>
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -689,13 +612,6 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{draw_day_tamil}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="109" y="405" width="42" height="19" uuid="45bc3a32-d1f3-4528-95bb-94dc590dec35"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="LathaRegular" size="10" isBold="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[String.format("%,.0f", $F{special_prize})]]></textFieldExpression>
-			</textField>
-			<textField>
 				<reportElement x="350" y="264" width="46" height="34" uuid="6a77da3c-b3c5-44a2-98ab-b4c56d02d47c">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -706,21 +622,21 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{no4}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="260" y="479" width="65" height="19" uuid="6d0391cf-0b61-4810-b60b-b1e575dc8f28"/>
+				<reportElement x="260" y="375" width="65" height="19" uuid="6d0391cf-0b61-4810-b60b-b1e575dc8f28"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="LathaRegular" size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[String.format("%,.0f",$F{2})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="212" y="497" width="76" height="17" uuid="d2e89b0a-c11d-443b-afaa-d251f737d1a1"/>
+				<reportElement x="212" y="393" width="76" height="17" uuid="d2e89b0a-c11d-443b-afaa-d251f737d1a1"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="LathaRegular" size="10" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[(int)($F{today_super}/100000)]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="391" y="496" width="130" height="18" uuid="8b408648-b3d9-4b35-a6c4-c2baf369bd99">
+				<reportElement x="391" y="392" width="130" height="18" uuid="8b408648-b3d9-4b35-a6c4-c2baf369bd99">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -730,7 +646,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[String.format("%,.0f",$F{1}).equals("1") ? "வெல்லப்பட்டவ்." : "வெல்லப்படவில்லை."]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="330" y="516" width="80" height="18" uuid="4bc508a7-c317-4cd5-9b52-e82a7c7718c8">
+				<reportElement x="330" y="412" width="80" height="18" uuid="4bc508a7-c317-4cd5-9b52-e82a7c7718c8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -740,7 +656,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[String.format("%,.2f",$F{total_price})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="306" y="537" width="70" height="17" uuid="cc82feb9-260f-49af-b3be-4bd238ab3e0f">
+				<reportElement x="306" y="433" width="70" height="17" uuid="cc82feb9-260f-49af-b3be-4bd238ab3e0f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -750,7 +666,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[(int)($F{next_super}/100000)]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="283" y="556" width="104" height="20" uuid="1b4ad8bf-25ed-4676-bb6e-8319d306aa75">
+				<reportElement x="283" y="452" width="104" height="20" uuid="1b4ad8bf-25ed-4676-bb6e-8319d306aa75">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -760,7 +676,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{next_day_tamil}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="143" y="577" width="77" height="22" uuid="42e7f641-0d11-457a-be59-87a234338058">
+				<reportElement x="143" y="473" width="77" height="22" uuid="42e7f641-0d11-457a-be59-87a234338058">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
@@ -770,7 +686,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 				<textFieldExpression><![CDATA[$F{next_day_color_tamil}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="247" y="577" width="100" height="22" uuid="0db1a676-057a-4e0f-8975-c2d9737e1f2a">
+				<reportElement x="247" y="473" width="100" height="22" uuid="0db1a676-057a-4e0f-8975-c2d9737e1f2a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>

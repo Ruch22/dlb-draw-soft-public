@@ -36,7 +36,7 @@ public class ValidateForm extends javax.swing.JFrame {
         txtSec2 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.7");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.9");
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 51));
@@ -266,6 +266,11 @@ public class ValidateForm extends javax.swing.JFrame {
             lblSupNo.setVisible(false);
             txtEngLet.setVisible(false);
             txtSupNo.setVisible(false);
+            
+            lblSec.setVisible(false);
+            txtSec.setVisible(false);
+            lblSec2.setVisible(false);
+            txtSec2.setVisible(false);
         }
         else if (ticketCode.equals("KP")){
             lblZod.setVisible(false);

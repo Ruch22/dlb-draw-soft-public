@@ -229,7 +229,7 @@ public class DrawScreen extends javax.swing.JFrame {
         button1.setText("button1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.7");
+        setTitle("TOPPAN - DLB DRAW SOFTWARE v15.9");
         setBackground(new java.awt.Color(255, 255, 255));
         setResizable(false);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -432,7 +432,9 @@ public class DrawScreen extends javax.swing.JFrame {
         pnlTestMode.setLayout(pnlTestModeLayout);
         pnlTestModeLayout.setHorizontalGroup(
             pnlTestModeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 474, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTestModeLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 348, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         pnlTestModeLayout.setVerticalGroup(
             pnlTestModeLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -499,7 +501,7 @@ public class DrawScreen extends javax.swing.JFrame {
                                         .addComponent(txtTotwin, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(pnlTestMode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(pnlTestMode, javax.swing.GroupLayout.PREFERRED_SIZE, 347, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 893, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -1450,8 +1452,8 @@ public class DrawScreen extends javax.swing.JFrame {
             String lagnaLet = cmbSign.getSelectedItem().toString();
             String engLet = cmbLetter.getSelectedItem().toString();
             String ticketName = cmbLotName.getSelectedItem().toString().split("-")[1];
-            String secondChance = txtSChance.getText().trim().replace(" ", "");
-            String secondChance2 = txtSChance2.getText().trim().replace(" ", "");
+            //String secondChance = txtSChance.getText().trim().replace(" ", "");
+            //String secondChance2 = txtSChance2.getText().trim().replace(" ", "");
 
             ResultSet rsDraw = utils.getDrawDetailsByTicketAndDrawNo(ticketCode, drawNo);
             while (rsDraw != null && rsDraw.next()) {
@@ -1498,9 +1500,9 @@ public class DrawScreen extends javax.swing.JFrame {
             else if (ticketCode.equals("LW") && cmbSign.getSelectedIndex() == 0) {
                 JOptionPane.showMessageDialog(rootPane, "Please select a Zodiac Sign", "Empty Zodiac", JOptionPane.ERROR_MESSAGE);
             } 
-            else if (ticketCode.equals("LW") && (secondChance.equals("") || secondChance.length() < 6 || secondChance.length() > 6) && (secondChance2.equals("") || secondChance2.length() < 3 || secondChance2.length() > 3)){
-                JOptionPane.showMessageDialog(rootPane, "Please check the Second Chance nos", "Empty Second Chance No", JOptionPane.ERROR_MESSAGE);
-            }
+//            else if (ticketCode.equals("LW") && (secondChance.equals("") || secondChance.length() < 6 || secondChance.length() > 6) && (secondChance2.equals("") || secondChance2.length() < 3 || secondChance2.length() > 3)){
+//                JOptionPane.showMessageDialog(rootPane, "Please check the Second Chance nos", "Empty Second Chance No", JOptionPane.ERROR_MESSAGE);
+//            }
             else if (checkForDuplicates(Integer.valueOf(num1), Integer.valueOf(num2), Integer.valueOf(num3), Integer.valueOf(num4))) {
                 JOptionPane.showMessageDialog(rootPane, "Duplicate numbers found. Please check.", "Duplicates", JOptionPane.ERROR_MESSAGE);
             } 
@@ -1588,7 +1590,8 @@ public class DrawScreen extends javax.swing.JFrame {
                 String flError = validateFiles(ticketCode, drawNo, dayCode, dayIndex, dayOfWeek, folderPath, dtfName, agentFile, soldFile, printFile);
 
                 if (flError.equals("")) {
-                    if (ticketCode.equals("LW") && (secondChance.length() != 6 || !(Integer.parseInt(secondChance) >= rsGame.getInt("sc_start") && Integer.parseInt(secondChance) <= rsGame.getInt("sc_end")))) {
+                    //if (ticketCode.equals("LW") && (secondChance.length() != 6 || !(Integer.parseInt(secondChance) >= rsGame.getInt("sc_start") && Integer.parseInt(secondChance) <= rsGame.getInt("sc_end")))) {
+                    if (true == false) {//skipping as no SEC CHANCE
                         JOptionPane.showMessageDialog(null, "Please enter an valid 6 digit number between " + rsGame.getString("sc_start") + " and " + rsGame.getString("sc_end"), "Invalid Second Chance No", JOptionPane.ERROR_MESSAGE);
                         chkCustomSec.setSelected(true);
                         txtSChance.setText("");
@@ -1753,6 +1756,8 @@ public class DrawScreen extends javax.swing.JFrame {
             
             String opName = txtOperator.getText();
             
+            int printTicketEnd = rsGame.getInt("print_ticket_end");
+            
             int rdCnt = 0;
             int cntSales = 0;
             int cntSecondChance = 0;
@@ -1901,7 +1906,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 String rlTicketType = "";
                 String rlSeqNo = "";
                 
-                if (rdCnt <= 900000){
+                if (rdCnt <= printTicketEnd){
                     rlTicketType = "P";
                     rlSeqNo = "";
                 
@@ -1909,7 +1914,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     if (rdCnt == 1){
                         alloPrintRange = printBookNo;
                     }
-                    else if (rdCnt == 900000){
+                    else if (rdCnt == printTicketEnd){
                         alloPrintRange = alloPrintRange + " TO " + printBookNo;
                     }    
                 }
@@ -1918,7 +1923,7 @@ public class DrawScreen extends javax.swing.JFrame {
                     rlSeqNo = printSeqNo;
                     
                     
-                    if (rdCnt == 900001) {
+                    if (rdCnt == (printTicketEnd + 1)) {
                         alloERange = printBookNo;
                     }
                     alloERangeEn = printBookNo;
@@ -2309,10 +2314,12 @@ public class DrawScreen extends javax.swing.JFrame {
             String printFileDate = drawDate;
             String outDrawDate = drawDate.split("_")[2] + "/" + drawDate.split("_")[1] + "/" + drawDate.split("_")[0];
 
-            String scNo = txtSChance.getText().trim().replace(" ", "");
-            String scNo2 = txtSChance2.getText().trim().replace(" ", "");
+            //String scNo = txtSChance.getText().trim().replace(" ", "");
+            //String scNo2 = txtSChance2.getText().trim().replace(" ", "");
 
             int ticketsPBook = rsGame.getInt("tickets_per_book");
+            
+            int printTicketEnd = rsGame.getInt("print_ticket_end");
 
             int rdCnt = 0;
             int cntSales = 0;
@@ -2507,26 +2514,26 @@ public class DrawScreen extends javax.swing.JFrame {
                 String slNo3 = rlPrintP[4];
                 String slNo4 = rlPrintP[5];
                 String rlLet = rlPrintP[6];
-                String rlSpecial = rlPrintP[7];
-                String rlSpecial2 = rlPrintP[8];
+                String rlSpecial = "NA"; //rlPrintP[7];
+                String rlSpecial2 = "NA"; //rlPrintP[8];
                 String rlTicket = slNo1 + "-" + slNo2 + "-" + slNo3 + "-" + slNo4 + "-" + rlLet;
                 String rlTicketType = "";
                 String rlSeqNo = "";
 
-                if (rdCnt <= 900000) {
+                if (rdCnt <= printTicketEnd) {
                     rlTicketType = "P";
                     rlSeqNo = "";
 
                     if (rdCnt == 1) {
                         alloPrintRange = printBookNo;
-                    } else if (rdCnt == 900000) {
+                    } else if (rdCnt == printTicketEnd) {
                         alloPrintRange = alloPrintRange + " TO " + printBookNo;
                     }
                 } else {
                     rlTicketType = "E";
                     rlSeqNo = printSeqNo;
 
-                    if (rdCnt == 900001) {
+                    if (rdCnt == (printTicketEnd + 1)) {
                         alloERange = printBookNo;
                     }
                     alloERangeEn = printBookNo;
@@ -2594,8 +2601,8 @@ public class DrawScreen extends javax.swing.JFrame {
                     String slNo3 = p[3].split(" ")[2];
                     String slNo4 = p[3].split(" ")[3];
                     String slLet = p[3].split(" ")[4];
-                    String slSpecial = p[4];
-                    String slSpecial2 = p[5];
+                    //String slSpecial = p[4];
+                    //String slSpecial2 = p[5];
                     String slAgent = p[6];
                     String slTicketType = p[7];
                     int numCnt = 0;
@@ -2632,17 +2639,18 @@ public class DrawScreen extends javax.swing.JFrame {
 
                     String[] rl1Nos = {slNo1, slNo2, slNo3, slNo4};
 
-                    if (slSpecial.equals(scNo)){
-                        isScMatch = true;
-                        spCnt = 1;
-                        //System.out.println(rlSales);
-                    }
-
-                    if (slSpecial2.equals(scNo2)){
-                        isSc2Match = true;
-                        sp2Cnt = 1;
-                        //System.out.println(rlSales);
-                    }
+                    //NO SEC CHANCE
+//                    if (slSpecial.equals(scNo)){
+//                        isScMatch = true;
+//                        spCnt = 1;
+//                        //System.out.println(rlSales);
+//                    }
+//
+//                    if (slSpecial2.equals(scNo2)){
+//                        isSc2Match = true;
+//                        sp2Cnt = 1;
+//                        //System.out.println(rlSales);
+//                    }
 
                     if ((slNo1 + "-" + slNo2 + "-" + slNo3 + "-" + slNo4 + "-" + slLet).equalsIgnoreCase(winNo + "-" + zodiacCode)) {
                         is4NosZodMatched = true;
@@ -3125,9 +3133,9 @@ public class DrawScreen extends javax.swing.JFrame {
                         "1NOS + ZOD MATCHED : " + cnt1ZodMatch + "\n" +
                         "1NO MATCHED : " + cnt1Match + "\n" +
                         "ZOD MATCHED : " + cntZodMatch + "\n" +
-                        "SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize")) +  " MATCHED : " + cntScMatch + "\n" +
-                        "SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize_2")) + " MATCHED : " + cntSc2Match + "\n" +
-                        "TOTAL SECOND CHANCE WINNERS : " + scCnt + "\n" +
+                        //"SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize")) +  " MATCHED : " + cntScMatch + "\n" +
+                        //"SECOND CHANCE " + String.format("%,.0f", rsGame.getDouble("special_prize_2")) + " MATCHED : " + cntSc2Match + "\n" +
+                        //"TOTAL SECOND CHANCE WINNERS : " + scCnt + "\n" +
                         "TOTAL WINNERS : " + cntTotWin;
 
                 wrLog.println("TOTAL ALLOCATED TICKETS	" + rdCnt);
@@ -3159,7 +3167,9 @@ public class DrawScreen extends javax.swing.JFrame {
                 wrLog.close();
 
                 System.out.println("DB update start - " + LocalDateTime.now());
-                utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", zodiacCode, scNo, scNo2, spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, finTotal, pctMainPayout, pctSpcPayout, cntScMatch, cntSc2Match, no1, no2, no3, no4, drawTime, opName);
+                //NO SEC CHANCE
+                //utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", zodiacCode, scNo, scNo2, spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, finTotal, pctMainPayout, pctSpcPayout, cntScMatch, cntSc2Match, no1, no2, no3, no4, drawTime, opName);
+                utils.insertDrawDetails(ticket_code, draw, outDrawDate, dayOfWeek, drawType, dbNum1, dbNum2, dbNum3, dbNum4, "", "", zodiacCode, "0", "0", spToday.getValue().toString(), spNext.getValue().toString(), soldBookRange, soldBookCount, soldEticketCount, ticketsPBook, retailPrice, cntTotWin, totPrize, finTotal, pctMainPayout, pctSpcPayout, cntScMatch, cntSc2Match, no1, no2, no3, no4, drawTime, opName);
                 System.out.println("DB update ended - " + LocalDateTime.now());
 
                 prgBar.setValue(90);
@@ -3263,7 +3273,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 //special draw
                 HashMap<String, Object> fPAram = new HashMap<>();
                 fPAram.put("f_type", 1);
-                reports.compileReport (ticket_code + " Special Draw", outDir, fnSc, rsSc, fPAram, false, false, true);
+                //reports.compileReport (ticket_code + " Special Draw", outDir, fnSc, rsSc, fPAram, false, false, true);
 
                 //xml
                 CreateXml_LW xml = new CreateXml_LW();
@@ -3312,7 +3322,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         reports.compileReport(ticket_code + " P Draw", rptDir, nP, rsPDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw1, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner1, param, false, true, false);
-                        reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw1, param, false, true, false);
+                        //reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw1, param, false, true, false);
                         //reports.compileReport(ticket_code + " Special Agents", rptDir, nSpAgent, rsSpAgent1, param, false, true, false);
                     } else if (i == 1) {
                         nDrawSum = fnDrawSummary + "PANEL.PDF";
@@ -3328,7 +3338,7 @@ public class DrawScreen extends javax.swing.JFrame {
                         reports.compileReport(ticket_code + " P Draw", rptDir, nP, rsPDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " All Draw", rptDir, nAll, rsAllDraw2, param, false, true, false);
                         reports.compileReport(ticket_code + " Winners", rptDir, nWin, rsWinner2, param, false, true, false);
-                        reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw2, param, false, true, false);
+                        //reports.compileReport(ticket_code + " Special Summary", rptDir, nSpc, rsSpcDraw2, param, false, true, false);
                         //reports.compileReport(ticket_code + " Special Agents", rptDir, nSpAgent, rsSpAgent2, param, false, true, false);
                     }
 
@@ -3459,6 +3469,8 @@ public class DrawScreen extends javax.swing.JFrame {
             String drawTime = LocalDateTime.now().toString();
             String printFileDate = drawDate;
             String outDrawDate = drawDate.split("_")[2] + "/" + drawDate.split("_")[1] + "/" + drawDate.split("_")[0];
+            
+            int printTicketEnd = rsGame.getInt("print_ticket_end");
 
             int ticketsPBook = rsGame.getInt("tickets_per_book");
 
@@ -3691,20 +3703,20 @@ public class DrawScreen extends javax.swing.JFrame {
                 String rlTicketType = "";
                 String rlSeqNo = "";
 
-                if (rdCnt <= 900000) {
+                if (rdCnt <= printTicketEnd) {
                     rlTicketType = "P";
                     rlSeqNo = "";
 
                     if (rdCnt == 1) {
                         alloPrintRange = printBookNo;
-                    } else if (rdCnt == 900000) {
+                    } else if (rdCnt == printTicketEnd) {
                         alloPrintRange = alloPrintRange + " TO " + printBookNo;
                     }
                 } else {
                     rlTicketType = "E";
                     rlSeqNo = printSeqNo;
 
-                    if (rdCnt == 900001) {
+                    if (rdCnt == (printTicketEnd + 1)) {
                         alloERange = printBookNo;
                     }
                     alloERangeEn = printBookNo;
@@ -4761,109 +4773,6 @@ public class DrawScreen extends javax.swing.JFrame {
          */
     }//GEN-LAST:event_spBasepricePropertyChange
 
-    private void btnSchanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSchanceActionPerformed
-        //getSecondChancePrize();
-
-        try {
-            if (isScClickable) {                
-                int res = saveOperator();
-
-                if ((isLive && res == 1) || (!isLive)) {
-                    txtResult.setText("");
-                    prgBar.setValue(15);
-                    prgBar.setString("15%");
-                    String drawNo = txtDrawNo.getText();
-                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
-                    String lotName = cmbLotName.getSelectedItem().toString().split("-")[1];
-
-                    Calendar calendar = Calendar.getInstance();
-                    Date date = calendar.getTime();
-                    String dayOfWeek = new SimpleDateFormat("EEEE", Locale.ENGLISH).format(date.getTime());
-                    String dayCode = "";
-                    String dayIndex = "";
-                    SimpleDateFormat sdf1 = new SimpleDateFormat("ddMMyy");
-                    SimpleDateFormat sdf2 = new SimpleDateFormat("dd_MM_yyyy");
-                    String agentfName = sdf1.format(date.getTime());
-                    String dtfName = sdf2.format(date.getTime());
-
-                    ResultSet rsDay = utils.getDayCodeByTicketAndDay(ticketCode, dayOfWeek);
-                    if (rsDay.next()) {
-                        dayCode = rsDay.getString("day_code");
-                        dayIndex = rsDay.getString("day_index");
-                    }
-
-                    String folderPath = "C:\\DLB\\Data";
-
-                    String printFile = "";
-                    String soldFile = folderPath + "\\" + ticketCode + "\\" + dayCode + agentfName + ".txt";
-                    String agentFile = folderPath + "\\" + agentfName + ".txt";
-
-                    File directory = new File(folderPath + "\\" + ticketCode);
-                    File[] files = directory.listFiles();
-
-                    if (files != null) {
-                        for (File file : files) {
-                            Path path = file.toPath();
-                            String fName = path.getFileName().toString();
-                            if (fName.startsWith("DLB_TICKETS_" + ticketCode) && fName.endsWith(drawNo + "_" + dtfName + ".txt")) {
-                                printFile = folderPath + "\\" + ticketCode + "\\" + fName;
-                                break;
-                            }
-                        }
-                    }
-
-                    String flError = validateFiles(ticketCode, drawNo, dayCode, dayIndex, dayOfWeek, folderPath, dtfName, agentFile, soldFile, printFile);
-                    prgBar.setValue(25);
-                    prgBar.setString("25%");
-
-                    // no file errors
-                    if (flError.equals("")) {
-                        JButton button = (JButton) evt.getSource();
-                        button.setEnabled(false);
-
-                        JFrame frame = new JFrame("Second Chance");
-
-                        SecondChance secondChancePanel = new SecondChance(this, drawNo, lotName, rsGame.getInt("sc_start"), rsGame.getInt("sc_end"), rsGame.getInt("sc_start_2"), rsGame.getInt("sc_end_2"));
-                        frame.add(secondChancePanel);
-                        frame.setSize(839, 554);
-                        frame.setLocationRelativeTo(null);
-                        frame.setVisible(true);
-
-                        frame.addWindowListener(new java.awt.event.WindowAdapter() {
-                            @Override
-                            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
-                                button.setEnabled(true);
-                            }
-
-                            @Override
-                            public void windowClosed(java.awt.event.WindowEvent windowEvent) {
-                                button.setEnabled(true);
-                            }
-                        });
-                    } else {
-                        txtSideNote.setText("");
-                        JOptionPane.showMessageDialog(rootPane, flError, "Error", JOptionPane.ERROR_MESSAGE);
-                    }
-                }
-            } else {
-                int access = getAccess();
-                if (access == 1) {
-                    isScClickable = true;
-                    btnSchance.doClick();
-
-                } else if (access == 0) {
-                    isScClickable = false;
-                    JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
-                } else {
-                    isScClickable = false;
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            JOptionPane.showConfirmDialog(null, "Couldn't get the second chance range details.", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btnSchanceActionPerformed
-
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         try {
@@ -4975,32 +4884,6 @@ public class DrawScreen extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, "Couldn't set the operator details.\n\n" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
-    private void chkCustomSecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkCustomSecActionPerformed
-        try {
-            String scVal = txtSChance.getText().trim().replace(" ", "");
-            String scVal2 = txtSChance2.getText().trim().replace(" ", "");
-
-            if (chkCustomSec.isSelected()) {
-                int access = getAccess();
-                if (access == 1) {
-                    txtSChance.setEditable(true);
-                    txtSChance2.setEditable(true);
-                    btnSchance.setEnabled(false);
-                } else if (access == 0) {
-                    chkCustomSec.setSelected(false);
-                    btnSchance.setEnabled(true);
-                    JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
-                }
-            } else {
-                txtSChance.setEditable(false);
-                txtSChance2.setEditable(false);
-                btnSchance.setEnabled(true);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }//GEN-LAST:event_chkCustomSecActionPerformed
 
     private void txtDrawNoPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtDrawNoPropertyChange
 
@@ -5124,32 +5007,9 @@ public class DrawScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_cmbLotNameItemStateChanged
 
-    private void txtSChancePropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtSChancePropertyChange
-
-    }//GEN-LAST:event_txtSChancePropertyChange
-
     private void txtSuperNOActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSuperNOActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSuperNOActionPerformed
-
-    private void btnScClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnScClearActionPerformed
-        int access = getAccess();
-        if (access == 1) {
-            txtSChance.setText("");
-            txtSChance2.setText("");
-            chkCustomSec.setSelected(true);
-            txtSChance.setEditable(true);
-            txtSChance2.setEditable(true);
-        } else if (access == 0) {
-            txtSChance.setEditable(false);
-            txtSChance2.setEditable(false);
-            JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
-        } else {
-            txtSChance.setEditable(false);
-            txtSChance2.setEditable(false);
-        }
-
-    }//GEN-LAST:event_btnScClearActionPerformed
 
     private void txtlotNo2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtlotNo2ActionPerformed
         // TODO add your handling code here:
@@ -5329,47 +5189,6 @@ public class DrawScreen extends javax.swing.JFrame {
     private void txtlotNo4KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtlotNo4KeyTyped
         validateTypingInput(txtlotNo4, null, true);
     }//GEN-LAST:event_txtlotNo4KeyTyped
-
-    private void btnCalSecChanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalSecChanceActionPerformed
-        try {
-            if(processing){
-                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
-            }
-            else{
-                processing = true;
-                btnCalSecChance.setEnabled(false);
-                    
-                new SwingWorker<String, Void>() {
-                    @Override
-                    protected String doInBackground() throws Exception {
-                        return calculateLWSecChance();
-                    }
-
-                    @Override
-                    protected void done() {
-                        try {
-                            processing = false;
-                            btnCalSecChance.setEnabled(true);
-                            String result = get();
-                            prgBar.setValue(100);
-                            prgBar.setString("100%");
-                            txtResult.setText(result);
-                        } catch (Exception e) {
-                            processing = false;
-                            btnCalSecChance.setEnabled(true);
-                            e.printStackTrace();
-                            JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-                        }
-                    }
-                }.execute();
-            }
-        } catch (Exception e) {
-            processing = false;
-            txtSideNote.setText("");
-            btnCalSecChance.setEnabled(true);
-            JOptionPane.showMessageDialog(rootPane, "Error when processing the Second Chance winners", "Error", JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_btnCalSecChanceActionPerformed
 
     private void spTodayPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_spTodayPropertyChange
         /*
@@ -6234,10 +6053,6 @@ public class DrawScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnAdminPResultActionPerformed
 
-    private void txtSChance2PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtSChance2PropertyChange
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtSChance2PropertyChange
-
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
            
         
@@ -6262,6 +6077,202 @@ public class DrawScreen extends javax.swing.JFrame {
     
              
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void btnSchanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSchanceActionPerformed
+        //getSecondChancePrize();
+
+        try {
+            if (isScClickable) {
+                int res = saveOperator();
+
+                if ((isLive && res == 1) || (!isLive)) {
+                    txtResult.setText("");
+                    prgBar.setValue(15);
+                    prgBar.setString("15%");
+                    String drawNo = txtDrawNo.getText();
+                    String ticketCode = cmbLotName.getSelectedItem().toString().split("-")[0];
+                    String lotName = cmbLotName.getSelectedItem().toString().split("-")[1];
+
+                    Calendar calendar = Calendar.getInstance();
+                    Date date = calendar.getTime();
+                    String dayOfWeek = new SimpleDateFormat("EEEE", Locale.ENGLISH).format(date.getTime());
+                    String dayCode = "";
+                    String dayIndex = "";
+                    SimpleDateFormat sdf1 = new SimpleDateFormat("ddMMyy");
+                    SimpleDateFormat sdf2 = new SimpleDateFormat("dd_MM_yyyy");
+                    String agentfName = sdf1.format(date.getTime());
+                    String dtfName = sdf2.format(date.getTime());
+
+                    ResultSet rsDay = utils.getDayCodeByTicketAndDay(ticketCode, dayOfWeek);
+                    if (rsDay.next()) {
+                        dayCode = rsDay.getString("day_code");
+                        dayIndex = rsDay.getString("day_index");
+                    }
+
+                    String folderPath = "C:\\DLB\\Data";
+
+                    String printFile = "";
+                    String soldFile = folderPath + "\\" + ticketCode + "\\" + dayCode + agentfName + ".txt";
+                    String agentFile = folderPath + "\\" + agentfName + ".txt";
+
+                    File directory = new File(folderPath + "\\" + ticketCode);
+                        File[] files = directory.listFiles();
+
+                        if (files != null) {
+                            for (File file : files) {
+                                Path path = file.toPath();
+                                String fName = path.getFileName().toString();
+                                if (fName.startsWith("DLB_TICKETS_" + ticketCode) && fName.endsWith(drawNo + "_" + dtfName + ".txt")) {
+                                    printFile = folderPath + "\\" + ticketCode + "\\" + fName;
+                                    break;
+                                }
+                            }
+                        }
+
+                        String flError = validateFiles(ticketCode, drawNo, dayCode, dayIndex, dayOfWeek, folderPath, dtfName, agentFile, soldFile, printFile);
+                        prgBar.setValue(25);
+                        prgBar.setString("25%");
+
+                        // no file errors
+                        if (flError.equals("")) {
+                            JButton button = (JButton) evt.getSource();
+                            button.setEnabled(false);
+
+                            JFrame frame = new JFrame("Second Chance");
+
+                            SecondChance secondChancePanel = new SecondChance(this, drawNo, lotName, rsGame.getInt("sc_start"), rsGame.getInt("sc_end"), rsGame.getInt("sc_start_2"), rsGame.getInt("sc_end_2"));
+                            frame.add(secondChancePanel);
+                            frame.setSize(839, 554);
+                            frame.setLocationRelativeTo(null);
+                            frame.setVisible(true);
+
+                            frame.addWindowListener(new java.awt.event.WindowAdapter() {
+                                @Override
+                                public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                                    button.setEnabled(true);
+                                }
+
+                                @Override
+                                public void windowClosed(java.awt.event.WindowEvent windowEvent) {
+                                    button.setEnabled(true);
+                                }
+                            });
+                        } else {
+                            txtSideNote.setText("");
+                            JOptionPane.showMessageDialog(rootPane, flError, "Error", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                } else {
+                    int access = getAccess();
+                    if (access == 1) {
+                        isScClickable = true;
+                        btnSchance.doClick();
+
+                    } else if (access == 0) {
+                        isScClickable = false;
+                        JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
+                    } else {
+                        isScClickable = false;
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                JOptionPane.showConfirmDialog(null, "Couldn't get the second chance range details.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+    }//GEN-LAST:event_btnSchanceActionPerformed
+
+    private void btnCalSecChanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalSecChanceActionPerformed
+        try {
+            if(processing){
+                JOptionPane.showMessageDialog(rootPane, "Another process is ongoing... Please wait until conpleting the previous process.", "Already Running", JOptionPane.ERROR_MESSAGE);
+            }
+            else{
+                processing = true;
+                btnCalSecChance.setEnabled(false);
+
+                new SwingWorker<String, Void>() {
+                    @Override
+                    protected String doInBackground() throws Exception {
+                        return calculateLWSecChance();
+                    }
+
+                    @Override
+                    protected void done() {
+                        try {
+                            processing = false;
+                            btnCalSecChance.setEnabled(true);
+                            String result = get();
+                            prgBar.setValue(100);
+                            prgBar.setString("100%");
+                            txtResult.setText(result);
+                        } catch (Exception e) {
+                            processing = false;
+                            btnCalSecChance.setEnabled(true);
+                            e.printStackTrace();
+                            JOptionPane.showMessageDialog(rootPane, "An error occurred: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                }.execute();
+            }
+        } catch (Exception e) {
+            processing = false;
+            txtSideNote.setText("");
+            btnCalSecChance.setEnabled(true);
+            JOptionPane.showMessageDialog(rootPane, "Error when processing the Second Chance winners", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnCalSecChanceActionPerformed
+
+    private void btnScClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnScClearActionPerformed
+        int access = getAccess();
+        if (access == 1) {
+            txtSChance.setText("");
+            txtSChance2.setText("");
+            chkCustomSec.setSelected(true);
+            txtSChance.setEditable(true);
+            txtSChance2.setEditable(true);
+        } else if (access == 0) {
+            txtSChance.setEditable(false);
+            txtSChance2.setEditable(false);
+            JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
+        } else {
+            txtSChance.setEditable(false);
+            txtSChance2.setEditable(false);
+        }
+    }//GEN-LAST:event_btnScClearActionPerformed
+
+    private void chkCustomSecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkCustomSecActionPerformed
+        try {
+            String scVal = txtSChance.getText().trim().replace(" ", "");
+            String scVal2 = txtSChance2.getText().trim().replace(" ", "");
+
+            if (chkCustomSec.isSelected()) {
+                int access = getAccess();
+                if (access == 1) {
+                    txtSChance.setEditable(true);
+                    txtSChance2.setEditable(true);
+                    btnSchance.setEnabled(false);
+                } else if (access == 0) {
+                    chkCustomSec.setSelected(false);
+                    btnSchance.setEnabled(true);
+                    JOptionPane.showMessageDialog(null, "Invalid password", "Denied", JOptionPane.ERROR_MESSAGE);
+                }
+            } else {
+                txtSChance.setEditable(false);
+                txtSChance2.setEditable(false);
+                btnSchance.setEnabled(true);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_chkCustomSecActionPerformed
+
+    private void txtSChance2PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtSChance2PropertyChange
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSChance2PropertyChange
+
+    private void txtSChancePropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_txtSChancePropertyChange
+
+    }//GEN-LAST:event_txtSChancePropertyChange
 
     private void loadPrizingTiersTable(String lotCode) {
         try {
@@ -6378,7 +6389,8 @@ public class DrawScreen extends javax.swing.JFrame {
         txtResult.setText("");
         prgBar.setValue(0);
         prgBar.setString("0%");
-
+        
+        
         if ("KP".equals(selLotCode)) {
             txtSuperNO.setVisible(true);
             txtSuperNO.setEnabled(true);
@@ -6408,25 +6420,27 @@ public class DrawScreen extends javax.swing.JFrame {
             lblsuper.setVisible(false);
             lblsuper.setEnabled(false);
 
-            lblSchance.setVisible(true);
-            lblSchance2.setVisible(true);
-            txtSChance.setVisible(true);
-            txtSChance2.setVisible(true);
-            lblScWinners.setVisible(true);
-            txtSChance.setEnabled(true);
-            txtSChance2.setEnabled(true);
-            btnSchance.setEnabled(true);
+            lblSchance.setVisible(false);
+            lblSchance2.setVisible(false);
+            txtSChance.setVisible(false);
+            txtSChance2.setVisible(false);
+            lblScWinners.setVisible(false);
+            txtSChance.setEnabled(false);
+            txtSChance2.setEnabled(false);
+            btnSchance.setEnabled(false);
 
             lblSign.setVisible(true);
             cmbSign.setVisible(true);
 
             cmbLetter.setVisible(false);
             lblLet.setVisible(false);
-            lblSchance.setVisible(true);
-            lblSchance2.setVisible(true);
-            chkCustomSec.setVisible(true);
-            btnScClear.setVisible(true);
-            btnCalSecChance.setVisible(true);
+            lblSchance.setVisible(false);
+            lblSchance2.setVisible(false);
+            chkCustomSec.setVisible(false);
+            btnScClear.setVisible(false);
+            btnCalSecChance.setVisible(false);
+            btnSchance.setVisible(false);
+
         }
 
         loadTodayDrawDetails();

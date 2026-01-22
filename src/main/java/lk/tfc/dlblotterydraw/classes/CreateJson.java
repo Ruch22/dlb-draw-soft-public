@@ -57,12 +57,14 @@ public class CreateJson {
 
             List<LinkedHashMap<String, Object>> winningNos = new LinkedList<>();
             while(rsWinningNos != null && rsWinningNos.next()){
-                LinkedHashMap<String, Object> newWin = new LinkedHashMap<>();                
-                newWin.put("Type", rsWinningNos.getString("type"));
-                newWin.put("Code", rsWinningNos.getString("code"));
-                newWin.put("Value", rsWinningNos.getString("no_value"));
-                newWin.put("Description", rsWinningNos.getObject("description"));
-                winningNos.add(newWin);
+                if(ticketCode.equals("KP") || (ticketCode.equals("LW") && !rsWinningNos.getString("type").startsWith("Special"))){
+                    LinkedHashMap<String, Object> newWin = new LinkedHashMap<>();                
+                    newWin.put("Type", rsWinningNos.getString("type"));
+                    newWin.put("Code", rsWinningNos.getString("code"));
+                    newWin.put("Value", rsWinningNos.getString("no_value"));
+                    newWin.put("Description", rsWinningNos.getObject("description"));
+                    winningNos.add(newWin);
+                }
             } 
 
             List<LinkedHashMap<String, Object>> prizeCodes = new LinkedList<>();
@@ -117,11 +119,14 @@ public class CreateJson {
                         }
                     }
                 }
-                newFile.put("Type", rsFileCat.getString("type"));
-                newFile.put("Description", rsFileCat.getString("description"));
-                newFile.put("Filename", fName);
-                newFile.put("Checksum", fChecksum);
-                files.add(newFile);
+                
+                if(ticketCode.equals("KP") || (ticketCode.equals("LW") && !rsFileCat.getString("type").startsWith("Special"))){
+                    newFile.put("Type", rsFileCat.getString("type"));
+                    newFile.put("Description", rsFileCat.getString("description"));
+                    newFile.put("Filename", fName);
+                    newFile.put("Checksum", fChecksum);
+                    files.add(newFile);
+                }
             }
 
             mainMap.put("GameSeries", gameSeries);

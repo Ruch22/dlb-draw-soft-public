@@ -172,7 +172,7 @@ public class CreateXml_LW {
                 results.appendChild(document.adoptNode(prize));
             }
             
-            
+            /*
             //second chance 1 winners only for lagna wasana
             //win prize 2 - second chance 
             Element prize2 = document.createElement("prize");
@@ -267,7 +267,7 @@ public class CreateXml_LW {
             prize22.appendChild(document.adoptNode(pCount22));
             prize22.appendChild(document.adoptNode(pGame22));
 
-            /*
+            
             //agents            
             if (spc2Cnt > 0) {
                 while (rsWinSpc2 != null && rsWinSpc2.next()) {
@@ -308,9 +308,9 @@ public class CreateXml_LW {
 
                     prize22.appendChild(document.adoptNode(pAgent));
                 }
-            }*/
+            }
             results.appendChild(document.adoptNode(prize22));
-            
+            */
             
             
             //win prize 3 - jackpots
@@ -539,7 +539,7 @@ public class CreateXml_LW {
                 attributes.appendChild(document.adoptNode(att));
             }
             
-            results.appendChild(document.adoptNode(attributes));
+            //results.appendChild(document.adoptNode(attributes));
             
             
             
@@ -555,7 +555,7 @@ public class CreateXml_LW {
             root.appendChild(count);
             root.appendChild(next);
             root.appendChild(results);
-            root.appendChild(attributes);
+            //root.appendChild(attributes);
 
             TransformerFactory transformerFactory = TransformerFactory.newInstance();
             Transformer transformer = transformerFactory.newTransformer();

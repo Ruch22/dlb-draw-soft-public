@@ -903,28 +903,28 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageFooter>
-		<band height="167" splitType="Immediate">
+		<band height="156" splitType="Immediate">
 			<printWhenExpression><![CDATA[$F{prize_tier}.equals("10") || $F{prize_tier}.equals("11")]]></printWhenExpression>
 			<staticText>
-				<reportElement x="20" y="40" width="100" height="30" uuid="ab75f7c1-53a6-4b3f-a582-777872db0b04">
+				<reportElement x="20" y="31" width="100" height="30" uuid="ab75f7c1-53a6-4b3f-a582-777872db0b04">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[.................................. (AGM FINANCE)]]></text>
+				<text><![CDATA[.................................. (AGM .....................)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="160" y="40" width="100" height="30" uuid="0a18b90e-d26f-4225-bd5f-fd260253c718">
+				<reportElement x="160" y="31" width="100" height="30" uuid="0a18b90e-d26f-4225-bd5f-fd260253c718">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[.................................. (AGM MARKETING)]]></text>
+				<text><![CDATA[.................................. (AGM .....................)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="300" y="40" width="100" height="30" uuid="a880cb77-683a-4e4e-8473-2a28185faa32">
+				<reportElement x="300" y="31" width="100" height="30" uuid="a880cb77-683a-4e4e-8473-2a28185faa32">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -933,7 +933,7 @@
 				<text><![CDATA[.................................. (DGM FINANCE)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="440" y="40" width="100" height="30" uuid="61f04ddc-bbd8-45ae-a735-de94161ef309">
+				<reportElement x="440" y="31" width="100" height="30" uuid="61f04ddc-bbd8-45ae-a735-de94161ef309">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -942,7 +942,7 @@
 				<text><![CDATA[.................................. (DGM MARKETING)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="150" y="118" width="110" height="30" uuid="f59089d1-174d-481f-a50e-20b683144a73">
+				<reportElement x="150" y="109" width="110" height="30" uuid="f59089d1-174d-481f-a50e-20b683144a73">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -951,7 +951,7 @@
 				<text><![CDATA[.................................. (GENERAL MANAGER)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="300" y="118" width="110" height="30" uuid="1f50696c-be55-4755-99e1-0bc42970a48a">
+				<reportElement x="300" y="109" width="110" height="30" uuid="1f50696c-be55-4755-99e1-0bc42970a48a">
 					<printWhenExpression><![CDATA[$P{f_type} == 0]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -960,10 +960,10 @@
 				<text><![CDATA[.................................. (CHAIRMAN)]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="149" width="550" height="1" uuid="1e7e56d2-2f1a-4f3f-a26a-bb0c4650c3e6"/>
+				<reportElement x="0" y="140" width="550" height="1" uuid="1e7e56d2-2f1a-4f3f-a26a-bb0c4650c3e6"/>
 			</line>
 			<staticText>
-				<reportElement x="372" y="81" width="100" height="30" uuid="9acc7ae1-c9da-4d40-b3e4-00d3a280040a">
+				<reportElement x="372" y="72" width="100" height="30" uuid="9acc7ae1-c9da-4d40-b3e4-00d3a280040a">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -972,7 +972,7 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 3)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="232" y="81" width="100" height="30" uuid="ad95f86b-7bc0-42b8-b69f-e023ced1a069">
+				<reportElement x="232" y="72" width="100" height="30" uuid="ad95f86b-7bc0-42b8-b69f-e023ced1a069">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -981,7 +981,7 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 2)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="92" y="81" width="100" height="30" uuid="944384d2-acfb-4a3b-8e79-c6794f3d5cc2">
+				<reportElement x="92" y="72" width="100" height="30" uuid="944384d2-acfb-4a3b-8e79-c6794f3d5cc2">
 					<printWhenExpression><![CDATA[$P{f_type} == 1]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -990,12 +990,12 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 1)]]></text>
 			</staticText>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="10" y="149" width="267" height="16" uuid="e888f44e-dbea-401f-a06e-7f978ccd14e5"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<reportElement x="10" y="140" width="267" height="16" uuid="e888f44e-dbea-401f-a06e-7f978ccd14e5"/>
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="291" y="149" width="253" height="16" uuid="6a064972-0dac-49fd-96f7-9ca64f703f79"/>
+				<reportElement x="291" y="140" width="253" height="16" uuid="6a064972-0dac-49fd-96f7-9ca64f703f79"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Computer Operator: " + $F{operator}]]></textFieldExpression>
 			</textField>

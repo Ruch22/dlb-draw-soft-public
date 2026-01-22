@@ -712,7 +712,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageFooter>
-		<band height="145" splitType="Immediate">
+		<band height="137" splitType="Immediate">
 			<printWhenExpression><![CDATA[$F{prize_tier}.equals("10") || $F{prize_tier}.equals("11")]]></printWhenExpression>
 			<textField>
 				<reportElement x="21" y="10" width="516" height="20" uuid="ae53fe39-f104-42dc-8140-a792055aaabb"/>
@@ -751,15 +751,15 @@
 "www.dlb.lk"]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="-1" y="129" width="550" height="1" uuid="d4263960-1fe6-4f88-af60-e7431763e731"/>
+				<reportElement x="-1" y="117" width="550" height="1" uuid="d4263960-1fe6-4f88-af60-e7431763e731"/>
 			</line>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="9" y="129" width="267" height="16" uuid="7c0f2218-00ff-4de3-9611-ce4d72ee8286"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<reportElement x="9" y="117" width="267" height="16" uuid="7c0f2218-00ff-4de3-9611-ce4d72ee8286"/>
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="290" y="129" width="253" height="16" uuid="649f4075-d4d3-4106-a8ff-cd97b2b0189d"/>
+				<reportElement x="290" y="117" width="253" height="16" uuid="649f4075-d4d3-4106-a8ff-cd97b2b0189d"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Computer Operator: " + $F{operator}]]></textFieldExpression>
 			</textField>
