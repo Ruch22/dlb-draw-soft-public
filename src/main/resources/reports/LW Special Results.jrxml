@@ -755,7 +755,7 @@
 			</line>
 			<textField pattern="yyyy MMMM dd">
 				<reportElement x="9" y="117" width="267" height="16" uuid="7c0f2218-00ff-4de3-9611-ce4d72ee8286"/>
-				<textFieldExpression><![CDATA["2025 December 03    " +
+				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField pattern="yyyy MMMM dd">

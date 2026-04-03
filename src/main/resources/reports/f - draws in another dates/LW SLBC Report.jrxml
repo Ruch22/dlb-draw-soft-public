@@ -376,7 +376,7 @@
 			</textField>
 			<textField>
 				<reportElement x="30" y="768" width="264" height="18" uuid="66463e82-bbeb-4989-bc76-b23ef5d8e90d"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -512,7 +512,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 			</image>
 			<textField>
 				<reportElement x="30" y="769" width="264" height="18" uuid="7690210e-7a23-43e0-939a-528a1f8bfdfd"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField>
@@ -590,7 +590,7 @@ $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a")
 			</textField>
 			<textField>
 				<reportElement x="30" y="775" width="264" height="18" uuid="17d150d8-9cea-4c50-97a8-00a2381ba4a0"/>
-				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+				<textFieldExpression><![CDATA["2025 December 03    " +
 $F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 			<textField>

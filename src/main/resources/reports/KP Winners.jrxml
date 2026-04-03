@@ -13,6 +13,7 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="JDBC1"/>
 	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
 		<box>
 			<pen lineWidth="0.5" lineColor="#000000"/>
@@ -42,30 +43,108 @@
 	</style>
 	<subDataset name="subDs" uuid="86240c58-54e3-42c8-b00b-ce58613c0e20">
 		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="JDBC1"/>
 		<parameter name="ticket_code" class="java.lang.String"/>
 		<parameter name="draw_no" class="java.lang.String"/>
 		<queryString>
 			<![CDATA[{call lottery_new.rpt_get_winners($P{ticket_code}, $P{draw_no})}]]>
 		</queryString>
+		<field name="draw_time" class="java.time.LocalDateTime">
+			<property name="com.jaspersoft.studio.field.name" value="draw_time"/>
+			<property name="com.jaspersoft.studio.field.label" value="draw_time"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
+		<field name="known_name" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="known_name"/>
+			<property name="com.jaspersoft.studio.field.label" value="known_name"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="games"/>
+		</field>
 		<field name="prize_tier" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="prize_tier"/>
 			<property name="com.jaspersoft.studio.field.label" value="prize_tier"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+		</field>
+		<field name="prize_value" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.name" value="prize_value"/>
+			<property name="com.jaspersoft.studio.field.label" value="prize_value"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+		</field>
+		<field name="prize_description" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="prize_description"/>
+			<property name="com.jaspersoft.studio.field.label" value="prize_description"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="prizing_tiers"/>
+		</field>
+		<field name="today_super" class="java.lang.Double">
+			<property name="com.jaspersoft.studio.field.name" value="today_super"/>
+			<property name="com.jaspersoft.studio.field.label" value="today_super"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
+		<field name="draw_no" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="draw_no"/>
+			<property name="com.jaspersoft.studio.field.label" value="draw_no"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
+		<field name="draw_date" class="java.sql.Date">
+			<property name="com.jaspersoft.studio.field.name" value="draw_date"/>
+			<property name="com.jaspersoft.studio.field.label" value="draw_date"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
+		</field>
+		<field name="operator" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="operator"/>
+			<property name="com.jaspersoft.studio.field.label" value="operator"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="draws"/>
 		</field>
 		<field name="agent_code" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="agent_code"/>
 			<property name="com.jaspersoft.studio.field.label" value="agent_code"/>
 			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
 		</field>
+		<field name="ticket_no" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="ticket_no"/>
+			<property name="com.jaspersoft.studio.field.label" value="ticket_no"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+		</field>
+		<field name="agent_name_en" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_name_en"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_name_en"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+		</field>
+		<field name="agent_name_sin" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_name_sin"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_name_sin"/>
+		</field>
 		<field name="agent_name_sin_ttf" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="agent_name_sin_ttf"/>
 			<property name="com.jaspersoft.studio.field.label" value="agent_name_sin_ttf"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+		</field>
+		<field name="agent_name_tm" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_name_tm"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_name_tm"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+		</field>
+		<field name="agent_adrs_en" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_en"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_en"/>
 			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
 		</field>
 		<field name="agent_adrs_sin_ttf" class="java.lang.String">
 			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_sin_ttf"/>
 			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_sin_ttf"/>
 			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+		</field>
+		<field name="agent_adrs_sin" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_sin"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_sin"/>
+		</field>
+		<field name="agent_adrs_tm" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="agent_adrs_tm"/>
+			<property name="com.jaspersoft.studio.field.label" value="agent_adrs_tm"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="winners"/>
+		</field>
+		<field name="district_sin_ttf" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="district_sin_ttf"/>
+			<property name="com.jaspersoft.studio.field.label" value="district_sin_ttf"/>
 		</field>
 		<group name="prize_tier">
 			<groupExpression><![CDATA[$F{prize_tier}]]></groupExpression>
@@ -180,7 +259,7 @@
 			<band height="63">
 				<printWhenExpression><![CDATA[$F{prize_tier}.equals("1")]]></printWhenExpression>
 				<componentElement>
-					<reportElement x="16" y="33" width="516" height="30" uuid="99fd740b-c298-4b72-a5fd-a589ecf81f42">
+					<reportElement x="16" y="33" width="544" height="30" uuid="99fd740b-c298-4b72-a5fd-a589ecf81f42">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -225,12 +304,12 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="779daaa5-ec49-4c87-bcc9-906c3bb1f278">
+						<jr:column width="170" uuid="779daaa5-ec49-4c87-bcc9-906c3bb1f278">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="f6736cd4-c3cf-4d1f-b973-d1c5a922b841"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="f6736cd4-c3cf-4d1f-b973-d1c5a922b841"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
@@ -238,16 +317,29 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="216" uuid="a3ea6651-75af-4dde-a6f1-9b95df3c3cb6">
+						<jr:column width="180" uuid="a3ea6651-75af-4dde-a6f1-9b95df3c3cb6">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="211" height="27" uuid="883706ea-99f3-4d7b-b2da-c859ed337780"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="883706ea-99f3-4d7b-b2da-c859ed337780"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="94" uuid="3e4fb8c8-739c-4000-b37f-3c6418c3b8ab">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table_TD" height="30">
+								<box topPadding="3" leftPadding="5" bottomPadding="0" rightPadding="0"/>
+								<textField>
+									<reportElement x="0" y="0" width="89" height="27" uuid="2d432d4b-84c9-44dc-9b4f-f04d6e8cd20b"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="14"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -272,7 +364,7 @@
 			<band height="63">
 				<printWhenExpression><![CDATA[$F{prize_tier}.equals("2")]]></printWhenExpression>
 				<componentElement>
-					<reportElement x="16" y="33" width="516" height="30" uuid="de01c49a-282d-452c-8d90-a836b6118f3e">
+					<reportElement x="16" y="33" width="544" height="30" uuid="de01c49a-282d-452c-8d90-a836b6118f3e">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -317,12 +409,12 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="207acc47-a929-4dde-8a0b-1aad57d73f15">
+						<jr:column width="170" uuid="207acc47-a929-4dde-8a0b-1aad57d73f15">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="494bc5a3-6bf7-4fc0-9ee0-4b8cd7ddcc6f"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="494bc5a3-6bf7-4fc0-9ee0-4b8cd7ddcc6f"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
@@ -330,16 +422,29 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="216" uuid="28b74f69-0f46-47a9-bb40-d3630d626583">
+						<jr:column width="180" uuid="28b74f69-0f46-47a9-bb40-d3630d626583">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="211" height="27" uuid="519cebb8-82df-41ac-8a12-38c86046cf18"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="519cebb8-82df-41ac-8a12-38c86046cf18"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="94" uuid="55aefd2a-cd7d-432d-95d1-fa7bc8d4edcc">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table_TD" height="30">
+								<box topPadding="3" leftPadding="5"/>
+								<textField>
+									<reportElement x="0" y="0" width="89" height="27" uuid="415a2d62-4615-46c4-b8b3-094524ef639e"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="14"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -364,7 +469,7 @@
 			<band height="63">
 				<printWhenExpression><![CDATA[$F{prize_tier}.equals("3")]]></printWhenExpression>
 				<componentElement>
-					<reportElement x="16" y="33" width="516" height="30" uuid="4066d604-c7e7-4fc7-85dd-e2d33dd1d36c">
+					<reportElement x="16" y="33" width="544" height="30" uuid="4066d604-c7e7-4fc7-85dd-e2d33dd1d36c">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -409,12 +514,12 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="03587cd5-898c-433a-9eb9-413d6ffcc516">
+						<jr:column width="170" uuid="03587cd5-898c-433a-9eb9-413d6ffcc516">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="db911bd8-c554-4fd8-b0b0-ba49fa875d05"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="db911bd8-c554-4fd8-b0b0-ba49fa875d05"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
@@ -422,16 +527,29 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="216" uuid="decaf3fa-d142-407e-ad40-1609a3379c8a">
+						<jr:column width="180" uuid="decaf3fa-d142-407e-ad40-1609a3379c8a">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="211" height="27" uuid="08e33cab-b949-471b-abdc-ab661dc4ece0"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="08e33cab-b949-471b-abdc-ab661dc4ece0"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="94" uuid="541de9ca-b49c-4cd9-aa42-1b0227b0ec03">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table_TD" height="30">
+								<box topPadding="3" leftPadding="5"/>
+								<textField>
+									<reportElement x="0" y="0" width="89" height="27" uuid="f4b617c3-9ff8-4b5e-a8b1-37a43669d59e"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="14"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -456,7 +574,7 @@
 			<band height="63">
 				<printWhenExpression><![CDATA[$F{prize_tier}.equals("4")]]></printWhenExpression>
 				<componentElement>
-					<reportElement x="16" y="33" width="516" height="30" uuid="d2e13639-b609-453b-91ed-b948d5009ad2">
+					<reportElement x="16" y="33" width="544" height="30" uuid="d2e13639-b609-453b-91ed-b948d5009ad2">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -501,12 +619,12 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="e303a085-f1c0-452f-8f42-460ba480bd63">
+						<jr:column width="170" uuid="e303a085-f1c0-452f-8f42-460ba480bd63">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="c8f64e33-dee4-419a-9ada-ebbdb9ad2506"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="c8f64e33-dee4-419a-9ada-ebbdb9ad2506"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
@@ -514,16 +632,29 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="216" uuid="cd603a1d-48f4-4568-9431-d61f2fbe9734">
+						<jr:column width="180" uuid="cd603a1d-48f4-4568-9431-d61f2fbe9734">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="211" height="27" uuid="2ac8a24a-edf9-4808-89c5-170f9c1b2f02"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="2ac8a24a-edf9-4808-89c5-170f9c1b2f02"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="94" uuid="3404297b-71e8-4eff-bd3d-5e8173fedba6">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table_TD" height="30">
+								<box topPadding="3" leftPadding="5"/>
+								<textField>
+									<reportElement x="0" y="0" width="89" height="27" uuid="36ec132b-45e1-4764-b422-af55a189de1b"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="14"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -548,7 +679,7 @@
 			<band height="63">
 				<printWhenExpression><![CDATA[$F{prize_tier}.equals("5")]]></printWhenExpression>
 				<componentElement>
-					<reportElement x="16" y="33" width="516" height="30" uuid="4ca285ac-59a0-4ee5-a617-28c6f546e3b1">
+					<reportElement x="16" y="33" width="544" height="30" uuid="4ca285ac-59a0-4ee5-a617-28c6f546e3b1">
 						<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 						<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
 						<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
@@ -593,12 +724,12 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="200" uuid="bc2f4aa6-ef76-4272-80b8-9791547ea4d4">
+						<jr:column width="170" uuid="bc2f4aa6-ef76-4272-80b8-9791547ea4d4">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="195" height="27" uuid="14301c5f-8202-4c56-94c3-940abd25bcba"/>
+									<reportElement x="0" y="0" width="165" height="27" uuid="14301c5f-8202-4c56-94c3-940abd25bcba"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
@@ -606,16 +737,29 @@
 								</textField>
 							</jr:detailCell>
 						</jr:column>
-						<jr:column width="216" uuid="18c98d78-3bc1-4111-b9fb-12b4c36329b3">
+						<jr:column width="180" uuid="18c98d78-3bc1-4111-b9fb-12b4c36329b3">
 							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
 							<jr:detailCell style="Table_TD" height="30">
 								<box topPadding="3" leftPadding="5"/>
 								<textField>
-									<reportElement x="0" y="0" width="211" height="27" uuid="3ca969b1-9673-4e58-b633-207f75432004"/>
+									<reportElement x="0" y="0" width="175" height="27" uuid="3ca969b1-9673-4e58-b633-207f75432004"/>
 									<textElement>
 										<font fontName="FMAbhaya" size="14"/>
 									</textElement>
 									<textFieldExpression><![CDATA[$F{agent_adrs_sin_ttf}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="94" uuid="9523f086-529c-40ae-8caa-444b00549dbf">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:detailCell style="Table_TD" height="30">
+								<box topPadding="3" leftPadding="5"/>
+								<textField>
+									<reportElement x="0" y="0" width="89" height="27" uuid="84ac1efd-ca95-46e4-85c5-32056eaa1e26"/>
+									<textElement>
+										<font fontName="FMAbhaya" size="14"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$F{district_sin_ttf}]]></textFieldExpression>
 								</textField>
 							</jr:detailCell>
 						</jr:column>
@@ -783,14 +927,14 @@
 				<text><![CDATA[.................................. (PANEL MEMBER 1)]]></text>
 			</staticText>
 			<textField pattern="yyyy MMMM dd">
-				<reportElement x="12" y="211" width="258" height="16" uuid="5f961e84-9ed6-4333-b64d-963663b4a94c"/>
-				<textFieldExpression><![CDATA["2025 December 03    " +
-$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
-			</textField>
-			<textField pattern="yyyy MMMM dd">
 				<reportElement x="291" y="211" width="253" height="16" uuid="f139a5a8-8ecb-47b5-bc60-0c6b0a8c21f5"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Computer Operator: " + $F{operator}]]></textFieldExpression>
+			</textField>
+			<textField pattern="yyyy MMMM dd">
+				<reportElement x="12" y="211" width="258" height="16" uuid="e7412510-8666-4414-b8b3-92bde5de4409"/>
+				<textFieldExpression><![CDATA[$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("yyyy MMMM dd")) + "    " +
+$F{draw_time}.format( java.time.format.DateTimeFormatter.ofPattern("hh:mm:ss a"))]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
