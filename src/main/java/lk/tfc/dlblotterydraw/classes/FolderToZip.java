@@ -20,17 +20,25 @@ import net.lingala.zip4j.model.enums.CompressionMethod;
 import net.lingala.zip4j.model.enums.EncryptionMethod;
 
 public class FolderToZip {
+    
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(FolderToZip.class);
 
-    public void zipFolderBkp(String sourceFolderPath, String zipPath){
-        try{
-            ZipOutputStream zos = new ZipOutputStream(new FileOutputStream(Paths.get(zipPath).toFile()));
-                    
-            Files.walkFileTree(Paths.get(sourceFolderPath), new FileVisitor<Path>() {
+    public void zipFolderBkp(String sourceFolderPath, String zipPath) throws IOException {
+        Path sourcePath = Paths.get(sourceFolderPath).toRealPath(); // canonical
+        Path zipFilePath = Paths.get(zipPath).toAbsolutePath();
+
+        log.info("Zipping folder: {} -> {}", sourcePath, zipFilePath);
+
+        try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(zipFilePath))) {
+
+            Files.walkFileTree(sourcePath, new FileVisitor<Path>() {
+
                 @Override
                 public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
-                    if (!sourceFolderPath.equals(dir)) {
-                        String zipEntryName = Paths.get(sourceFolderPath).relativize(dir).toString() + "/";
-                        zos.putNextEntry(new ZipEntry(zipEntryName));
+
+                    if (!sourcePath.equals(dir)) {
+                        String entryName = sourcePath.relativize(dir).toString().replace("\\", "/") + "/";
+                        zos.putNextEntry(new ZipEntry(entryName));
                         zos.closeEntry();
                     }
                     return FileVisitResult.CONTINUE;
@@ -38,15 +46,19 @@ public class FolderToZip {
 
                 @Override
                 public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-                    String zipEntryName = Paths.get(sourceFolderPath).relativize(file).toString();
-                    zos.putNextEntry(new ZipEntry(zipEntryName));
+
+                    String entryName = sourcePath.relativize(file).toString().replace("\\", "/");
+
+                    zos.putNextEntry(new ZipEntry(entryName));
                     Files.copy(file, zos);
                     zos.closeEntry();
+
                     return FileVisitResult.CONTINUE;
                 }
 
                 @Override
                 public FileVisitResult visitFileFailed(Path file, IOException exc) throws IOException {
+                    log.warn("Failed to access file: {}", file, exc);
                     return FileVisitResult.CONTINUE;
                 }
 
@@ -56,44 +68,69 @@ public class FolderToZip {
                 }
             });
 
-            System.out.println("Folder successfully compressed into ZIP file.");
-        }
-        catch(Exception e){
-            e.printStackTrace();
+            log.info("Folder successfully compressed into ZIP file: {}", zipFilePath);
+
+        } catch (IOException e) {
+            log.error("Error while zipping folder: {}", sourceFolderPath, e);
+            throw e;
         }
     }
     
-    public void zipFolder(String sourceFolderPath, String zipPath) {
+    public void zipFolder(String sourceFolderPath, String zipPath) throws IOException {
+        Path sourcePath = Paths.get(sourceFolderPath).toRealPath(); // canonical
+        Path zipFilePath = Paths.get(zipPath).toAbsolutePath();
 
-        try {
-            File directory = new File(sourceFolderPath);
-            File[] files = directory.listFiles();
+        log.info("Creating ZIP from folder: {} -> {}", sourcePath, zipFilePath);
 
-            if (files != null) {
-                for (File fileToAdd : files) {
-                    Path path = fileToAdd.toPath();
-                    String fName = path.getFileName().toString();
-                    
-                    if (!fName.contains("_SalesTickets")) {
-                        ZipFile zipFile = new ZipFile(zipPath);
+        File directory = sourcePath.toFile();
+        File[] files = directory.listFiles();
 
-                        // Set zip parameters
-                        ZipParameters zipParameters = new ZipParameters();
-                        zipParameters.setCompressionMethod(CompressionMethod.DEFLATE); // set compression method
-                        zipParameters.setCompressionLevel(CompressionLevel.NORMAL); // set compression level
-                        //zipParameters.setEncryptFiles(true); // enable encryption
-                        zipParameters.setEncryptionMethod(EncryptionMethod.ZIP_STANDARD); // set encryption method
-
-                        // Add the text file to the zip file
-                        zipFile.addFile(fileToAdd, zipParameters);
-
-                        System.out.println("ZIP file created successfully.");
-                    }
-                }
-            }
-        } catch (IOException ex) {
-            Logger.getLogger(FolderToZip.class.getName()).log(Level.SEVERE, null, ex);
+        if (files == null || files.length == 0) {
+            log.warn("No files found in directory: {}", sourceFolderPath);
+            return;
         }
 
+        try (net.lingala.zip4j.ZipFile zipFile = new net.lingala.zip4j.ZipFile(zipFilePath.toFile())) {
+
+            // Common ZIP parameters
+            net.lingala.zip4j.model.ZipParameters zipParameters = new net.lingala.zip4j.model.ZipParameters();
+            zipParameters.setCompressionMethod(net.lingala.zip4j.model.enums.CompressionMethod.DEFLATE);
+            zipParameters.setCompressionLevel(net.lingala.zip4j.model.enums.CompressionLevel.NORMAL);
+
+            // encryption (enable only if needed)
+            // zipParameters.setEncryptFiles(true);
+            // zipParameters.setEncryptionMethod(net.lingala.zip4j.model.enums.EncryptionMethod.ZIP_STANDARD);
+
+            for (File fileToAdd : files) {
+
+                Path filePath = fileToAdd.toPath().toRealPath(); // canonical
+                String fileName = filePath.getFileName().toString();
+
+                // skip unwanted files
+                if (fileName.contains("_SalesTickets")) {
+                    log.debug("Skipping file: {}", fileName);
+                    continue;
+                }
+
+                // safety check (if source path could be manipulated)
+                if (!filePath.startsWith(sourcePath)) {
+                    throw new SecurityException("File outside source directory: " + filePath);
+                }
+
+                try {
+                    zipFile.addFile(fileToAdd, zipParameters);
+                    log.debug("Added to ZIP: {}", fileName);
+                } catch (Exception e) {
+                    log.error("Failed to add file to ZIP: {}", fileName, e);
+                    throw e;
+                }
+            }
+
+            log.info("ZIP file created successfully: {}", zipFilePath);
+
+        } catch (IOException e) {
+            log.error("Error creating ZIP file: {}", zipPath, e);
+            throw e;
+        }
     }
 }

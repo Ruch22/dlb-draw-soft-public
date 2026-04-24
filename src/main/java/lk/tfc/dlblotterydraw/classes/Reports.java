@@ -7,10 +7,14 @@ import java.awt.image.RenderedImage;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.imageio.ImageIO;
@@ -30,6 +34,7 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperPrintManager;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPrintServiceExporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
@@ -38,11 +43,31 @@ import net.sf.jasperreports.view.JasperViewer;
 public class Reports {
     ReportUtils utils = new ReportUtils();
     
-    public void compileReport (String reportName, String outFolder, String outName, ResultSet rs, HashMap<String, Object> parameters, boolean isView, boolean isAsPdf, boolean isAsImage){
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Reports.class);
+    
+    public void compileReport (String reportName, String outFolder, String outName, ResultSet rs, HashMap<String, Object> parameters, boolean isView, boolean isAsPdf, boolean isAsImage) throws Exception{
         String reportTemplate = "/reports/" + reportName + ".jrxml";
         InputStream is = null;
-        String pdfPath = outFolder + "\\" + outName.replace(".pdf", "").replace(".PDF", "") + ".PDF";
-        String imgPath = outFolder + "\\" + outName.replace(".png", "").replace(".PNG", "") + ".PNG";
+        
+        Path baseDir = Paths.get(outFolder).toRealPath();
+        
+        //String pdfPath = outFolder + "\\" + outName.replace(".pdf", "").replace(".PDF", "") + ".PDF";
+        //String imgPath = outFolder + "\\" + outName.replace(".png", "").replace(".PNG", "") + ".PNG";
+        
+        String pdfFileName = outName.replaceAll("(?i)\\.pdf$", "") + ".PDF";
+        Path pdfPath = Paths.get(outFolder, pdfFileName).toRealPath();
+        
+        String imgFileName = outName.replaceAll("(?i)\\.png$", "") + ".PNG";
+        Path imgPath = Paths.get(outFolder, imgFileName).toRealPath();
+        
+        if (!pdfPath.startsWith(baseDir)) {
+            throw new Exception("PDF path is outside allowed base: " + pdfPath);
+        }
+
+        if (!imgPath.startsWith(baseDir)) {
+            throw new Exception("PNG path is outside allowed base: " + imgPath);
+        }
+        
         try {
             is = getClass().getResourceAsStream(reportTemplate);
             if (is == null) {
@@ -62,7 +87,7 @@ public class Reports {
             }
 
             if (isAsPdf){
-                saveAsPdf(jasperPrint, pdfPath);
+                saveAsPdf(jasperPrint, pdfPath.toString());
             }
             
             if (isView){
@@ -70,36 +95,130 @@ public class Reports {
             }
             
             if (isAsImage){
-                saveAsImage(jasperPrint, imgPath);
+                saveAsImage(jasperPrint, imgPath.toString());
             }
             
         } 
         catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(null, "Could not load the report template.\n\n--Error--\n" + e.getMessage(), "File not found", JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         } 
         catch (JRException e) {
             JOptionPane.showMessageDialog(null, "Unable to load the report template.\n\n--Error--\n" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         } catch (SQLException ex) {
-            Logger.getLogger(Reports.class.getName()).log(Level.SEVERE, null, ex);
+            log.error("Error compiling report", ex);
         } 
         finally {
             if (is != null) {
                 try {
                     is.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                   log.error("Error compiling report", e);
                 }
             }
         }
     }
     
-    public void compileReportWithDataSource (String reportName, String outFolder, String outName, ResultSet rs, HashMap<String, Object> parameters, boolean isView, boolean isAsPdf, boolean isAsImage){
+    public void compileReportWithoutDS (String reportName, String outFolder, String outName, HashMap<String, Object> parameters, boolean isView, boolean isAsPdf, boolean isAsImage, List<Map<String, Object>> data) throws Exception{
         String reportTemplate = "/reports/" + reportName + ".jrxml";
         InputStream is = null;
-        String pdfPath = outFolder + "\\" + outName.replace(".pdf", "").replace(".PDF", "") + ".PDF";
-        String imgPath = outFolder + "\\" + outName.replace(".png", "").replace(".PNG", "") + ".PNG";
+        
+        Path baseDir = Paths.get(outFolder).toRealPath();
+        
+        //String pdfPath = outFolder + "\\" + outName.replace(".pdf", "").replace(".PDF", "") + ".PDF";
+        //String imgPath = outFolder + "\\" + outName.replace(".png", "").replace(".PNG", "") + ".PNG";
+        
+        String pdfFileName = outName.replaceAll("(?i)\\.pdf$", "") + ".PDF";
+        Path pdfPath = Paths.get(outFolder, pdfFileName);
+        
+        String imgFileName = outName.replaceAll("(?i)\\.png$", "") + ".PNG";
+        Path imgPath = Paths.get(outFolder, imgFileName);
+        
+        if (!pdfPath.startsWith(baseDir)) {
+            throw new Exception("PDF path is outside allowed base: " + pdfPath);
+        }
+
+        if (!imgPath.startsWith(baseDir)) {
+            throw new Exception("PNG path is outside allowed base: " + imgPath);
+        }
+        
+        try {
+            is = getClass().getResourceAsStream(reportTemplate);
+            if (is == null) {
+                throw new IllegalArgumentException("Template not found at " + reportTemplate);
+            }
+            Connection con = DbConfig.getConnection();
+            
+            JasperReport jasperReport = JasperCompileManager.compileReport(is);
+            JasperPrint jasperPrint;
+            
+            JRBeanCollectionDataSource ds = new JRBeanCollectionDataSource(data);
+            
+            if (reportName.contains("Prize")){
+                jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, ds);
+            }
+            else{
+                jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, con);
+            }            
+
+            if (isAsPdf){
+                saveAsPdf(jasperPrint, pdfPath.toString());
+            }
+            
+            if (isView){
+                viewReport(jasperPrint, reportName);
+            }
+            
+            if (isAsImage){
+                saveAsImage(jasperPrint, imgPath.toString());
+            }
+            
+        } 
+        catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(null, "Could not load the report template.\n\n--Error--\n" + e.getMessage(), "File not found", JOptionPane.ERROR_MESSAGE);
+            log.error("Error compiling report", e);
+        } 
+        catch (JRException e) {
+            JOptionPane.showMessageDialog(null, "Unable to load the report template.\n\n--Error--\n" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            log.error("Error compiling report", e);
+        } catch (SQLException ex) {
+            log.error("Error compiling report", ex);
+        } 
+        finally {
+            if (is != null) {
+                try {
+                    is.close();
+                } catch (IOException e) {
+                   log.error("Error compiling report", e);
+                }
+            }
+        }
+    }
+    
+    public void compileReportWithDataSource (String reportName, String outFolder, String outName, ResultSet rs, HashMap<String, Object> parameters, boolean isView, boolean isAsPdf, boolean isAsImage) throws IOException, Exception{
+        String reportTemplate = "/reports/" + reportName + ".jrxml";
+        InputStream is = null;
+        
+        Path baseDir = Paths.get(outFolder).toRealPath();
+        
+        //String pdfPath = outFolder + "\\" + outName.replace(".pdf", "").replace(".PDF", "") + ".PDF";
+        //String imgPath = outFolder + "\\" + outName.replace(".png", "").replace(".PNG", "") + ".PNG";
+        
+        String pdfFileName = outName.replaceAll("(?i)\\.pdf$", "") + ".PDF";
+        Path pdfPath = Paths.get(outFolder, pdfFileName).toRealPath();
+        
+        String imgFileName = outName.replaceAll("(?i)\\.png$", "") + ".PNG";
+        Path imgPath = Paths.get(outFolder, imgFileName).toRealPath();
+        
+        if (!pdfPath.startsWith(baseDir)) {
+            throw new Exception("PDF path is outside allowed base: " + pdfPath);
+        }
+
+        if (!imgPath.startsWith(baseDir)) {
+            throw new Exception("PNG path is outside allowed base: " + imgPath);
+        }
+        
         try {
             HashMap<String, Object> passParam = new HashMap<>();
             is = getClass().getResourceAsStream(reportTemplate);
@@ -112,7 +231,7 @@ public class Reports {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, rsDs);
 
             if (isAsPdf){
-                saveAsPdf(jasperPrint, pdfPath);
+                saveAsPdf(jasperPrint, pdfPath.toString());
             }
             
             if (isView){
@@ -120,24 +239,24 @@ public class Reports {
             }
             
             if (isAsImage){
-                saveAsImage(jasperPrint, imgPath);
+                saveAsImage(jasperPrint, imgPath.toString());
             }
             
         } 
         catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(null, "Could not load the report template.\n\n--Error--\n" + e.getMessage(), "File not found", JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         } 
         catch (JRException e) {
             JOptionPane.showMessageDialog(null, "Unable to load the report template.\n\n--Error--\n" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         } 
         finally {
             if (is != null) {
                 try {
                     is.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    log.error("Error compiling report", e);
                 }
             }
         }
@@ -154,17 +273,17 @@ public class Reports {
             viewer.setVisible(true);
         }
         catch(Exception e){
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         }
     }
     
     private void saveAsPdf(JasperPrint jasperPrint, String pdfPath){
         try{
             JasperExportManager.exportReportToPdfFile(jasperPrint, pdfPath);
-            System.out.println("Report saved as pdf.");
+            log.info("Report saved as pdf.");
         }
         catch(Exception e){
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         }
     }
     
@@ -195,7 +314,7 @@ public class Reports {
             exporter.exportReport();
         }
         catch(Exception e){
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         }
     }
     
@@ -205,10 +324,10 @@ public class Reports {
             
             File outputfile = new File(imgPath);
             ImageIO.write((RenderedImage) image, "png", outputfile);
-            System.out.println("Report saved as image.");
+            log.info("Report saved as image.");
         }
         catch(Exception e){
-            e.printStackTrace();
+            log.error("Error compiling report", e);
         }
     }
 }

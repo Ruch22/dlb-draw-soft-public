@@ -1,9 +1,12 @@
 package lk.tfc.dlblotterydraw.classes;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
 import javax.xml.parsers.*;
 import javax.xml.transform.*;
 import javax.xml.transform.dom.DOMSource;
@@ -11,12 +14,14 @@ import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.*;
 
 public class CreateXml_LW_Second_Chance {
+    
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateXml_LW_Second_Chance.class);
 
     DbUtils utils = new DbUtils();
     
     public void createXml(String ticketCode, String ticketName, String drawNo, String drawDate, String outPath, ResultSet rsWinSpc1, ResultSet rsWinSpc2, String spcNo1, String spcNo2, int prizeSpecial1, int prizeSpecial2, int spc1Cnt, int spc2Cnt) {
         try {        
-            ResultSet rsTiers = utils.getPrizeTiersViewOnlyByLotteryCode(ticketCode);
+            List<String[]> rsTiers = utils.getPrizeTiersViewOnlyByLotteryCode(ticketCode);
             String prizeSuperJackpot = "0";
             String prizeJackpot = "0";
             
@@ -84,17 +89,17 @@ public class CreateXml_LW_Second_Chance {
             //results
             Element results = document.createElement("results");
             //win prize 1 - base tiers
-            while(rsTiers != null && rsTiers.next()){
+            for (String[] row : rsTiers) {
                 Element prize = document.createElement("prize");
                 //code
                 Element pCode = document.createElement("code");
-                pCode.appendChild(document.createTextNode(rsTiers.getString("org_prize_code")));                
+                pCode.appendChild(document.createTextNode(row[1]));                
                 //index
                 Element pIndex = document.createElement("index");
-                pIndex.appendChild(document.createTextNode(rsTiers.getString("org_prize_code")));                
+                pIndex.appendChild(document.createTextNode(row[1]));                
                 //value
                 Element pValue = document.createElement("value");
-                pValue.appendChild(document.createTextNode(rsTiers.getString("prize_value")));                
+                pValue.appendChild(document.createTextNode(row[0]));                
                 //count
                 Element pCount = document.createElement("count");
                 pCount.appendChild(document.createTextNode("0"));
@@ -494,15 +499,29 @@ public class CreateXml_LW_Second_Chance {
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
             transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
 
-            String filePath = outPath + "\\" + ticketCode + "_XML_" + drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+//            String filePath = outPath + "\\" + ticketCode + "_XML_" + drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+//            DOMSource source = new DOMSource(document);
+//            StreamResult result = new StreamResult(filePath);
+//            transformer.transform(source, result);
+
+            Path baseDir = Paths.get(outPath).toRealPath();
+            String fileName = ticketCode + "_XML_" +drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+            Path xmlPath = baseDir.resolve(fileName).normalize();
+            
+            if (!xmlPath.startsWith(baseDir)) {
+                throw new SecurityException("Invalid output path: " + xmlPath);
+            }
+
+            String filePath = xmlPath.toString();
+
             DOMSource source = new DOMSource(document);
             StreamResult result = new StreamResult(filePath);
             transformer.transform(source, result);
 
-            System.out.println("XML file created!");
+            log.info("XML file created!");
         } 
         catch (Exception e) {
-            e.printStackTrace();
+            log.error("Error ", e);
         }
     }
 }

@@ -6,11 +6,15 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
@@ -25,72 +29,124 @@ import lk.tfc.dlblotterydraw.Main;
 
 public class CreateJson {  
     
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateJson.class);
+    
     DbUtils utils = new DbUtils();
     SHA256 sha256 = new SHA256();
     
-    public void createJson(String ticketCode, String drawNo, String drawDate, String drawDay, String dayCode, String agentFname, String salesFilePath, String outputPath) {
+    String cn_known_name = "";
+    String cn_known_name_sinhala = "";
+    String cn_known_name_tamil = "";
+    String cn_int_short_code = "";
+    String cn_org_short_code = "";
+    String cn_org_index_code = "";
+    String cn_retail_price = "";
+    String cn_sc_status = "";
+    String cn_sc_start = "";
+    String cn_sc_end = "";
+    String cn_percentage = "";
+    String cn_base_super = "";
+    String cn_ball_count = "";
+    String cn_tickets_per_book = "";
+    String cn_active_status = "";
+    String cn_special_prize = "";
+    String cn_sc_status_2 = "";
+    String cn_sc_start_2 = "";
+    String cn_sc_end_2 = "";
+    String cn_special_prize_2 = "";
+    String cn_print_ticket_end = "";
+    
+    public void createJson(String ticketCode, String drawNo, String drawDate, String drawDay, String dayCode, String agentFname, String salesFilePath, String outputPath) throws IOException, SQLException {
         try {
             File salesFile = new File(salesFilePath);
-            ResultSet rsGame = utils.getGameDetailsByCode(ticketCode);            
-            rsGame.next();
+            List<String[]> rsGame = utils.getGameDetailsByCode(ticketCode);
             
-            ResultSet rsWinningNos = utils.getJsonWinningNos(ticketCode, drawNo);
-            ResultSet rsPrizeTiers = utils.getJsonPrizeTiers(ticketCode);
-            ResultSet rsThisDraw = utils.getJsonThisDrawPrize(ticketCode, drawNo);
-            ResultSet rsThisDraw2 = utils.getJsonThisDrawPrize(ticketCode, drawNo);
-            ResultSet rsNextDraw = utils.getJsonNextDrawPrize(ticketCode, drawNo);
-            ResultSet rsFileCat = utils.getJsonFileCategory(ticketCode);
+            for (String[] row : rsGame) {
+                cn_known_name = row[0];
+                cn_known_name_sinhala = row[1];
+                cn_known_name_tamil = row[2];
+                cn_int_short_code = row[3];
+                cn_org_short_code = row[4];
+                cn_org_index_code = row[5];
+                cn_retail_price = row[6];
+                cn_sc_status = row[7];
+                cn_sc_start = row[8];
+                cn_sc_end = row[9];
+                cn_percentage = row[10];
+                cn_base_super = row[11];
+                cn_ball_count = row[12];
+                cn_tickets_per_book = row[13];
+                cn_active_status = row[14];
+                cn_special_prize = row[15];
+                cn_sc_status_2 = row[16];
+                cn_sc_start_2 = row[17];
+                cn_sc_end_2 = row[18];
+                cn_special_prize_2 = row[19];
+                cn_print_ticket_end = row[20];
+            }
             
-            rsThisDraw2.next();
-            
+            List<String[]> rsWinningNos = utils.getJsonWinningNos(ticketCode, drawNo);
+            List<String[]> rsPrizeTiers = utils.getJsonPrizeTiers(ticketCode);
+            List<String[]> rsThisDraw = utils.getJsonThisDrawPrize(ticketCode, drawNo);
+            List<String[]> rsNextDraw = utils.getJsonNextDrawPrize(ticketCode, drawNo);
+            List<String[]> rsFileCat = utils.getJsonFileCategory(ticketCode);
+                        
             OffsetDateTime currentDateTime = OffsetDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSSSSSX");
             
             LinkedHashMap<String, Object> mainMap = new LinkedHashMap<>();
 
+            double total_price = 0;
+            double today_super = 0;
+
+            for(String[] row : rsThisDraw){
+                total_price = Double.parseDouble(row[0]);
+                today_super = Double.parseDouble(row[1]);
+            }
+
             String gameSeries = ticketCode;
-            String gameDescription = rsGame.getString("known_name").toUpperCase() + " " + drawDay;
+            String gameDescription = cn_known_name.toUpperCase() + " " + drawDay;
             String drawnTime = currentDateTime.format(formatter);
             String salesFileChecksum = sha256.getFileChecksum(salesFilePath);
-            BigDecimal totalPayable = new BigDecimal(rsThisDraw2.getDouble("total_price"));
+            BigDecimal totalPayable = new BigDecimal(total_price);
             String salesFileName = salesFile.getName();
 
             List<LinkedHashMap<String, Object>> winningNos = new LinkedList<>();
-            while(rsWinningNos != null && rsWinningNos.next()){
-                if(ticketCode.equals("KP") || (ticketCode.equals("LW") && !rsWinningNos.getString("type").startsWith("Special"))){
+            for(String[] row : rsWinningNos){
+                if(ticketCode.equals("KP") || (ticketCode.equals("LW") && !row[0].startsWith("Special"))){
                     LinkedHashMap<String, Object> newWin = new LinkedHashMap<>();                
-                    newWin.put("Type", rsWinningNos.getString("type"));
-                    newWin.put("Code", rsWinningNos.getString("code"));
-                    newWin.put("Value", rsWinningNos.getString("no_value"));
-                    newWin.put("Description", rsWinningNos.getObject("description"));
+                    newWin.put("Type", row[0]);
+                    newWin.put("Code", row[1]);
+                    newWin.put("Value", row[2]);
+                    newWin.put("Description", row[3]);
                     winningNos.add(newWin);
                 }
             } 
 
             List<LinkedHashMap<String, Object>> prizeCodes = new LinkedList<>();
-            while (rsPrizeTiers != null && rsPrizeTiers.next()) {
+            for(String[] row : rsPrizeTiers){
                 LinkedHashMap<String, Object> newPrize = new LinkedHashMap<>();
-                newPrize.put("Code", rsPrizeTiers.getString("org_prize_code"));
-                newPrize.put("PrizeType", rsPrizeTiers.getString("prize_type"));
-                newPrize.put("Description", rsPrizeTiers.getObject("prize_description"));
-                newPrize.put("Value", new BigDecimal(rsPrizeTiers.getDouble("prize_value")));
+                newPrize.put("Code", row[0]);
+                newPrize.put("PrizeType", row[1]);
+                newPrize.put("Description", row[2]);
+                newPrize.put("Value", new BigDecimal(Double.parseDouble(row[3])));
                 prizeCodes.add(newPrize);
             }
 
             List<LinkedHashMap<String, Object>> thisDrawPrizes = new LinkedList<>();
-            while (rsThisDraw != null && rsThisDraw.next()) {
+            for(String[] row : rsThisDraw){
                 LinkedHashMap<String, Object> newDraw = new LinkedHashMap<>();
                 newDraw.put("Description", "This Draw First Prize (Super Jackpot)");
-                newDraw.put("Value", new BigDecimal(rsThisDraw.getDouble("today_super")).setScale(2, RoundingMode.HALF_UP));
+                newDraw.put("Value", new BigDecimal(today_super).setScale(2, RoundingMode.HALF_UP));
                 newDraw.put("PrizeCode", "01");
                 thisDrawPrizes.add(newDraw);
             }
 
             List<LinkedHashMap<String, Object>> nextDrawPrizes = new LinkedList<>();
-            while (rsNextDraw != null && rsNextDraw.next()) {
+            for(String[] row : rsNextDraw){
                 LinkedHashMap<String, Object> newDraw = new LinkedHashMap<>();
                 newDraw.put("Description", "Next Draw First Prize (Super Jackpot)");
-                newDraw.put("Value", new BigDecimal(rsNextDraw.getDouble("next_super")).setScale(2, RoundingMode.HALF_UP));
+                newDraw.put("Value", new BigDecimal(Double.parseDouble(row[0])).setScale(2, RoundingMode.HALF_UP));
                 newDraw.put("PrizeCode", "01");
                 nextDrawPrizes.add(newDraw);
             }
@@ -99,8 +155,8 @@ public class CreateJson {
             File[] fl = folder.listFiles();          
             
             List<LinkedHashMap<String, Object>> files = new LinkedList<>();
-            while (rsFileCat != null && rsFileCat.next()) {
-                String fKeyword = rsFileCat.getString("keyword").toUpperCase();
+            for(String[] row : rsFileCat){
+                String fKeyword = row[0].toUpperCase();
                 String fName = "";
                 String fChecksum = "";
                 
@@ -120,9 +176,9 @@ public class CreateJson {
                     }
                 }
                 
-                if(ticketCode.equals("KP") || (ticketCode.equals("LW") && !rsFileCat.getString("type").startsWith("Special"))){
-                    newFile.put("Type", rsFileCat.getString("type"));
-                    newFile.put("Description", rsFileCat.getString("description"));
+                if(ticketCode.equals("KP") || (ticketCode.equals("LW") && !row[1].startsWith("Special"))){
+                    newFile.put("Type", row[1]);
+                    newFile.put("Description", row[2]);
                     newFile.put("Filename", fName);
                     newFile.put("Checksum", fChecksum);
                     files.add(newFile);
@@ -147,36 +203,54 @@ public class CreateJson {
             String jsonString = objectMapper.writeValueAsString(mainMap);
 
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            JsonElement je = JsonParser.parseString​(jsonString);
+            JsonElement je = JsonParser.parseString(jsonString);
             String prettyJson = gson.toJson(je);
 
-            //System.out.println(prettyJson);
-            String filePath = outputPath + "\\" + folder.getName().toUpperCase() + ".json";
+            Path baseDir = Paths.get(outputPath).toRealPath(); // allowed base
+            String jsonFileName = folder.getName().toUpperCase() + ".json";
+            Path jsonPath = baseDir.resolve(jsonFileName).normalize();
+
+            // Validate
+            if (!jsonPath.startsWith(baseDir)) {
+                throw new SecurityException("Invalid JSON path: " + jsonPath);
+            }
+
+            String filePath = jsonPath.toString();
             writeFile(filePath, prettyJson);
-            
-            //write json checksum
-            String jsonCheckPath = filePath + "_Checksum.txt";
+
+            // checksum file
+            String checksumFileName = jsonFileName + "_Checksum.txt";
+            Path checksumPath = baseDir.resolve(checksumFileName).normalize();
+
+            // Validate
+            if (!checksumPath.startsWith(baseDir)) {
+                throw new SecurityException("Invalid checksum path: " + checksumPath);
+            }
+
+            String jsonCheckPath = checksumPath.toString();
             String jsonChecksum = sha256.getFileChecksum(filePath);
             writeFile(jsonCheckPath, jsonChecksum);
         } 
         catch (JsonProcessingException ex) {
-            Logger.getLogger(Main.class.getName()).log(Level.SEVERE, null, ex);
+            log.info("Json Processing Error ", ex);
         } 
-        catch (SQLException ex) {
-            Logger.getLogger(CreateJson.class.getName()).log(Level.SEVERE, null, ex);
-        }
     } 
     
-    private void writeFile(String filePath, String content) {
-        try {
-            FileWriter writer = new FileWriter(filePath);
+    public void writeFile(String filePath, String content) throws IOException {
+        Path path = Paths.get(filePath).toAbsolutePath();
+
+        log.info("Writing file: {}", path);
+
+        // parent directories exist
+        Files.createDirectories(path.getParent());
+
+        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
             writer.write(content);
-            writer.close();
-            System.out.println("Json file created");
-        } 
-        catch (IOException e) {
-            System.out.println("Error\n\n" + e.getMessage());
-            e.printStackTrace();
+        } catch (IOException e) {
+            log.error("Error writing file: {}", path, e);
+            throw e;
         }
-    }    
+
+        log.info("File written successfully: {}", path);
+    }
 }

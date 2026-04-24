@@ -1,9 +1,12 @@
 package lk.tfc.dlblotterydraw.classes;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
 import javax.xml.parsers.*;
 import javax.xml.transform.*;
 import javax.xml.transform.dom.DOMSource;
@@ -11,25 +14,42 @@ import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.*;
 
 public class CreateXml_LW {
+    
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateXml_LW.class);
 
     DbUtils utils = new DbUtils();
     
+    String cn_known_name = "";
+    String cn_draw_no = "";
+    String cn_special_no = "";
+    String cn_special_no_2 = "";
+    String cn_special_winner_count = "";
+    String cn_special_winner_count_2 = "";
+    String cn_day_color = "";
+    String cn_today_super = "";
+    String cn_english = "";
+    String cn_no_1 = "";
+    String cn_no_2 = "";
+    String cn_no_3 = "";
+    String cn_no_4 = "";
+    String cn_total_price = "";
+    String cn_total_winners = "";
+    String cn_next_draw_date = "";
+    String cn_next_day_color = "";
+    String cn_next_super = "";
+    
     public void createXml(String ticketCode, String drawNo, String drawDate, String outPath) {
         try {
-            ResultSet rsMain = utils.getXmlMainData(ticketCode, drawNo);
-            ResultSet rsWinBase = utils.getLWXmlWinnersExceptSpecialAndMain(ticketCode, drawNo);
-            ResultSet rsWinSpc1 = utils.getLWXmlWinnersOnlySpecial1(ticketCode, drawNo);
-            ResultSet rsWinSpc2 = utils.getLWXmlWinnersOnlySpecial2(ticketCode, drawNo);
-            ResultSet rsWinJack = utils.getLWXmlWinnersOnlyJackpots(ticketCode, drawNo);
-            ResultSet rsWinSup = utils.getLWXmlWinnersOnlySuperJackpot(ticketCode, drawNo);
-            ResultSet rsPrize = utils.getXmlAllPrizeTiers(ticketCode);
+            List<String[]> rsMain = utils.getXmlMainData(ticketCode, drawNo);
+            List<String[]> rsWinBase = utils.getLWXmlWinnersExceptSpecialAndMain(ticketCode, drawNo);
+//            ResultSet rsWinSpc1 = utils.getLWXmlWinnersOnlySpecial1(ticketCode, drawNo);
+//            ResultSet rsWinSpc2 = utils.getLWXmlWinnersOnlySpecial2(ticketCode, drawNo);
+            List<String[]> rsWinJack = utils.getLWXmlWinnersOnlyJackpots(ticketCode, drawNo);
+            List<String[]> rsWinSup = utils.getLWXmlWinnersOnlySuperJackpot(ticketCode, drawNo);
+            List<String[]> rsPrize = utils.getXmlAllPrizeTiers(ticketCode);
             
-            ResultSet rsCntMain = utils.getXmlMainData(ticketCode, drawNo);
-            ResultSet rsCntMain2 = utils.getXmlMainData(ticketCode, drawNo);
-            ResultSet rsCntWinSpc1 = utils.getLWXmlWinnersOnlySpecial1(ticketCode, drawNo);
-            ResultSet rsCntWinSpc2 = utils.getLWXmlWinnersOnlySpecial2(ticketCode, drawNo);
-            ResultSet rsCntWinJack = utils.getLWXmlWinnersOnlyJackpots(ticketCode, drawNo);
-            ResultSet rsCntWinSup = utils.getLWXmlWinnersOnlySuperJackpot(ticketCode, drawNo);
+//            ResultSet rsCntWinSpc1 = utils.getLWXmlWinnersOnlySpecial1(ticketCode, drawNo);
+//            ResultSet rsCntWinSpc2 = utils.getLWXmlWinnersOnlySpecial2(ticketCode, drawNo);
             
             //ResultSet rsSpcTemp = utils.getSecChanceTempSummary(ticketCode, drawDate, drawNo);
             
@@ -40,51 +60,62 @@ public class CreateXml_LW {
             String spcNo = "0";
             String spcNo2 = "0";
             
-            while(rsPrize != null && rsPrize.next()){
-                switch (rsPrize.getString("org_prize_code")) {
+            for(String[] row : rsMain){
+                cn_known_name = row[0];
+                cn_draw_no = row[1];
+                cn_special_no = row[2];
+                cn_special_no_2 = row[3];
+                cn_special_winner_count = row[4];
+                cn_special_winner_count_2 = row[5];
+                cn_day_color = row[6];
+                cn_today_super = row[7];
+                cn_english = row[8];
+                cn_no_1 = row[9];
+                cn_no_2 = row[10];
+                cn_no_3 = row[11];
+                cn_no_4 = row[12];
+                cn_total_price = row[13];
+                cn_total_winners = row[14];
+                cn_next_draw_date = row[15];
+                cn_next_day_color = row[16];
+                cn_next_super = row[17];
+            }
+            
+            for(String[] row : rsPrize){
+                switch (row[0]) {
                     case "1":
-                        prizeSuperJackpot = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeSuperJackpot = String.format("%,.2f", Double.parseDouble(row[1]));
                         break;
                     case "2":
-                        prizeJackpot = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeJackpot = String.format("%,.2f", Double.parseDouble(row[1]));
                         break;
                     case "11":
-                        prizeSpecial1 = rsPrize.getInt("prize_value");
+                        prizeSpecial1 = new java.math.BigDecimal(row[1]).intValue();
                         break;
                     case "10":
-                        prizeSpecial2 = rsPrize.getInt("prize_value");
+                        prizeSpecial2 = new java.math.BigDecimal(row[1]).intValue();
                         break;
                     default:
                         break;
                 }
             }
             
-            while(rsCntMain != null && rsCntMain.next()){
-                spcNo = rsCntMain.getString("special_no");
-                spcNo2 = rsCntMain.getString("special_no_2");
-            }
+            spcNo = cn_special_no;
+            spcNo2 = cn_special_no_2;
             
             String nDrawDate = drawDate.replace("/", "-") + " " + new SimpleDateFormat("HH:mm:ss").format(new Date());
             int noCount = 5;
-            rsMain.next();
             
-            int spc1Cnt =0;
-            int spc2Cnt =0;
-            while (rsCntMain2 != null && rsCntMain2.next()) 
-            {
-                spc1Cnt = rsCntMain2.getInt("special_winner_count");
-                spc2Cnt = rsCntMain2.getInt("special_winner_count_2");
-            }
-            
+            int spc1Cnt = Integer.parseInt(cn_special_winner_count);
+            int spc2Cnt = Integer.parseInt(cn_special_winner_count_2);
+                        
             int jkCnt = 0;
-            while (rsCntWinJack != null && rsCntWinJack.next()) 
-            { 
+            for(String[] row : rsWinJack){ 
                 jkCnt++;
             }
             
             int sjkCnt = 0;
-            while (rsCntWinSup != null && rsCntWinSup.next()) 
-            {
+            for(String[] row : rsWinSup){  
                 sjkCnt++;
             }
             
@@ -101,27 +132,38 @@ public class CreateXml_LW {
             code.appendChild(document.createTextNode(ticketCode));
             //name
             Element name = document.createElement("name");
-            name.appendChild(document.createTextNode(rsMain.getString("known_name").toUpperCase()));
+            name.appendChild(document.createTextNode(cn_known_name.toUpperCase()));
             //number
             Element number = document.createElement("number");
-            number.appendChild(document.createTextNode(rsMain.getString("draw_no")));
+            number.appendChild(document.createTextNode(cn_draw_no));
             //date
             Element date = document.createElement("date");
             date.appendChild(document.createTextNode(nDrawDate));
             //color
             Element color = document.createElement("color");
-            color.appendChild(document.createTextNode(rsMain.getString("day_color")));
+            color.appendChild(document.createTextNode(cn_day_color));
             //super
             Element super_ = document.createElement("super");
-            super_.appendChild(document.createTextNode(String.format("%,.2f", rsMain.getDouble("today_super")).replace(",", "")));
+            super_.appendChild(document.createTextNode(String.format("%,.2f", Double.parseDouble(cn_today_super)).replace(",", "")));
             //balls
             Element balls = document.createElement("balls");            
             for(int i = 1; i <= noCount; i++){
                 String val = "";
                 if (i == noCount){
-                    val = rsMain.getString("english");
+                    val = cn_english;
                 }else{
-                    val = rsMain.getString("no" + i);
+                    if (i == 1){
+                        val = cn_no_1;
+                    }
+                    else if (i == 2){
+                        val = cn_no_2;
+                    }
+                    else if (i == 3){
+                        val = cn_no_3;
+                    }
+                    else if (i == 4){
+                        val = cn_no_4;
+                    }
                 }
                 
                 Element ball = document.createElement("ball");
@@ -130,18 +172,18 @@ public class CreateXml_LW {
             }
             //total
             Element total = document.createElement("total");
-            total.appendChild(document.createTextNode(String.format("%,.2f", rsMain.getDouble("total_price"))));
+            total.appendChild(document.createTextNode(String.format("%,.2f", Double.parseDouble(cn_total_price))));
             //count
             Element count = document.createElement("count");
-            count.appendChild(document.createTextNode(rsMain.getString("total_winners")));
+            count.appendChild(document.createTextNode(cn_total_winners));
             //next
             Element next = document.createElement("next");
             Element nDate = document. createElement("date");
-            nDate.appendChild(document.createTextNode(rsMain.getString("next_draw_date")));
+            nDate.appendChild(document.createTextNode(cn_next_draw_date));
             Element nColor = document. createElement("color");
-            nColor.appendChild(document.createTextNode(rsMain.getString("next_day_color")));
+            nColor.appendChild(document.createTextNode(cn_next_day_color));
             Element nSuper = document. createElement("super");
-            nSuper.appendChild(document.createTextNode(String.format("%,.2f", rsMain.getDouble("next_super"))));
+            nSuper.appendChild(document.createTextNode(String.format("%,.2f", Double.parseDouble(cn_next_super))));
             next.appendChild(document.adoptNode(nDate));
             next.appendChild(document.adoptNode(nColor));
             next.appendChild(document.adoptNode(nSuper));
@@ -149,20 +191,20 @@ public class CreateXml_LW {
             //results
             Element results = document.createElement("results");
             //win prize 1 - base tiers
-            while(rsWinBase != null && rsWinBase.next()){
+            for(String[] row : rsWinBase){
                 Element prize = document.createElement("prize");
                 //code
                 Element pCode = document.createElement("code");
-                pCode.appendChild(document.createTextNode(rsWinBase.getString("prize_code")));                
+                pCode.appendChild(document.createTextNode(row[0]));                
                 //index
                 Element pIndex = document.createElement("index");
-                pIndex.appendChild(document.createTextNode(rsWinBase.getString("prize_code")));                
+                pIndex.appendChild(document.createTextNode(row[0]));                
                 //value
                 Element pValue = document.createElement("value");
-                pValue.appendChild(document.createTextNode(rsWinBase.getString("prize_value")));                
+                pValue.appendChild(document.createTextNode(row[1]));                
                 //count
                 Element pCount = document.createElement("count");
-                pCount.appendChild(document.createTextNode(rsWinBase.getString("winner_count")));
+                pCount.appendChild(document.createTextNode(row[2]));
                 
                 prize.appendChild(document.adoptNode(pCode));
                 prize.appendChild(document.adoptNode(pIndex));
@@ -335,32 +377,32 @@ public class CreateXml_LW {
                 
             //agents
             if (jkCnt > 0){
-                while (rsWinJack != null && rsWinJack.next()) {
+                for(String[] row : rsWinJack){
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinJack.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinJack.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinJack.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinJack.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinJack.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinJack.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinJack.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinJack.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -400,32 +442,32 @@ public class CreateXml_LW {
                 
             //agents
             if (sjkCnt > 0){
-                while (rsWinSup != null && rsWinSup.next()) {
+                for(String[] row : rsWinSup){
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinSup.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinSup.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinSup.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinSup.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinSup.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinSup.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinSup.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinSup.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -564,15 +606,29 @@ public class CreateXml_LW {
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
             transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
 
-            String filePath = outPath + "\\" + ticketCode + "_XML_" + drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+//            String filePath = outPath + "\\" + ticketCode + "_XML_" + drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+//            DOMSource source = new DOMSource(document);
+//            StreamResult result = new StreamResult(filePath);
+//            transformer.transform(source, result);
+
+            Path baseDir = Paths.get(outPath).toRealPath();
+            String fileName = ticketCode + "_XML_" +drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+            Path xmlPath = baseDir.resolve(fileName).normalize();
+            
+            if (!xmlPath.startsWith(baseDir)) {
+                throw new SecurityException("Invalid output path: " + xmlPath);
+            }
+
+            String filePath = xmlPath.toString();
+
             DOMSource source = new DOMSource(document);
             StreamResult result = new StreamResult(filePath);
             transformer.transform(source, result);
 
-            System.out.println("XML file created!");
+            log.info("XML file created!");
         } 
         catch (Exception e) {
-            e.printStackTrace();
+            log.error("Error ", e);
         }
     }
 }

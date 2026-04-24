@@ -1,9 +1,12 @@
 package lk.tfc.dlblotterydraw.classes;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.List;
 import javax.xml.parsers.*;
 import javax.xml.transform.*;
 import javax.xml.transform.dom.DOMSource;
@@ -11,26 +14,41 @@ import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.*;
 
 public class CreateXml_KP {
+    
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CreateXml_KP.class);
 
     DbUtils utils = new DbUtils();
     
+    String cn_known_name = "";
+    String cn_draw_no = "";
+    String cn_special_no = "";
+    String cn_special_no_2 = "";
+    String cn_special_winner_count = "";
+    String cn_special_winner_count_2 = "";
+    String cn_day_color = "";
+    String cn_today_super = "";
+    String cn_english = "";
+    String cn_no_1 = "";
+    String cn_no_2 = "";
+    String cn_no_3 = "";
+    String cn_no_4 = "";
+    String cn_total_price = "";
+    String cn_total_winners = "";
+    String cn_next_draw_date = "";
+    String cn_next_day_color = "";
+    String cn_next_super = "";
+    String cn_let = "";
+    
     public void createXml(String ticketCode, String drawNo, String drawDate, String outPath) {
         try {
-            ResultSet rsMain = utils.getXmlMainData(ticketCode, drawNo);
-            ResultSet rsWinBase = utils.getKPXmlWinnersExceptSpecialAndMain(ticketCode, drawNo);
-            ResultSet rsWinT1 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "1");
-            ResultSet rsWinT2 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "2");
-            ResultSet rsWinT3 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "3");
-            ResultSet rsWinT4 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "4");
-            ResultSet rsWinT5 = utils.getKPXmlWinnersT5(ticketCode, drawNo);
-            ResultSet rsPrize = utils.getXmlAllPrizeTiers(ticketCode);
-            
-            ResultSet rsCntMain = utils.getXmlMainData(ticketCode, drawNo);
-            ResultSet rsCntWinT1 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "1");
-            ResultSet rsCntWinT2 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "2");
-            ResultSet rsCntWinT3 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "3");
-            ResultSet rsCntWinT4 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "4");
-            ResultSet rsCntWinT5 = utils.getKPXmlWinnersT5(ticketCode, drawNo);
+            List<String[]> rsMain = utils.getXmlMainData(ticketCode, drawNo);
+            List<String[]> rsWinBase = utils.getKPXmlWinnersExceptSpecialAndMain(ticketCode, drawNo);
+            List<String[]> rsWinT1 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "1");
+            List<String[]> rsWinT2 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "2");
+            List<String[]> rsWinT3 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "3");
+            List<String[]> rsWinT4 = utils.getKPXmlWinnersByTier(ticketCode, drawNo, "4");
+            List<String[]> rsWinT5 = utils.getKPXmlWinnersT5(ticketCode, drawNo);
+            List<String[]> rsPrize = utils.getXmlAllPrizeTiers(ticketCode);
             
             String prizeT1 = "0";
             String prizeT2 = "0";
@@ -41,63 +59,82 @@ public class CreateXml_KP {
             String supNo = "";
             String engLet = "";
             
-            while(rsPrize != null && rsPrize.next()){
-                switch (rsPrize.getString("org_prize_code")) {
+            for(String[] row : rsMain){
+                cn_known_name = row[0];
+                cn_draw_no = row[1];
+                cn_special_no = row[2];
+                cn_special_no_2 = row[3];
+                cn_special_winner_count = row[4];
+                cn_special_winner_count_2 = row[5];
+                cn_day_color = row[6];
+                cn_today_super = row[7];
+                cn_english = row[8];
+                cn_no_1 = row[9];
+                cn_no_2 = row[10];
+                cn_no_3 = row[11];
+                cn_no_4 = row[12];
+                cn_total_price = row[13];
+                cn_total_winners = row[14];
+                cn_next_draw_date = row[15];
+                cn_next_day_color = row[16];
+                cn_next_super = row[17];
+                cn_let = row[18];
+            }
+            
+            for(String[] row : rsPrize){
+                switch (row[0]) {
                     case "1":
-                        prizeT1 = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeT1 = String.format("%,.2f", Double.parseDouble(row[1]));
                         break;
                     case "2":
-                        prizeT2 = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeT2 = String.format("%,.2f", Double.parseDouble(row[1]));
                         break;
                     case "3":
-                        prizeT3 = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeT3 = String.format("%,.2f", Double.parseDouble(row[1]));
                     case "4":
-                        prizeT4 = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeT4 = String.format("%,.2f", Double.parseDouble(row[1]));
                     case "5":
-                        prizeT5 = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeT5 = String.format("%,.2f", Double.parseDouble(row[1]));
                     case "19":
-                        prizeT5 = String.format("%,.2f", rsPrize.getDouble("prize_value"));
+                        prizeT5 = String.format("%,.2f", Double.parseDouble(row[1]));
                         break;
                     default:
                         break;
                 }
             }
             
-            while(rsCntMain != null && rsCntMain.next()){
-                supNo = rsCntMain.getString("special_no");
-                engLet = rsCntMain.getString("super_no");
-            }
+            supNo = cn_special_no;
+            engLet = cn_let;
             
             String nDrawDate = drawDate.replace("/", "-") + " " + new SimpleDateFormat("HH:mm:ss").format(new Date());
             int noCount = 6;
-            rsMain.next();
             
             int winT1Cnt =0;
-            while (rsCntWinT1 != null && rsCntWinT1.next()) 
+            for(String[] row : rsWinT1)
             {
                 winT1Cnt++;
             }
             
             int winT2Cnt =0;
-            while (rsCntWinT2 != null && rsCntWinT2.next()) 
+            for(String[] row : rsWinT2)
             {
                 winT2Cnt++;
             }
             
             int winT3Cnt =0;
-            while (rsCntWinT3 != null && rsCntWinT3.next()) 
+            for(String[] row : rsWinT3)
             {
                 winT3Cnt++;
             }
             
             int winT4Cnt =0;
-            while (rsCntWinT4 != null && rsCntWinT4.next()) 
+            for(String[] row : rsWinT4) 
             {
                 winT4Cnt++;
             }
             
             int winT5Cnt =0;
-            while (rsCntWinT5 != null && rsCntWinT5.next()) 
+            for(String[] row : rsWinT5) 
             {
                 winT5Cnt++;
             }
@@ -115,31 +152,40 @@ public class CreateXml_KP {
             code.appendChild(document.createTextNode(ticketCode));
             //name
             Element name = document.createElement("name");
-            name.appendChild(document.createTextNode(rsMain.getString("known_name").toUpperCase()));
+            name.appendChild(document.createTextNode(cn_known_name.toUpperCase()));
             //number
             Element number = document.createElement("number");
-            number.appendChild(document.createTextNode(rsMain.getString("draw_no")));
+            number.appendChild(document.createTextNode(cn_draw_no));
             //date
             Element date = document.createElement("date");
             date.appendChild(document.createTextNode(nDrawDate));
             //color
             Element color = document.createElement("color");
-            color.appendChild(document.createTextNode(rsMain.getString("day_color")));
+            color.appendChild(document.createTextNode(cn_day_color));
             //super
             Element super_ = document.createElement("super");
-            super_.appendChild(document.createTextNode(String.format("%,.2f", rsMain.getDouble("today_super")).replace(",", "")));
+            super_.appendChild(document.createTextNode(String.format("%,.2f", Double.parseDouble(cn_today_super)).replace(",", "")));
             //balls
             Element balls = document.createElement("balls");            
             for(int i = 1; i <= noCount; i++){
                 String val = "";
                 if (i == noCount){//bonus_no
-                    val = rsMain.getString("special_no");
+                    val = cn_special_no;
                 }
-                else if (i == noCount-1 ){//letter
-                    val = rsMain.getString("super_no");
+                else if (i == 5 ){//letter
+                    val = cn_let;
                 }
-                else{
-                    val = rsMain.getString("no" + i);
+                else if (i == 4 ){
+                    val = cn_no_4;
+                }
+                else if (i == 3 ){
+                    val = cn_no_3;
+                }
+                else if (i == 2 ){
+                    val = cn_no_2;
+                }
+                else if (i == 1 ){
+                    val = cn_no_1;
                 }
                 
                 Element ball = document.createElement("ball");
@@ -148,18 +194,18 @@ public class CreateXml_KP {
             }
             //total
             Element total = document.createElement("total");
-            total.appendChild(document.createTextNode(String.format("%,.2f", rsMain.getDouble("total_price"))));
+            total.appendChild(document.createTextNode(String.format("%,.2f", Double.parseDouble(cn_total_price))));
             //count
             Element count = document.createElement("count");
-            count.appendChild(document.createTextNode(rsMain.getString("total_winners")));
+            count.appendChild(document.createTextNode(cn_total_winners));
             //next
             Element next = document.createElement("next");
             Element nDate = document. createElement("date");
-            nDate.appendChild(document.createTextNode(rsMain.getString("next_draw_date")));
+            nDate.appendChild(document.createTextNode(cn_next_draw_date));
             Element nColor = document. createElement("color");
-            nColor.appendChild(document.createTextNode(rsMain.getString("next_day_color")));
+            nColor.appendChild(document.createTextNode(cn_next_day_color));
             Element nSuper = document. createElement("super");
-            nSuper.appendChild(document.createTextNode(String.format("%,.2f", rsMain.getDouble("next_super"))));
+            nSuper.appendChild(document.createTextNode(String.format("%,.2f", Double.parseDouble(cn_next_super))));
             //power
             Element power = document.createElement("power");
             power.appendChild(document.createTextNode(prizeT2.replace(",", "")));
@@ -177,20 +223,20 @@ public class CreateXml_KP {
             Element results = document.createElement("results");
             //win prize 1 - base tiers
             Element prize1 = document.createElement("prize");
-            while(rsWinBase != null && rsWinBase.next()){
+            for(String[] row : rsWinBase){
                 Element prize = document.createElement("prize");
                 //code
                 Element pCode = document.createElement("code");
-                pCode.appendChild(document.createTextNode(rsWinBase.getString("prize_code")));                
+                pCode.appendChild(document.createTextNode(row[0]));                
                 //index
                 Element pIndex = document.createElement("index");
-                pIndex.appendChild(document.createTextNode(rsWinBase.getString("prize_code")));                
+                pIndex.appendChild(document.createTextNode(row[0]));                
                 //value
                 Element pValue = document.createElement("value");
-                pValue.appendChild(document.createTextNode(rsWinBase.getString("prize_value")));                
+                pValue.appendChild(document.createTextNode(row[1]));                
                 //count
                 Element pCount = document.createElement("count");
-                pCount.appendChild(document.createTextNode(rsWinBase.getString("winner_count")));
+                pCount.appendChild(document.createTextNode(row[2]));
                 
                 prize.appendChild(document.adoptNode(pCode));
                 prize.appendChild(document.adoptNode(pIndex));
@@ -223,32 +269,32 @@ public class CreateXml_KP {
 
             //agents            
             if (winT5Cnt > 0) {
-                while (rsWinT5 != null && rsWinT5.next()) {
+                for(String[] row : rsWinT5) {
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinT5.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinT5.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinT5.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinT5.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinT5.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinT5.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinT5.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinT5.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -288,32 +334,32 @@ public class CreateXml_KP {
 
             //agents            
             if (winT4Cnt > 0) {
-                while (rsWinT4 != null && rsWinT4.next()) {
+                for(String[] row : rsWinT4) {
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinT4.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinT4.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinT4.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinT4.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinT4.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinT4.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinT4.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinT4.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -353,32 +399,32 @@ public class CreateXml_KP {
 
             //agents            
             if (winT3Cnt > 0) {
-                while (rsWinT3 != null && rsWinT3.next()) {
+                for(String[] row : rsWinT3) {
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinT3.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinT3.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinT3.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinT3.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinT3.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinT3.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinT3.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinT3.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -418,32 +464,32 @@ public class CreateXml_KP {
 
             //agents            
             if (winT2Cnt > 0) {
-                while (rsWinT2 != null && rsWinT2.next()) {
+                for(String[] row : rsWinT2) {
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinT2.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinT2.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinT2.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinT2.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinT2.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinT2.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinT2.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinT2.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -483,32 +529,32 @@ public class CreateXml_KP {
 
             //agents            
             if (winT1Cnt > 0) {
-                while (rsWinT1 != null && rsWinT1.next()) {
+                for(String[] row : rsWinT1) {
                     Element pAgent = document.createElement("agent");
                     //code
                     Element aCode = document.createElement("code");
-                    aCode.appendChild(document.createTextNode(rsWinT1.getString("agent_code")));
+                    aCode.appendChild(document.createTextNode(row[0]));
                     //nameen
                     Element aNameEn = document.createElement("nameen");
-                    aNameEn.appendChild(document.createTextNode(rsWinT1.getString("agent_name_en")));
+                    aNameEn.appendChild(document.createTextNode(row[1]));
                     //namesi
                     Element aNameSi = document.createElement("namesi");
-                    aNameSi.appendChild(document.createTextNode(rsWinT1.getString("agent_name_sin_ttf")));
+                    aNameSi.appendChild(document.createTextNode(row[2]));
                     //nametm
                     Element aNameTm = document.createElement("nametm");
-                    aNameTm.appendChild(document.createTextNode(rsWinT1.getString("agent_name_tm")));
+                    aNameTm.appendChild(document.createTextNode(row[3]));
                     //locen
                     Element aLocationEn = document.createElement("locationen");
-                    aLocationEn.appendChild(document.createTextNode(rsWinT1.getString("agent_adrs_en").replace("\n", " ")));
+                    aLocationEn.appendChild(document.createTextNode(row[4].replace("\n", " ")));
                     //locsi
                     Element aLocationSi = document.createElement("locationsi");
-                    aLocationSi.appendChild(document.createTextNode(rsWinT1.getString("agent_adrs_sin_ttf").replace("\n", " ")));
+                    aLocationSi.appendChild(document.createTextNode(row[5].replace("\n", " ")));
                     //loctm
                     Element aLocationTm = document.createElement("locationtm");
-                    aLocationTm.appendChild(document.createTextNode(rsWinT1.getString("agent_adrs_tm").replace("\n", " ")));
+                    aLocationTm.appendChild(document.createTextNode(row[6].replace("\n", " ")));
                     //dist
                     Element aDist = document.createElement("district");
-                    aDist.appendChild(document.createTextNode(rsWinT1.getString("district")));
+                    aDist.appendChild(document.createTextNode(row[7]));
 
                     pAgent.appendChild(document.adoptNode(aCode));
                     pAgent.appendChild(document.adoptNode(aNameEn));
@@ -545,15 +591,29 @@ public class CreateXml_KP {
             transformer.setOutputProperty(OutputKeys.INDENT, "yes");
             transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
 
-            String filePath = outPath + "\\" + ticketCode + "_XML_" + drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+//            String filePath = outPath + "\\" + ticketCode + "_XML_" + drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+//            DOMSource source = new DOMSource(document);
+//            StreamResult result = new StreamResult(filePath);
+//            transformer.transform(source, result);
+
+            Path baseDir = Paths.get(outPath).toRealPath();
+            String fileName = ticketCode + "_XML_" +drawDate.replace("/", "-") + "_" + drawNo + ".xml";
+            Path xmlPath = baseDir.resolve(fileName).normalize();
+            
+            if (!xmlPath.startsWith(baseDir)) {
+                throw new SecurityException("Invalid output path: " + xmlPath);
+            }
+
+            String filePath = xmlPath.toString();
+
             DOMSource source = new DOMSource(document);
             StreamResult result = new StreamResult(filePath);
             transformer.transform(source, result);
 
-            System.out.println("XML file created!");
+            log.info("XML file created!");
         } 
         catch (Exception e) {
-            e.printStackTrace();
+            log.error("Error ", e);
         }
     }
 }

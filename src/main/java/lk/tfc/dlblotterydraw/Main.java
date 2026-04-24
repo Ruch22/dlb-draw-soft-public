@@ -2,6 +2,8 @@ package lk.tfc.dlblotterydraw;
 
 public class Main {
     
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Main.class);
+    
     public static void main(String[] args) {
                 
         /* Set the Nimbus look and feel */
@@ -31,6 +33,7 @@ public class Main {
         
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+                log.info("Application Started!");
                 DrawScreen drawScreen = new DrawScreen();
                 drawScreen.setLocationRelativeTo(null);
                 drawScreen.setVisible(true); 

@@ -11,6 +11,8 @@ import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
 public class SecondChance extends javax.swing.JPanel {
+    
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SecondChance.class);
        
     private Timer timer;
     private Random random;
@@ -318,7 +320,7 @@ public class SecondChance extends javax.swing.JPanel {
     isSec2 = false;
     isSec2Wait = false;
     isComplete = false;
-    System.out.println("Scrolling animation started");
+    log.info("Scrolling animation started");
 
     timer = new Timer(100, new ActionListener() {
         @Override
@@ -343,7 +345,7 @@ public class SecondChance extends javax.swing.JPanel {
                     }
                     else if (isSec2 && currentStep2 < totalSteps) {
                         if(!isSec2Wait){
-                            System.out.println("2nd No");
+                            log.info("2nd No");
                             //Thread.sleep(1000);
                             isSec2Wait = true;
                         }
@@ -371,7 +373,7 @@ public class SecondChance extends javax.swing.JPanel {
                 }
                 
             } catch (Exception ex) {
-                Logger.getLogger(SecondChance.class.getName()).log(Level.SEVERE, null, ex);
+                log.error("Error ", ex);
                 JOptionPane.showMessageDialog(null, "Could not get the winning numbers for Second Chance.\n\n" + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -381,7 +383,7 @@ public class SecondChance extends javax.swing.JPanel {
  
  
   private void selectRandomNumber() {
-    System.out.println("Random number selected");
+    log.info("Random number selected");
     ScNo1 = generate6DigitNumber(scRangeStart, scRangeEnd);
     txtWno1.setText(String.valueOf(ScNo1.charAt(0)));
     txtWno2.setText(String.valueOf(ScNo1.charAt(1)));
@@ -396,7 +398,7 @@ public class SecondChance extends javax.swing.JPanel {
 }
   
   private void selectRandomNumber2() {
-    System.out.println("Random number selected");
+    log.info("Random number selected");
     ScNo2 = generate3DigitNumber(sc2RangeStart, sc2RangeEnd);
     txtWno21.setText(String.valueOf(ScNo2.charAt(0)));
     txtWno22.setText(String.valueOf(ScNo2.charAt(1)));

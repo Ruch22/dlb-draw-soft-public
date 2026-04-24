@@ -7,30 +7,35 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 public class SHA256 {
+    
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SHA256.class);
+    
     public String getFileChecksum(String filename){
-        String sha256 = null;
-        try{
-            File file = new File(filename);
-            FileInputStream is = new FileInputStream(file);
+        try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] byteArray = new byte[1024];
-            int bytesCount = 0;
 
-            while ((bytesCount = is.read(byteArray)) != -1) {
-                digest.update(byteArray, 0, bytesCount);
+            try (FileInputStream is = new FileInputStream(new File(filename))) {
+
+                byte[] buffer = new byte[8192];
+                int bytesRead;
+
+                while ((bytesRead = is.read(buffer)) != -1) {
+                    digest.update(buffer, 0, bytesRead);
+                }
             }
 
-            byte[] bytes = digest.digest();
+            byte[] hashBytes = digest.digest();
+
             StringBuilder sb = new StringBuilder();
-            for (byte b : bytes) {
+            for (byte b : hashBytes) {
                 sb.append(String.format("%02x", b));
             }
+
             return sb.toString();
 
         } catch (NoSuchAlgorithmException | IOException e) {
-            e.printStackTrace();
+            log.error("Error generating SHA-256 checksum for file: {}", filename, e);
+            throw new RuntimeException("Checksum generation failed for file: " + filename, e);
         }
-        
-        return sha256;
     }
 }
