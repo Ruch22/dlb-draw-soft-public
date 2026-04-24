@@ -4538,7 +4538,7 @@ public class DrawScreen extends javax.swing.JFrame {
                 prizeParam.put("eng_let", engLet);
                 prizeParam.put("super_no", supNo);
                 prizeParam.put("draw_no", draw);
-                reports.compileReportWithoutDS(ticket_code + " Prize", outDir, fnPrize, prizeParam, false, false, true, null);
+                reports.compileReportWithoutDS(ticket_code + " Prize", outDir, fnPrize, prizeParam, false, false, true, data);
 
                 //xml
                 CreateXml_KP xml = new CreateXml_KP();
