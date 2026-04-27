@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.DirectoryStream;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
@@ -30,7 +31,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
+import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -44,18 +47,13 @@ import javax.crypto.spec.SecretKeySpec;
 public class SFTPDownloader {
     
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SFTPDownloader.class);
-
-    //private static final String SFTP_SERVER = "172.16.50.37";
     
     private static final int SFTP_PORT = 22;
     private static final String SFTP_USER = "toppan";
-    //private static final String SFTP_PASSWORD = "ao{#PeEHRNxf0{y%";
     private static final String REMOTE_BASE_DIR = "/";
     
-    //private static final String SECOND_SFTP_SERVER = "172.16.75.50";
     private static final int SECOND_SFTP_PORT = 22;
     private static final String SECOND_SFTP_USER = "toppan";
-    //private static final String SECOND_SFTP_PASSWORD = "T94/`klI\"8&QN(g9";
     private static final String SECOND_REMOTE_BASE_DIR = "/upload/Verification Files/Draw Files/";
     
     String SFTP_SERVER = "";
@@ -105,14 +103,6 @@ public class SFTPDownloader {
         "monday", "KPM"
     );
     Map<String, String> KP_ZIP_PASSWORD_MAP = Map.of(
-//        "monday", "W9x~Y0y!Z1z@A2b`",
-//        "tuesday", "C3d#E4f$G5g%H6h`",
-//        "wednesday", "I7j^K8k&L9l*iM0n",
-//        "thursday", "O1p(P2q)R3r-S4s`",
-//        "friday", "T5u=V6v`|W7w{X8x",
-//        "saturday", "Y9z}A0a:B1b;C2c`",
-//        "sunday", "D3d<E4e>F5f?G6g`"
-            
         "monday", KP_MONDAY,
         "tuesday", KP_TUESDAY,
         "wednesday", KP_WEDNESDAY,
@@ -122,14 +112,6 @@ public class SFTPDownloader {
         "sunday", KP_SUNDAY
     );
     Map<String, String> LW_ZIP_PASSWORD_MAP = Map.of(
-//        "monday", "A1b!C2d@E3f#G4h`",
-//        "tuesday", "I5j$K6l%M7n&O8p`",
-//        "wednesday", "Q9r^S0t*U1v(W2x`",
-//        "thursday", "Y3z)Z4a-B5c+C6d`",
-//        "friday",  "E7f_D8g=H9hb|I0j",
-//        "saturday", "K1l{M2m}N3n:P4o`",
-//        "sunday" ,"Q5r<S6s>T7t;U8v`"
-            
         "monday", LW_MONDAY,
         "tuesday", LW_TUESDAY,
         "wednesday", LW_WEDNESDAY,
@@ -378,7 +360,7 @@ public class SFTPDownloader {
         Path dir;
 
         try {
-            dir = Paths.get(dirPath).toRealPath(); // canonical + must exist
+            dir = Paths.get(dirPath).toRealPath();
         } catch (IOException e) {
             log.warn("Invalid directory path: {}", dirPath, e);
             return;
@@ -389,52 +371,41 @@ public class SFTPDownloader {
             return;
         }
 
-        try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+        try {
+            Files.walkFileTree(dir, new SimpleFileVisitor<Path>() {
 
-            for (Path file : stream) {
+                @Override
+                public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
 
-                if (Files.isRegularFile(file)) {
+                    try {
+                        Files.deleteIfExists(file);
+                        log.debug("Deleted file: {}", file);
 
-                    int retries = 3;
-                    boolean deleted = false;
-
-                    for (int i = 0; i < retries; i++) {
-                        try {
-                            Files.delete(file);
-                            deleted = true;
-                            break;
-
-                        } catch (NoSuchFileException e) {
-                            log.debug("File already deleted: {}", file);
-                            deleted = true;
-                            break;
-
-                        } catch (AccessDeniedException e) {
-                            log.warn("Access denied while deleting: {} (attempt {})", file, i + 1);
-
-                            // still open somewhere — wait & retry
-                            try {
-                                Thread.sleep(100);
-                            } catch (InterruptedException ie) {
-                                Thread.currentThread().interrupt();
-                                log.warn("Thread interrupted while waiting to retry delete: {}", file, ie);
-                                break;
-                            }
-
-                        } catch (IOException e) {
-                            log.error("Error deleting file: {}", file, e);
-                            break;
-                        }
+                    } catch (IOException e) {
+                        log.error("Failed to delete file: {}", file, e);
                     }
 
-                    if (!deleted) {
-                        log.error("Failed to delete file after retries: {}", file);
-                    }
+                    return FileVisitResult.CONTINUE;
                 }
-            }
+
+                @Override
+                public FileVisitResult postVisitDirectory(Path directory, IOException exc) {
+
+                    try {
+                        Files.deleteIfExists(directory);
+                        log.debug("Deleted directory: {}", directory);
+
+                    } catch (IOException e) {
+                        log.error("Failed to delete directory: {}", directory, e);
+                    }
+
+                    return FileVisitResult.CONTINUE;
+                }
+
+            });
 
         } catch (IOException e) {
-            log.error("Error listing directory: {}", dir, e);
+            log.error("Error walking directory tree: {}", dir, e);
         }
     }
 
@@ -494,13 +465,20 @@ public class SFTPDownloader {
     ChannelSftp channelSftp = null;
 
     try {
+        
+        // Create JSch object to get SFTP session
+        String userHome = System.getProperty("user.home");
+        String knownHostsPath = userHome + "/.ssh/known_hosts";
+            
         // Connect to the second SFTP server
-        JSch jsch = new JSch();
+        JSch jsch = new JSch();         
+        jsch.setKnownHosts(knownHostsPath);
+        
         session = jsch.getSession(SECOND_SFTP_USER, SECOND_SFTP_SERVER, SECOND_SFTP_PORT);
         session.setPassword(SECOND_SFTP_PASSWORD);
 
         java.util.Properties config = new java.util.Properties();
-        config.put("StrictHostKeyChecking", "no");
+        config.put("StrictHostKeyChecking", "yes");
         session.setConfig(config);
 
         log.info("Connecting to SFTP server...");

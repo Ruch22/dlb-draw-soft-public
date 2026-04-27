@@ -1,1 +1,35 @@
+# Build output
 /target/
+*.class
+*.jar
+# Database dumps and backups
+*.sql
+*.sql.gz
+*.sql.zip
+*.db
+*.sqlite
+# Secrets and config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.keystore
+src/main/resources/secrets/
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+nbproject/private/
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+# Logs
+*.log
+logs/

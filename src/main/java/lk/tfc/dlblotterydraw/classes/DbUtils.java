@@ -1067,31 +1067,117 @@ public class DbUtils {
                                         String agentCode, String nameEn, String adrsEn, String nameSin, String adrsSin, String nameTam, String adrsTam, 
                                         String ticketType, String nameSinTtf, String adrsSinTtf){
         int result = 0;
-        Connection con = null;
-        PreparedStatement chkStmt = null;
-        PreparedStatement inStmt = null;
-        ResultSet rs = null;
-    
-        try {
-            con = DbConfig.getConnection();
+        String chkQuery = "SELECT COUNT(*) FROM winners WHERE ticket_no = ? and draw_date = ? and draw_no = ? and int_game_code = ?";
+        String inQuery = "INSERT INTO winners (int_game_code, draw_no, book_no, ticket_no, prize_tier, prize_value, agent_code, "
+                                    + " agent_name_en, agent_adrs_en, agent_name_sin, agent_adrs_sin, agent_name_tm, agent_adrs_tm, draw_date, "
+                                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf) VALUES "
+                                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+           
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement chkStmt = con.prepareStatement(chkQuery)){
             
-            String chkQuery = "SELECT COUNT(*) FROM winners WHERE ticket_no = ? and draw_date = ? and draw_no = ? and int_game_code = ?";
-            chkStmt = con.prepareStatement(chkQuery);
             chkStmt.setString(1, ticketNo);
             chkStmt.setString(2, drawDate);
             chkStmt.setString(3, drawNo);
             chkStmt.setString(4, ticketCode);
-            rs = chkStmt.executeQuery();
             
-            rs.next();
-            int count = rs.getInt(1);
+            try (ResultSet rs = chkStmt.executeQuery()) {
+                if (rs.next() && rs.getInt(1) == 0) {
+                    try (PreparedStatement inStmt = con.prepareStatement(inQuery)) {
+
+                        inStmt.setString(1, ticketCode);
+                        inStmt.setString(2, drawNo);
+                        inStmt.setString(3, bookNo);
+                        inStmt.setString(4, ticketNo);
+                        inStmt.setString(5, prizeTier);
+                        inStmt.setString(6, prizeValue);
+                        inStmt.setString(7, agentCode);
+                        inStmt.setString(8, nameEn);
+                        inStmt.setString(9, adrsEn);
+                        inStmt.setString(10, nameSin);
+                        inStmt.setString(11, adrsSin);
+                        inStmt.setString(12, nameTam);
+                        inStmt.setString(13, adrsTam);
+                        inStmt.setString(14, drawDate);
+                        inStmt.setString(15, ticketType);
+                        inStmt.setString(16, nameSinTtf);
+                        inStmt.setString(17, adrsSinTtf);
+
+                        result = inStmt.executeUpdate();
+                    }
+                }
+            }
+
+        } catch (SQLException e) {
+            log.error("Error from DB", e);
+        }
+        catch (Exception c) {
+            log.error("Error ", c);
+        } 
+        
+        return result;
+    }
+    
+    public int insertTempSpecialDrawDetails(String ticketCode, String drawNo, String drawDate,String scNo, String scNo2, int scCnt, int scCnt2, String drawTime, String operator){
+        int result = 0;
+        String chkQuery = "DELETE FROM draw_second_chance WHERE int_game_code = ? and draw_date = ? and draw_no = ? and id > 0";
+        String inQuery = "INSERT INTO draw_second_chance (int_game_code, draw_date, draw_no, sc_no_1, sc_win_count_1, sc_no_2, sc_win_count_2, "
+                    + "draw_time, operator) VALUES "
+                    + " (?,?,?,?,?,?,?,?,?)";
+                
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement chkStmt = con.prepareStatement(chkQuery)){
             
-            if (count == 0) {
-                String inQuery = "INSERT INTO winners (int_game_code, draw_no, book_no, ticket_no, prize_tier, prize_value, agent_code, "
-                                    + " agent_name_en, agent_adrs_en, agent_name_sin, agent_adrs_sin, agent_name_tm, agent_adrs_tm, draw_date, "
-                                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf) VALUES "
-                                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
-                inStmt = con.prepareStatement(inQuery);
+            chkStmt.setString(1, ticketCode);
+            chkStmt.setString(2, drawDate);
+            chkStmt.setString(3, drawNo);
+            chkStmt.executeUpdate();
+
+            try (PreparedStatement inStmt = con.prepareStatement(inQuery)) {
+                inStmt.setString(1, ticketCode);
+                inStmt.setString(2, drawDate);
+                inStmt.setString(3, drawNo);
+                inStmt.setString(4, scNo);
+                inStmt.setInt(5, scCnt);
+                inStmt.setString(6, scNo2);
+                inStmt.setInt(7, scCnt2);
+                inStmt.setString(8, drawTime);
+                inStmt.setString(9, operator);
+
+                result = inStmt.executeUpdate();
+            }
+
+        } catch (SQLException e) {
+            log.error("Error from DB", e);
+        }
+        catch (Exception c) {
+            log.error("Error ", c);
+        } 
+        
+        return result;
+    }
+    
+    public int insertTempSpecialPrizeWinners(String ticketCode, String drawNo, String drawDate, String bookNo, String ticketNo, String prizeTier, String prizeValue, 
+                                        String agentCode, String nameEn, String adrsEn, String nameSin, String adrsSin, String nameTam, String adrsTam, 
+                                        String ticketType, String nameSinTtf, String adrsSinTtf, int rcCnt, String scNo, String scNo2, String drawTime, String operator){
+        int result = 0;
+        String deleteQuery  = "DELETE FROM winners_temp WHERE int_game_code = ? and draw_date = ? and draw_no = ? and id > 0";
+        String insertQuery  = "INSERT INTO winners_temp (int_game_code, draw_no, book_no, ticket_no, prize_tier, prize_value, agent_code, "
+                    + " agent_name_en, agent_adrs_en, agent_name_sin, agent_adrs_sin, agent_name_tm, agent_adrs_tm, draw_date, "
+                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf, special_no, draw_time, operator, special_no_2) VALUES "
+                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                    
+        try (Connection con = DbConfig.getConnection()){
+            if (rcCnt == 1) {
+                try (PreparedStatement chkStmt = con.prepareStatement(deleteQuery)) {
+                    chkStmt.setString(1, ticketCode);
+                    chkStmt.setString(2, drawDate);
+                    chkStmt.setString(3, drawNo);
+                    chkStmt.executeUpdate();
+                }
+            }
+
+            try (PreparedStatement inStmt = con.prepareStatement(insertQuery)) {
                 inStmt.setString(1, ticketCode);
                 inStmt.setString(2, drawNo);
                 inStmt.setString(3, bookNo);
@@ -1109,145 +1195,31 @@ public class DbUtils {
                 inStmt.setString(15, ticketType);
                 inStmt.setString(16, nameSinTtf);
                 inStmt.setString(17, adrsSinTtf);
-                
+                inStmt.setString(18, scNo);
+                inStmt.setString(19, drawTime);
+                inStmt.setString(20, operator);
+                inStmt.setString(21, scNo2);
+
                 result = inStmt.executeUpdate();
-            } 
-
-        } catch (SQLException e) {
-            log.error("Error from DB", e);
-        }
-        catch (Exception c) {
-            log.error("Error ", c);
-        } finally {
-            try { if (rs != null) rs.close(); } catch (Exception e) {}
-            try { if (chkStmt != null) chkStmt.close(); } catch (Exception e) {}
-            try { if (inStmt != null) inStmt.close(); } catch (Exception e) {}
-            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
-        
-        return result;
-    }
-    
-    public int insertTempSpecialDrawDetails(String ticketCode, String drawNo, String drawDate,String scNo, String scNo2, int scCnt, int scCnt2, String drawTime, String operator){
-        int result = 0;
-        Connection con = null;
-        PreparedStatement chkStmt = null;
-        PreparedStatement inStmt = null;
-        
-        try {
-            con = DbConfig.getConnection();
-            
-            String chkQuery = "DELETE FROM draw_second_chance WHERE int_game_code = ? and draw_date = ? and draw_no = ? and id > 0";
-            chkStmt = con.prepareStatement(chkQuery);
-            chkStmt.setString(1, ticketCode);
-            chkStmt.setString(2, drawDate);
-            chkStmt.setString(3, drawNo);
-            chkStmt.executeUpdate();
-
-            String inQuery = "INSERT INTO draw_second_chance (int_game_code, draw_date, draw_no, sc_no_1, sc_win_count_1, sc_no_2, sc_win_count_2, "
-                    + "draw_time, operator) VALUES "
-                    + " (?,?,?,?,?,?,?,?,?)";
-            inStmt = con.prepareStatement(inQuery);
-            inStmt.setString(1, ticketCode);
-            inStmt.setString(2, drawDate);
-            inStmt.setString(3, drawNo);
-            inStmt.setString(4, scNo);
-            inStmt.setInt(5, scCnt);
-            inStmt.setString(6, scNo2);
-            inStmt.setInt(7, scCnt2);
-            inStmt.setString(8, drawTime);
-            inStmt.setString(9, operator);
-
-            result = inStmt.executeUpdate();
-
-        } catch (SQLException e) {
-            log.error("Error from DB", e);
-        }
-        catch (Exception c) {
-            log.error("Error ", c);
-        } finally {
-            try { if (chkStmt != null) chkStmt.close(); } catch (Exception e) {}
-            try { if (inStmt != null) inStmt.close(); } catch (Exception e) {}
-            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
-        
-        return result;
-    }
-    
-    public int insertTempSpecialPrizeWinners(String ticketCode, String drawNo, String drawDate, String bookNo, String ticketNo, String prizeTier, String prizeValue, 
-                                        String agentCode, String nameEn, String adrsEn, String nameSin, String adrsSin, String nameTam, String adrsTam, 
-                                        String ticketType, String nameSinTtf, String adrsSinTtf, int rcCnt, String scNo, String scNo2, String drawTime, String operator){
-        int result = 0;
-        Connection con = null;
-        PreparedStatement chkStmt = null;
-        PreparedStatement inStmt = null;
-        
-        try {
-            con = DbConfig.getConnection();
-            
-            if (rcCnt == 1) {
-                String chkQuery = "DELETE FROM winners_temp WHERE int_game_code = ? and draw_date = ? and draw_no = ? and id > 0";
-                chkStmt = con.prepareStatement(chkQuery);
-                chkStmt.setString(1, ticketCode);
-                chkStmt.setString(2, drawDate);
-                chkStmt.setString(3, drawNo);
-                chkStmt.executeUpdate();
             }
 
-            String inQuery = "INSERT INTO winners_temp (int_game_code, draw_no, book_no, ticket_no, prize_tier, prize_value, agent_code, "
-                    + " agent_name_en, agent_adrs_en, agent_name_sin, agent_adrs_sin, agent_name_tm, agent_adrs_tm, draw_date, "
-                    + "ticket_type, agent_name_sin_ttf, agent_adrs_sin_ttf, special_no, draw_time, operator, special_no_2) VALUES "
-                    + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
-            inStmt = con.prepareStatement(inQuery);
-            inStmt.setString(1, ticketCode);
-            inStmt.setString(2, drawNo);
-            inStmt.setString(3, bookNo);
-            inStmt.setString(4, ticketNo);
-            inStmt.setString(5, prizeTier);
-            inStmt.setString(6, prizeValue);
-            inStmt.setString(7, agentCode);
-            inStmt.setString(8, nameEn);
-            inStmt.setString(9, adrsEn);
-            inStmt.setString(10, nameSin);
-            inStmt.setString(11, adrsSin);
-            inStmt.setString(12, nameTam);
-            inStmt.setString(13, adrsTam);
-            inStmt.setString(14, drawDate);
-            inStmt.setString(15, ticketType);
-            inStmt.setString(16, nameSinTtf);
-            inStmt.setString(17, adrsSinTtf);
-            inStmt.setString(18, scNo);
-            inStmt.setString(19, drawTime);
-            inStmt.setString(20, operator);
-            inStmt.setString(21, scNo2);
-
-
-            result = inStmt.executeUpdate();
-
         } catch (SQLException e) {
             log.error("Error from DB", e);
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-            try { if (chkStmt != null) chkStmt.close(); } catch (Exception e) {}
-            try { if (inStmt != null) inStmt.close(); } catch (Exception e) {}
-            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
+        } 
         
         return result;
     }
     
     public int insertLiveOperator(String drawDate, String operator){
         int result = 0;
-        Connection con = null;
-        PreparedStatement inStmt = null;
+        String query = "UPDATE live SET `live_operator` = ? WHERE `date` = ?;";
         
-        try {
-            con = DbConfig.getConnection();
-
-            String query = "UPDATE live SET `live_operator` = ? WHERE `date` = ?;";
-            inStmt = con.prepareStatement(query);
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement inStmt = con.prepareStatement(query)){
+            
             inStmt.setString(1, operator);
             inStmt.setString(2, drawDate);
 
@@ -1258,50 +1230,48 @@ public class DbUtils {
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-            try { if (inStmt != null) inStmt.close(); } catch (Exception e) {}
-            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
+        } 
         
         return result;
     }
     
     public int deleteDrawDetails(String lotCode, String drawNo){
         int result = 0;
-        Connection con = null;
-        PreparedStatement ps1 = null;
-        PreparedStatement ps2 = null;
-        PreparedStatement ps3 = null;
-        PreparedStatement ps4 = null;
-        
-        try {
-            con = DbConfig.getConnection();
+        String query1 = "delete from lottery_new.draws where int_game_code = ? and draw_no = ? and id > 0 order by id desc limit 1;";
+        String query2 = "delete from lottery_new.draw_prizes where int_game_code = ? and draw_no = ? and id > 0;";
+        String query3 = "delete from lottery_new.winners where int_game_code = ? and draw_no = ? and id > 0;";
+        String query4 = "delete from lottery_new.winners_temp where int_game_code = ? and draw_no = ? and id > 0;";
+                        
+        try (Connection con = DbConfig.getConnection()){
             
-            //deleting draw
-            String query1 = "delete from lottery_new.draws where int_game_code = ? and draw_no = ? and id > 0 order by id desc limit 1;";
-            ps1 = con.prepareStatement(query1);
-            ps1.setString(1, lotCode);
-            ps1.setString(2, drawNo);
+            // delete draw
+            try (PreparedStatement ps1 = con.prepareStatement(query1)) {
+                ps1.setString(1, lotCode);
+                ps1.setString(2, drawNo);
+                result += ps1.executeUpdate();
+            }
             
-            //deleting draw prizes
-            String query2 = "delete from lottery_new.draw_prizes where int_game_code = ? and draw_no = ? and id > 0;";
-            ps2 = con.prepareStatement(query2);
-            ps2.setString(1, lotCode);
-            ps2.setString(2, drawNo);
+            // delete draw prizes
+            try (PreparedStatement ps2 = con.prepareStatement(query2)) {
+                ps2.setString(1, lotCode);
+                ps2.setString(2, drawNo);
+                result += ps2.executeUpdate();
+            }
             
-            //deleting draw winners
-            String query3 = "delete from lottery_new.winners where int_game_code = ? and draw_no = ? and id > 0;";
-            ps3 = con.prepareStatement(query3);
-            ps3.setString(1, lotCode);
-            ps3.setString(2, drawNo);
+            // delete draw winners
+            try (PreparedStatement ps3 = con.prepareStatement(query3)) {
+                ps3.setString(1, lotCode);
+                ps3.setString(2, drawNo);
+                result += ps3.executeUpdate();
+            }
             
-            //deleting temp winners
-            String query4 = "delete from lottery_new.winners_temp where int_game_code = ? and draw_no = ? and id > 0;";
-            ps4 = con.prepareStatement(query4);
-            ps4.setString(1, lotCode);
-            ps4.setString(2, drawNo);
-
-            result = ps1.executeUpdate() + ps2.executeUpdate() + ps3.executeUpdate() + ps4.executeUpdate();
+            // delete temp winners
+            try (PreparedStatement ps4 = con.prepareStatement(query4)) {
+                ps4.setString(1, lotCode);
+                ps4.setString(2, drawNo);
+                result += ps4.executeUpdate();
+            }
+            
             log.info("Draw details deleted");
 
         } catch (SQLException e) {
@@ -1309,12 +1279,6 @@ public class DbUtils {
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-	            try { if (ps1 != null) ps1.close(); } catch (Exception e) {}
-	            try { if (ps2 != null) ps2.close(); } catch (Exception e) {}
-	            try { if (ps3 != null) ps3.close(); } catch (Exception e) {}
-	            try { if (ps4 != null) ps4.close(); } catch (Exception e) {}
-	            try { if (con != null) con.close(); } catch (Exception e) {}
         }
         
         return result;
@@ -1322,40 +1286,41 @@ public class DbUtils {
     
     public int deleteDrawAndUpdateJackpot(String lotCode, String drawNo, String lastSuper, String drawDate){
         int result = 0;
-        Connection con = null;
-        PreparedStatement ps1 = null;
-        PreparedStatement ps2 = null;
-        PreparedStatement ps3 = null;
-        PreparedStatement ps4 = null;
-        
-        try {
-            con = DbConfig.getConnection();
+        String query1 = "delete from lottery_new.draws where int_game_code = ? and draw_no = ? and id > 0 order by id desc limit 1;";
+        String query2 = "delete from lottery_new.draw_prizes where int_game_code = ? and draw_no = ? and id > 0;";
+        String query3 = "delete from lottery_new.winners where int_game_code = ? and draw_no = ? and id > 0;";
+        String query4 = "update lottery_new.prizing_tiers set prize_value = ? where int_game_code = ? and org_prize_code = '1';";
+                        
+        try (Connection con = DbConfig.getConnection()){
             
-            //deleting draw
-            String query1 = "delete from lottery_new.draws where int_game_code = ? and draw_no = ? and id > 0 order by id desc limit 1;";
-            ps1 = con.prepareStatement(query1);
-            ps1.setString(1, lotCode);
-            ps1.setString(2, drawNo);
+            // delete draw
+            try (PreparedStatement ps1 = con.prepareStatement(query1)) {
+                ps1.setString(1, lotCode);
+                ps1.setString(2, drawNo);
+                result += ps1.executeUpdate();
+            }
             
-            //deleting draw prizes
-            String query2 = "delete from lottery_new.draw_prizes where int_game_code = ? and draw_no = ? and id > 0;";
-            ps2 = con.prepareStatement(query2);
-            ps2.setString(1, lotCode);
-            ps2.setString(2, drawNo);
+            // delete draw prizes
+            try (PreparedStatement ps2 = con.prepareStatement(query2)) {
+                ps2.setString(1, lotCode);
+                ps2.setString(2, drawNo);
+                result += ps2.executeUpdate();
+            }
             
-            //deleting draw winners
-            String query3 = "delete from lottery_new.winners where int_game_code = ? and draw_no = ? and id > 0;";
-            ps3 = con.prepareStatement(query3);
-            ps3.setString(1, lotCode);
-            ps3.setString(2, drawNo);
+            // delete draw winners
+            try (PreparedStatement ps3 = con.prepareStatement(query3)) {
+                ps3.setString(1, lotCode);
+                ps3.setString(2, drawNo);
+                result += ps3.executeUpdate();
+            }
             
-            //update jackpot prize to last super
-            String query4 = "update lottery_new.prizing_tiers set prize_value = ? where int_game_code = ? and org_prize_code = '1';";
-            ps4 = con.prepareStatement(query4);
-            ps4.setString(1, lastSuper);
-            ps4.setString(2, lotCode);
+            // update jackpot
+            try (PreparedStatement ps4 = con.prepareStatement(query4)) {
+                ps4.setString(1, lastSuper);
+                ps4.setString(2, lotCode);
+                result += ps4.executeUpdate();
+            }
 
-            result = ps1.executeUpdate() + ps2.executeUpdate() + ps3.executeUpdate()+ ps4.executeUpdate();
             log.info("Draw details deleted");
 
         } catch (SQLException e) {
@@ -1363,13 +1328,7 @@ public class DbUtils {
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-	            try { if (ps1 != null) ps1.close(); } catch (Exception e) {}
-	            try { if (ps2 != null) ps2.close(); } catch (Exception e) {}
-	            try { if (ps3 != null) ps3.close(); } catch (Exception e) {}
-	            try { if (ps4 != null) ps4.close(); } catch (Exception e) {}
-	            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
+        } 
         
         return result;
     }
@@ -1377,18 +1336,16 @@ public class DbUtils {
     public int deleteLiveMode(){
         
         int result = 0;
-        Connection con = null;
-        PreparedStatement ps5 = null;
+        String curd = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
+        String query = "delete from lottery_new.live where date = ? and id > 0;";
 
-        try {
-            con = DbConfig.getConnection();
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement ps = con.prepareStatement(query)){
             
-            String curd = new SimpleDateFormat("yyyy/MM/dd").format(new Date());
             //delete live mode
-            String query5 = "delete from lottery_new.live where date = ? and id > 0;";
-            ps5 = con.prepareStatement(query5);
-            ps5.setString(1, curd);
-            ps5.executeUpdate();
+            ps.setString(1, curd);
+            ps.executeUpdate();
+            
             log.info("Live Mode deleted.");
 
         } catch (SQLException e) {
@@ -1396,9 +1353,6 @@ public class DbUtils {
         }
         catch (Exception c) {
             log.error("Error ", c);
-        }finally {
-	            try { if (ps5 != null) ps5.close(); } catch (Exception e) {}
-	            try { if (con != null) con.close(); } catch (Exception e) {}
         }
         
         return result;
@@ -1406,15 +1360,11 @@ public class DbUtils {
     
     public int insertLiveMode(){
         int result = 0;
-        Connection con = null;
-        PreparedStatement ps = null;
+        String query = "insert into live (id, date, is_live) values (id, curdate(), 'Y')";
         
-        try {
-            con = DbConfig.getConnection();
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement ps = con.prepareStatement(query)){
             
-            String query = "insert into live (id, date, is_live) values (id, curdate(), 'Y')";
-            ps = con.prepareStatement(query);
-
             result = ps.executeUpdate();
             log.info("Live Mode inserted.");
 
@@ -1423,37 +1373,31 @@ public class DbUtils {
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-	            try { if (ps != null) ps.close(); } catch (Exception e) {}
-	            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
+        } 
         
         return result;
     }
     
     public int insertDrawPrizes(String ticketCode, String drawNo, String drawDate, String prizeCode, double prizeValue, String prizeDescription, int winCount, int winPCount, int winECount, int mainCount){
         int result = 0;
-        Connection con = null;
-        PreparedStatement inStmt = null;
-        
-        try {
-            con = DbConfig.getConnection();
-            
-            String inQuery = "INSERT INTO draw_prizes (int_game_code, draw_no, draw_date, prize_code, prize_value, prize_description, winner_count, print_count, e_count, main_count) VALUES "
+        String query = "INSERT INTO draw_prizes (int_game_code, draw_no, draw_date, prize_code, prize_value, prize_description, winner_count, print_count, e_count, main_count) VALUES "
                     + " (?,?,?,?,?,?,?,?,?,?)";
-            inStmt = con.prepareStatement(inQuery);
-            inStmt.setString(1, ticketCode);
-            inStmt.setString(2, drawNo);
-            inStmt.setString(3, drawDate);
-            inStmt.setString(4, prizeCode);
-            inStmt.setDouble(5, prizeValue);
-            inStmt.setString(6, prizeDescription);
-            inStmt.setInt(7, winCount);
-            inStmt.setInt(8, winPCount);
-            inStmt.setInt(9, winECount);
-            inStmt.setInt(10, mainCount);
+            
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement ps = con.prepareStatement(query)){
+            
+            ps.setString(1, ticketCode);
+            ps.setString(2, drawNo);
+            ps.setString(3, drawDate);
+            ps.setString(4, prizeCode);
+            ps.setDouble(5, prizeValue);
+            ps.setString(6, prizeDescription);
+            ps.setInt(7, winCount);
+            ps.setInt(8, winPCount);
+            ps.setInt(9, winECount);
+            ps.setInt(10, mainCount);
 
-            result = inStmt.executeUpdate();
+            result = ps.executeUpdate();
 
         } catch (SQLException e) {
             log.error("Error from DB", e);
@@ -1461,24 +1405,17 @@ public class DbUtils {
         catch (Exception c) {
             log.error("Error ", c);
         }
-        finally {
-	            try { if (inStmt != null) inStmt.close(); } catch (Exception e) {}
-	            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
         
         return result;
     }
     
     public int updateSuperJackpotPrize(String ticketCode, double nextSuper){
         int result = 0;
-        Connection con = null;
-        PreparedStatement ps = null;
-        
-        try {
-            con = DbConfig.getConnection();
+        String query = "Update prizing_tiers SET prize_value = ? WHERE int_game_code = ? and org_prize_code = '1'";//super jackpot
             
-            String query = "Update prizing_tiers SET prize_value = ? WHERE int_game_code = ? and org_prize_code = '1'";//super jackpot
-            ps = con.prepareStatement(query);
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement ps = con.prepareStatement(query)){
+            
             ps.setDouble(1, nextSuper);
             ps.setString(2, ticketCode);
 
@@ -1489,10 +1426,7 @@ public class DbUtils {
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-	            try { if (ps != null) ps.close(); } catch (Exception e) {}
-	            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
+        } 
         
         return result;
     }
@@ -1503,91 +1437,77 @@ public class DbUtils {
                                 double totPrize, double totPrice, double mainPayout, double specialPayout, int spcWinCount, int spcWinCount2, 
                                 String dbNum1, String dbNum2, String dbNum3, String dbNum4, String drawTime, String operator){
         int result = 0;
-        Connection con = null;
-        PreparedStatement chkStmt = null;
-        PreparedStatement inStmt = null;
-        
-        try {
-            con = DbConfig.getConnection();
-            
-            String chkQuery = "SELECT COUNT(*) FROM draws WHERE draw_no = ?";
-            chkStmt = con.prepareStatement(chkQuery);
-            chkStmt.setString(1, drawNo);
-            ResultSet rs = chkStmt.executeQuery();
-            
-            rs.next();
-            int count = rs.getInt(1);
-            
-            if (count == 0) {         
-                String inQuery = "INSERT INTO draws (int_game_code, draw_no, draw_date, draw_day, draw_type, no1, no2, no3, no4, no5, no6, super_no, "
+        String chkQuery = "SELECT COUNT(*) FROM draws WHERE draw_no = ?";
+        String inQuery = "INSERT INTO draws (int_game_code, draw_no, draw_date, draw_day, draw_type, no1, no2, no3, no4, no5, no6, super_no, "
                                     + " today_super, next_super, sold_book_range, sold_books, sold_e_tickets, total_sold_tickets, status, special_no,"
                                     + " sold_price, total_winners, total_prize, total_price, main_payout, special_payout, special_winner_count, "
                                     + " act_no1, act_no2, act_no3, act_no4, draw_time, operator, special_no_2, special_winner_count_2) VALUES "
                                     + " (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
-                inStmt = con.prepareStatement(inQuery);
-                inStmt.setString(1, ticketCode);
-                inStmt.setString(2, drawNo);
-                inStmt.setString(3, drawDate);
-                inStmt.setString(4, drawDay);
-                inStmt.setString(5, drawType);
-                inStmt.setString(6, dbNum1);
-                inStmt.setString(7, dbNum2);
-                inStmt.setString(8, dbNum3);
-                inStmt.setString(9, dbNum4);
-                inStmt.setString(10, no5);
-                inStmt.setString(11, no6);
-                inStmt.setString(12, superNo);
-                inStmt.setString(13, todaySuper);
-                inStmt.setString(14, nextSuper);
-                inStmt.setString(15, soldBookRange);
-                inStmt.setInt(16, soldBookCount);
-                inStmt.setInt(17, soldEticketCount);
-                
-                int totalTickets;
-                try {
-                    int product = Math.multiplyExact(soldBookCount, ticketsPerBook);
-                    totalTickets = Math.addExact(product, soldEticketCount);
+        try (Connection con = DbConfig.getConnection();
+            PreparedStatement chkStmt = con.prepareStatement(chkQuery)){
+            
+            chkStmt.setString(1, drawNo);
+            
+            try (ResultSet rs = chkStmt.executeQuery()) {
+                try (PreparedStatement inStmt = con.prepareStatement(inQuery)) { 
+                    inStmt.setString(1, ticketCode);
+                    inStmt.setString(2, drawNo);
+                    inStmt.setString(3, drawDate);
+                    inStmt.setString(4, drawDay);
+                    inStmt.setString(5, drawType);
+                    inStmt.setString(6, dbNum1);
+                    inStmt.setString(7, dbNum2);
+                    inStmt.setString(8, dbNum3);
+                    inStmt.setString(9, dbNum4);
+                    inStmt.setString(10, no5);
+                    inStmt.setString(11, no6);
+                    inStmt.setString(12, superNo);
+                    inStmt.setString(13, todaySuper);
+                    inStmt.setString(14, nextSuper);
+                    inStmt.setString(15, soldBookRange);
+                    inStmt.setInt(16, soldBookCount);
+                    inStmt.setInt(17, soldEticketCount);
 
-                } catch (ArithmeticException e) {
-                    log.error("Integer overflow while calculating total tickets: soldBookCount={}, ticketsPerBook={}, soldEticketCount={}",
-                            soldBookCount, ticketsPerBook, soldEticketCount, e);
-                    throw new IllegalArgumentException("Total tickets calculation overflow", e);
-                }
+                    int totalTickets;
+                    try {
+                        int product = Math.multiplyExact(soldBookCount, ticketsPerBook);
+                        totalTickets = Math.addExact(product, soldEticketCount);
 
-                inStmt.setInt(18, totalTickets);
-                
-                //inStmt.setInt(18, (soldBookCount * ticketsPerBook) + soldEticketCount);
-                inStmt.setInt(19, 1);
-                inStmt.setString(20, scNo);
-                inStmt.setDouble(21, soldPrice);
-                inStmt.setInt(22, totWinners);
-                inStmt.setDouble(23, totPrize);
-                inStmt.setDouble(24, totPrice);
-                inStmt.setDouble(25, mainPayout);
-                inStmt.setDouble(26, specialPayout);
-                inStmt.setInt(27, spcWinCount);
-                inStmt.setString(28, no1);
-                inStmt.setString(29, no2);
-                inStmt.setString(30, no3);
-                inStmt.setString(31, no4);
-                inStmt.setString(32, drawTime);
-                inStmt.setString(33, operator);
-                inStmt.setString(34, scNo2);
-                inStmt.setInt(35, spcWinCount2);
-                
-                result = inStmt.executeUpdate();
-            } 
+                    } catch (ArithmeticException e) {
+                        log.error("Integer overflow while calculating total tickets: soldBookCount={}, ticketsPerBook={}, soldEticketCount={}",
+                                soldBookCount, ticketsPerBook, soldEticketCount, e);
+                        throw new IllegalArgumentException("Total tickets calculation overflow", e);
+                    }
+
+                    inStmt.setInt(18, totalTickets);
+                    inStmt.setInt(19, 1);
+                    inStmt.setString(20, scNo);
+                    inStmt.setDouble(21, soldPrice);
+                    inStmt.setInt(22, totWinners);
+                    inStmt.setDouble(23, totPrize);
+                    inStmt.setDouble(24, totPrice);
+                    inStmt.setDouble(25, mainPayout);
+                    inStmt.setDouble(26, specialPayout);
+                    inStmt.setInt(27, spcWinCount);
+                    inStmt.setString(28, no1);
+                    inStmt.setString(29, no2);
+                    inStmt.setString(30, no3);
+                    inStmt.setString(31, no4);
+                    inStmt.setString(32, drawTime);
+                    inStmt.setString(33, operator);
+                    inStmt.setString(34, scNo2);
+                    inStmt.setInt(35, spcWinCount2);
+
+                    result = inStmt.executeUpdate();
+                } 
+            }
 
         } catch (SQLException e) {
             log.error("Error from DB", e);
         }
         catch (Exception c) {
             log.error("Error ", c);
-        } finally {
-            try { if (chkStmt != null) chkStmt.close(); } catch (Exception e) {}
-            try { if (inStmt != null) inStmt.close(); } catch (Exception e) {}
-            try { if (con != null) con.close(); } catch (Exception e) {}
-        }
+        } 
         
         return result;
     }

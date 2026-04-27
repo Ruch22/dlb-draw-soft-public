@@ -1944,25 +1944,27 @@ public class DrawScreen extends javax.swing.JFrame {
                 //tickets adding
                 String val = soldPMap.get(printBookNo + "~" + rlTicketType + "~" + rlSeqNo);
                 if (val != null) {
-                    String selBookNo = val.split("~")[0];
-                    String selAgentCode = val.split("~")[1];
-                    String selTicketSeq = val.split("~")[2];
-                    String selTicketType = val.split("~")[3];
-                    //String drawNo = ticketNo.substring(0, 4);
-                    String checkDigit = ticketNo.substring(13, 14);
-                    String newTicketNo = "";
+                    if (val.split("~").length > 2){
+                        String selBookNo = val.split("~")[0];
+                        String selAgentCode = val.split("~")[1];
+                        String selTicketSeq = val.split("~")[2];
+                        String selTicketType = val.split("~")[3];
+                        //String drawNo = ticketNo.substring(0, 4);
+                        String checkDigit = ticketNo.substring(13, 14);
+                        String newTicketNo = "";
 
-                    if (selTicketType.equals("P")) {//print tickets
-                        newTicketNo = draw + "-" + printBookNo + "-" + printCheckDigit + "-" + printSeqNo;
-                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
-                        wrSalesTickets.println(sales);
-                        saleTickets.add(rlPrint);
-                    }
-                    else if (selBookNo.equals(printBookNo) && selTicketType.equals("E") && printSeqNo.equals(selTicketSeq)) { //without considering check digit for e tickets      
-                        newTicketNo = draw + "-" + selBookNo + "-" + printCheckDigit + "-" + selTicketSeq;
-                        String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
-                        wrSalesTickets.println(sales);
-                        saleTickets.add(rlPrint);
+                        if (selTicketType.equals("P")) {//print tickets
+                            newTicketNo = draw + "-" + printBookNo + "-" + printCheckDigit + "-" + printSeqNo;
+                            String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
+                            wrSalesTickets.println(sales);
+                            saleTickets.add(rlPrint);
+                        }
+                        else if (selBookNo.equals(printBookNo) && selTicketType.equals("E") && printSeqNo.equals(selTicketSeq)) { //without considering check digit for e tickets      
+                            newTicketNo = draw + "-" + selBookNo + "-" + printCheckDigit + "-" + selTicketSeq;
+                            String sales = draw + "|" + outDrawDate + "|" + newTicketNo + "|" + slNo1 + " " + slNo2 + " " + slNo3 + " " + slNo4 + " " + rlLet + "|" + rlSpecial + "|" + rlSpecial2 + "|" + selAgentCode + "|" + selTicketType;
+                            wrSalesTickets.println(sales);
+                            saleTickets.add(rlPrint);
+                        }
                     }
                 }
             }
@@ -2890,10 +2892,23 @@ public class DrawScreen extends javax.swing.JFrame {
 
                         String tCounts = tierCounts.getOrDefault(tierCode, "0~0");
                         if (tCounts != null) {
-                            if (tCounts.split("~").length >= 2) {
-                                int pCount = Integer.parseInt(tCounts.split("~")[0]);
-                                int eCount = Integer.parseInt(tCounts.split("~")[1]);
-                                String nStrCount = "";
+                            if (tCounts != null && tCounts.split("~").length >= 2) {
+                                String[] parts = tCounts.split("~");
+
+                                int pCount = 0;
+                                int eCount = 0;
+
+                                try {
+                                    pCount = Integer.parseInt(parts[0].trim());
+                                } catch (NumberFormatException e) {
+                                    log.warn("Invalid P count value: {}", parts[0], e);
+                                }
+
+                                try {
+                                    eCount = Integer.parseInt(parts[1].trim());
+                                } catch (NumberFormatException e) {
+                                    log.warn("Invalid E count value: {}", parts[1], e);
+                                }
 
                                 if (slTicketType.equals("P")) {
                                     pCount++;
@@ -2901,7 +2916,7 @@ public class DrawScreen extends javax.swing.JFrame {
                                     eCount++;
                                 }
 
-                                nStrCount = String.valueOf(pCount) + "~" + String.valueOf(eCount);
+                                String nStrCount = pCount + "~" + eCount;
                                 tierCounts.put(tierCode, nStrCount);
                             }
                         }
@@ -3042,8 +3057,23 @@ public class DrawScreen extends javax.swing.JFrame {
                     spNext.setValue(Double.parseDouble(cn_base_super));
                     todaySuper = Double.parseDouble(cn_base_super);
                 } else {
-                    double ticketValue = Double.parseDouble(cn_retail_price);
-                    double percentage = Double.parseDouble(cn_percentage);
+                    double ticketValue = 0.0;
+                    double percentage = 0.0;
+//                    double ticketValue = Double.parseDouble(cn_retail_price);
+//                    double percentage = Double.parseDouble(cn_percentage);
+
+                    try {
+                        ticketValue = Double.parseDouble(cn_retail_price.trim());
+                    } catch (NumberFormatException e) {
+                        log.warn("Invalid ticket value: {}", cn_retail_price, e);
+                    }
+
+                    try {
+                        percentage = Double.parseDouble(cn_percentage.trim());
+                    } catch (NumberFormatException e) {
+                        log.warn("Invalid percentage value: {}", cn_percentage, e);
+                    }
+
                     todaySuper = ((Number) spToday.getValue()).doubleValue();
                     addPrize = (cntSales * ticketValue * (percentage / 100));
                     double nextSuper = todaySuper + addPrize;
